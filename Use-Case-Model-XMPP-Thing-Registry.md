@@ -5,9 +5,9 @@
 - [Thing unregisters itself](#thing-unregisters-itself)
 - [Concentrator unregisters Thing behind concentrator](#concentrator-unregisters-thing-behind-concentrator)
 - [Owner to be claims ownership of Thing](#owner-to-be-claims-ownership-of-thing)
-- [Owner to be claims ownership of Thing behind a concentrator](#owner-to-be-claims-ownership-of-thing-behind-concentrator)
-- [Owner disowns a Thing](#owner-disowns-a-thing)
-- [Owner disowns a Thing behind a concentrator](#owner-disowns-a-thing-behind-a-concentrator)
+- [Owner to be claims ownership of Thing behind concentrator](#owner-to-be-claims-ownership-of-thing-behind-concentrator)
+- [Owner disowns Thing](#owner-disowns-thing)
+- [Owner disowns Thing behind a concentrator](#owner-disowns-thing-behind-a-concentrator)
 - [Thing updates its meta data](#thing-updates-its-meta-data)
 - [Concentrator updates meta data for Thing](#concentrator-updates-meta-data-for-thing)
 - [Owner updates meta data for Thing](#owner-updates-meta-data-for-thing)
@@ -117,7 +117,7 @@ If the corresponding [Thing](#thing) exist but is NOT claimed, the system overri
    </iq>            
 ```
 
-[[Back to Use Case List|use-case-list]]
+[Back to Use Case List](#use-case-list)
 
 
 
@@ -234,7 +234,7 @@ If the corresponding [Thing](#thing) does not exist, or if the Thing exist but i
 [Back to Use Case List](#use-case-list)
 
 
-## Owner to be claims ownership of Thing behind a concentrator
+## Owner to be claims ownership of Thing behind concentrator
 
 ###Step 1
 The [Owner](#owner) (to be) sends an XMPP ``iq`` stanza of type ``set``  with an ``<mine>`` message to the system.  The message contains all meta data tags of the Thing, as well as a `public` attribute that tells if the thing will be claimed as a private or a private thing (a private thing will NOT be publically available in the Thing Registry after the claim). 
@@ -288,7 +288,7 @@ If the corresponding [Thing](#thing) does not exist, or if the Thing exist bit i
 [Back to Use Case List](#use-case-list)
 
 
-## Owner disowns a Thing
+## Owner disowns Thing
 
 The owner of a Thing can disown the Thing, returning it to a state without an owner (i.e. without a defined Owner JID stored for the Thing)
 
@@ -346,7 +346,8 @@ If the [Thing](#thing) exist, and is claimed by the owner, the system removes th
       <disowned xmlns='urn:xmpp:iot:discovery'/>
    </iq>                      
 ```
-[[Back to Use Case List|Use Case List]]
+[Back to Use Case List](#use-case-list)
+
 
 ###Step 4
 The system handles an incomming 'result' from
@@ -354,7 +355,7 @@ The system handles an incomming 'result' from
 [Back to Use Case List](#use-case-list)
 
 
-## Owner disowns a Thing behind a concentrator
+## Owner disowns Thing behind concentrator
 
 The owner of a Thing can disown a clamied Thing behind a concentrator, returning it to a state without an owner (i.e. without a defined Owner JID stored for the Thing)
 
@@ -550,7 +551,7 @@ If the corresponding [Thing](#thing) exist but is NOT claimed, the system must n
 
 
 
-## Owner updates meta data for Thing through XMPP
+## Owner updates meta data for Thing
 
 The owner can also update the meta data of one of its claimed things. This use case describes how the system should handle an incomming XMPP message send from an owner JID to update the meta data for thing with a specified JID .
 
@@ -611,7 +612,7 @@ If the registered owner of the Thing is not the sender of the current message (i
 
 
 
-## Owner updates meta data for Thing behind concentrator through XMPP
+## Owner updates meta data for Thing behind concentrator
 
 The owner can also update the meta data of one of its claimed things behind a concentrator. This use case describes how the system should handle an incomming XMPP message send from an owner JID to update the meta data for thing with a specified Identification properties behind a concentrator with a specified JID.
 
@@ -723,6 +724,7 @@ The system checks the Thing Registry and returns a number of ``found`` messages 
       </found>
    </iq>
 ```
+[Back to Use Case List](#use-case-list)
 
 ## Actors
 
@@ -753,6 +755,9 @@ Internet of Things basically consists of Things connected to the Internet. Thing
 ###XMPP Client
 
 Application connected to an XMPP network, having a [JID](#jid). Note that [sensors](#sensor), as well as applications requesting [sensor](#sensor) data can be XMPP clients.
+
+
+[Back to Use Case List](#use-case-list)
 
 [//]: # ( )
 
