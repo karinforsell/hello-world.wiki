@@ -1,3 +1,12 @@
-**Use Case Model**
+**Home**
+- [[Vision]]
+- [[Glossary]]
+
+**Architecture**
+- [[Architecture Overview]]
+
+**Requirements**
+- [[Requirements Specification]]
 - [[Use Case Model : XMPP Thing Registry]]
-  - [[Thing registers itself|UC-XMPP-TR-Thing-registers-itself]]
+- [[Use Case Model : XMPP Provisioning Server]]
+- [[Use Case Model : Portal Device Owner]]
