@@ -11,7 +11,7 @@
 - [Thing updates its meta data](#thing-updates-its-meta-data)
 - [Concentrator updates meta data for Thing](#concentrator-updates-meta-data-for-thing)
 - [Owner updates meta data for Thing](#owner-updates-meta-data-for-thing)
-- [Owner updates meta data for Thing behind concentrator](#concentrator-updates-meta-data-for-thing-behind-concentrator)
+- [Owner updates meta data for Thing behind concentrator](#owner-updates-meta-data-for-thing-behind-concentrator)
 - [XMPP client searches for public Things](#xmpp-client-searches-for-public-things)
 
 ## Thing registers itself
@@ -755,8 +755,6 @@ Internet of Things basically consists of Things connected to the Internet. Thing
 
 Application connected to an XMPP network, having a [JID](#jid). Note that [sensors](#sensor), as well as applications requesting [sensor](#sensor) data can be XMPP clients.
 
-
-[Back to Use Case List](#use-case-list)
 
 [//]: # ( )
 
