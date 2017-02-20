@@ -1,3 +1,33 @@
+## Actors
+
+In the following section all the Actors within the XMPP Thing Registry([Use Case Model](#use-case-list)) are listed. An Actor is anything that exchanges data with the system, such as a user, external hardware or another system. 
+
+####Concentrator 
+Device managing a set of devices which it publishes on the XMPP network.  The specification [XEP-0326 Internet of Things - Concentrators] defines how to handle architectures containing concentrators.
+
+####Meter
+A device possible containing multiple [sensors](#sensor), used in metering applications. Examples: Electricity meter, Water Meter, Heat Meter, Cooling Meter, etc.
+
+####Node
+
+Graphs contain nodes and edges between nodes. In Internet of Things, [sensors](#sensor), [actuators](#actuator), [meters](#meter), devices, gateways, etc., are often depicted as nodes whereas links between [sensors](#sensor) (friendships) are depicted as edges. In abstract terms, it's easier to talk about a Node, rather than list different possible node types ([sensors](#sensor), [actuators](#actuator), [meters](#meter), devices, gateways, etc.). Each Node has a [Node ID](#node-id).  
+
+####Owner
+The owner represents the owner a Thing. The owner has a a defined JID (i.e. XMPP communication address). When a Thing is Clamied, the JID for the owner is stored for the Thing.  
+
+####Self-owned Thing
+A Thing can register it self as a self-owned thing. In this case, the Thing will be publically available and has its Owner JID equal to the JID for the Thing (or the JID for the concentrator if the Thing is behind a concentrator)    
+
+#### Sensor
+Device measuring at least one digital value (0 or 1) or analog value (value with [precision](#precision) and [unit](unit)). Examples: Temperature sensor, pressure sensor, etc. [Sensor](#sensor) values are reported as [fields](#field) during read-out. Each [sensor](#sensor) has a unique [Node ID](#node-id).  
+
+####Thing
+Internet of Things basically consists of Things connected to the Internet. Things can be any device, [sensor](#sensor), [actuator](#actuator) etc., that can have an Internet connection.  
+
+####XMPP Client
+
+Application connected to an XMPP network, having a [JID](#jid). Note that [sensors](#sensor), as well as applications requesting [sensor](#sensor) data can be XMPP clients.
+
 ## Use Case List
 
 - [Thing registers itself](#thing-registers-itself)
