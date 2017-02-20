@@ -1,3 +1,8 @@
+## Introduction
+This document describes the use case model for the XMPP communication to and from the Thing Registry in the Clayster Exchange system. 
+> Related Specifications:  
+> [[XEP-0347 Internet of Things - Discovery ]]
+
 ## Actors
 
 - [Concentrator](#concentrator)
@@ -753,7 +758,7 @@ Application connected to an XMPP network, having a JID.
 
 [//]: # ( )
 
-[XEP-0323 Internet of Things - Sensor Data]: <https://xmpp.org/extensions/xep-0323.html>
+[XEP-0347 Internet of Things - Discovery]: <https://xmpp.org/extensions/xep-0347.html>
 
 [XEP-0324 Internet of Things - Provisioning]: <https://xmpp.org/extensions/xep-0324.html>
 
