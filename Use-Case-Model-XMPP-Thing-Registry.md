@@ -7,7 +7,7 @@
 - [Owner to be claims ownership of Thing](#owner-to-be-claims-ownership-of-thing)
 - [Owner to be claims ownership of Thing behind concentrator](#owner-to-be-claims-ownership-of-thing-behind-concentrator)
 - [Owner disowns Thing](#owner-disowns-thing)
-- [Owner disowns Thing behind a concentrator](#owner-disowns-thing-behind-a-concentrator)
+- [Owner disowns Thing behind concentrator](#owner-disowns-thing-behind-concentrator)
 - [Thing updates its meta data](#thing-updates-its-meta-data)
 - [Concentrator updates meta data for Thing](#concentrator-updates-meta-data-for-thing)
 - [Owner updates meta data for Thing](#owner-updates-meta-data-for-thing)
@@ -346,7 +346,6 @@ If the [Thing](#thing) exist, and is claimed by the owner, the system removes th
       <disowned xmlns='urn:xmpp:iot:discovery'/>
    </iq>                      
 ```
-[Back to Use Case List](#use-case-list)
 
 
 ###Step 4
