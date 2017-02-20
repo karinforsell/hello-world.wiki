@@ -12,12 +12,13 @@ This document describes the use case model for the XMPP communication to and fro
 ## Use Case List
 
 - [Thing checks friendship](#thing-checks-friendship)
-- [Thing checks readout access](#Thing-checks-readout-access)
-- [Thing checks control access](#Thing-checks-control-access)
+- [Thing checks readout access](#thing-checks-readout-access)
+- [Thing checks control access](#thing-checks-control-access)
 - [Provisioning Server removes friendship](#provisioning-server-removes-friendship)
 - [Provisioning Server recommends friendship](#provisioning-server-recommends-friendship)
 - [Provisioning Server clears device cache](#provisioning-server-clears-device-cache)
-- [Device or service requests device or service token](#device-or-service-requests-device-or-service-token)
+- [Device requests device token](#device-requests-device-token)
+- [Service requests service token](#service-requests-service-token)
 - [Service requests user token](#service-requests-user-token)
 - [Service sends user logged in message](#service-sends-user-logged-in-message)
 
@@ -52,12 +53,12 @@ This document describes the use case model for the XMPP communication to and fro
 [Back to Use Case List](#use-case-list)
 
 
-## Device (or service) requests a device (or service) token
+## Device requests device token
 
-If you want to assign a particular device (or service some specific privileges regardless of the JID it uses to perform the action, one can let the device (or service) request a token from the provisioning server. When requesting a token, the device (or service) submitts the public part of the X.509 Certificate for the device (or service).
+If you want to assign a particular device some specific privileges regardless of the JID it uses to perform the action, one can let the device request a token from the provisioning server. When requesting a token, the device  submitts the public part of the X.509 Certificate for the device.
 
 ###Step 1
-The [device](#device) (or [service](#service)) sends an XMPP ``iq`` stanza of type ``get``  with an ``<getToken>`` message to the system.  The message contains the public part of the X.509 Certificate for the device.
+The [device](#device) sends an XMPP ``iq`` stanza of type ``get`` with an ``<getToken>`` message to the system.  The message contains the public part of the X.509 Certificate for the device.
 
 ```
    <iq type='get'
@@ -72,7 +73,7 @@ The [device](#device) (or [service](#service)) sends an XMPP ``iq`` stanza of ty
 The system parses the incomming iq stanza request 
 
 ###Step 3  
-The system creates a challange for the X509 Certificate and stores the challange and the  X509 Certificate togther with the request sequence number in a memory cache. 
+The system creates a challange for the X509 Certificate and stores the challange and the X509 Certificate togther with the request sequence number in a memory cache. 
 >**Note: **
 >The server must retain the challenge in the memory cache for at least one minute before assuming the challenge will go unresponded. 
 
@@ -80,7 +81,7 @@ The system creates a challange for the X509 Certificate and stores the challange
 The system first encrypts the Challange using the public key of the certificate and then base64 encoded the result.
 
 ###Step 5
-The system sends an XMPP ``iq`` stanza of type ``result``  with an ``<getTokenChallenge>`` message back to the [device](#device) (or [service](#service)):
+The system sends an XMPP ``iq`` stanza of type ``result``  with an ``<getTokenChallenge>`` message back to the [device](#device):
 
 ```
 <iq type='result'
@@ -92,7 +93,7 @@ The system sends an XMPP ``iq`` stanza of type ``result``  with an ``<getTokenCh
 ```
 
 ###Step 6
-The  [device](#device) (or [service](#service)) base64 decodes the incoming data in the ``<getTokenChallenge>`` and then decrypts the data using the private key of the certificate. Then, the  [device](#device) (or [service](#service)) sends a new XMPP ``iq`` stanza of type ``get``  with an ``<getTokenChallengeResponse>`` message containg the result :
+The  [device](#device) base64 decodes the incoming data in the ``<getTokenChallenge>`` and then decrypts the data using the private key of the certificate. Then, the  [device](#device) sends a new XMPP ``iq`` stanza of type ``get`` with a ``<getTokenChallengeResponse>`` message containg the result :
 
 ```
   <iq type='get'
@@ -107,10 +108,10 @@ The  [device](#device) (or [service](#service)) base64 decodes the incoming data
 The system parses the incomming iq stanza request 
 
 ###Step 8
-The system checks if the incoming data in the message, corresponds to the stored challenge for the certificate, see the dirrent condition 9.A, 9.B and 9.C below. 
+The system checks if the incoming data in the message corresponds to the stored challenge for the certificate, see the different conditions 9.A, 9.B and 9.C below. 
 
 ####Condition 8.A
-If the incoming data is correct, the system computes a token for the X509 Certificate and then stores a Token Data object (containg the Token and the X509 Certificate)  in the system. The system then sends a XMPP ``iq`` stanza of type ``result``  with an ``<getTokenResponse>`` message to the  [device](#device) (or [service](#service)), which contains the Token string:
+If the incoming data is correct, the system computes a token for the X509 Certificate and then stores a Token Data object (containg the Token and the X509 Certificate)  in the system. The system then sends a XMPP ``iq`` stanza of type ``result``  with an ``<getTokenResponse>`` message to the [device](#device), which contains the Device Token string:
 
 ```
  <iq type='result'
@@ -122,7 +123,7 @@ If the incoming data is correct, the system computes a token for the X509 Certif
 ```
 
 ####Condition 8.B
-If the incoming data is wrong, the system then sends a new XMPP ``iq`` stanza of type ``error``  with an ``<bad-request>`` message to the  [device](#device) (or [service](#service)):
+If the incoming data is wrong, the system then sends a new XMPP ``iq`` stanza of type ``error``  with an ``<bad-request>`` message to the  [device](#device):
 
 ```
  <iq type='result'
@@ -136,7 +137,7 @@ If the incoming data is wrong, the system then sends a new XMPP ``iq`` stanza of
 ```
 
 ####Condition 8.C
-If the sequence number identifying the challenge is not found on the system, the system returns a XMPP ``iq`` stanza of type ``error``  with an ``<item-not-found>`` message to the [device](#device) (or [service](#service)):
+If the sequence number identifying the challenge is not found on the system, the system returns a XMPP ``iq`` stanza of type ``error``  with an ``<item-not-found>`` message to the [device](#device):
 
 ```
   <iq type='result'
@@ -149,6 +150,102 @@ If the sequence number identifying the challenge is not found on the system, the
    </iq>
 ```
 
+## Service requests service token
+
+If you want to assign a particular service some specific privileges regardless of the JID it uses to perform the action, one can let the service request a token from the provisioning server. When requesting a token, the service submitts the public part of the X.509 Certificate for the service.
+
+###Step 1
+The [service](#service) sends an XMPP ``iq`` stanza of type ``get`` with an ``<getToken>`` message to the system.  The message contains the public part of the X.509 Certificate for the service.
+
+```
+   <iq type='get'
+       from='service@example.org/service'
+       to='provisioning.example.org'
+       id='4'>
+      <getToken xmlns='urn:xmpp:iot:provisioning'>BASE-64 ENCODED PUBLIC X.509 CERTIFICATE</getToken>
+   </iq>
+```
+
+###Step 2
+The system parses the incomming iq stanza request 
+
+###Step 3  
+The system creates a challange for the X509 Certificate and stores the challange and the X509 Certificate togther with the request sequence number in a memory cache. 
+>**Note: **
+>The server must retain the challenge in the memory cache for at least one minute before assuming the challenge will go unresponded. 
+
+###Step 4
+The system first encrypts the Challange using the public key of the certificate and then base64 encoded the result.
+
+###Step 5
+The system sends an XMPP ``iq`` stanza of type ``result`` with a ``<getTokenChallenge>`` message back to the [service](#service):
+
+```
+<iq type='result'
+       from='provisioning.example.org'
+       to='service@example.org/service'
+       id='4'>
+      <getTokenChallenge xmlns='urn:xmpp:iot:provisioning' seqnr='1'>BASE-64 ENCODED ENCRYPTED CHALLENGE</getTokenChallenge>
+   </iq>
+```
+
+###Step 6
+The [service](#service) base64 decodes the incoming data in the ``<getTokenChallenge>`` and then decrypts the data using the private key of the certificate. Then, the [service](#service) sends a new XMPP ``iq`` stanza of type ``get``  with an ``<getTokenChallengeResponse>`` message containg the result :
+
+```
+  <iq type='get'
+       from='service@example.org/service'
+       to='provisioning.example.org'
+       id='5'>
+      <getTokenChallengeResponse xmlns='urn:xmpp:iot:provisioning' seqnr='1'>BASE-64 ENCODED RESULT</getTokenChallengeResponse>
+   </iq>
+```
+
+###Step 7
+The system parses the incomming iq stanza request 
+
+###Step 8
+The system checks if the incoming data in the message, corresponds to the stored challenge for the certificate, see the different conditions 9.A, 9.B and 9.C below. 
+
+####Condition 8.A
+If the incoming data is correct, the system computes a token for the X509 Certificate and then stores a Token Data object (containg the Token and the X509 Certificate) in the system. The system then sends a XMPP ``iq`` stanza of type ``result``  with an ``<getTokenResponse>`` message to the [service](#service), which contains the Service Token string:
+
+```
+ <iq type='result'
+       from='provisioning.example.org'
+       to='device@example.org/device'
+       id='5'>
+      <getTokenResponse xmlns='urn:xmpp:iot:provisioning' token='TOKEN'/>
+   </iq>
+```
+
+####Condition 8.B
+If the incoming data is wrong, the system then sends a new XMPP ``iq`` stanza of type ``error`` with a ``<bad-request>`` message to the [service](#service):
+
+```
+ <iq type='result'
+       from='provisioning.example.org'
+       to='service@example.org/service'
+       id='5'>
+      <error type='modify'>
+         <bad-request xmlns='urn:ietf:params:xml:ns:xmpp-stanzas'/>
+      </error>
+   </iq>
+```
+
+####Condition 8.C
+If the sequence number identifying the challenge is not found on the system, the system returns an XMPP ``iq`` stanza of type ``error``  with an ``<item-not-found>`` message to the [service](#service):
+
+```
+  <iq type='result'
+       from='provisioning.example.org'
+       to='service@example.org/service'
+       id='5'>
+      <error type='cancel'>
+         <item-not-found xmlns='urn:ietf:params:xml:ns:xmpp-stanzas'/>
+      </error>
+   </iq>
+```
 ## Provisioning Server sends token challenge 
 
 For reasons the Provisioning Server (system) determines, it can challenge the use of a token in any of the requests made to it. This is done by sending an XMPP ``iq`` stanza of type ``get``  with an ``<tokenChallenge>`` message to the party sending the token.
@@ -157,7 +254,7 @@ For reasons the Provisioning Server (system) determines, it can challenge the us
 > When a Provisioning Server wants to challange multiple tokens, separate tpken challanges are sent, one for each token being challanges.
 
 ###Step 1
-The system sends an XMPP ``iq`` stanza of type ``get``  with an ``<tokenChallenge>`` message to the party sending the token, e.g. a device:
+The system sends an XMPP ``iq`` stanza of type ``get``  with an ``<tokenChallenge>`` message to the party sending the token, e.g.
 
 ```
 <iq type='result'
@@ -169,7 +266,7 @@ The system sends an XMPP ``iq`` stanza of type ``get``  with an ``<tokenChalleng
 ```
 
 ###Step 2
-The device base64 decodes the incoming data in the ``<tokenChallenge>`` and then decrypts the data using the private key of the certificate. Then, the device then sends a new XMPP ``iq`` stanza of type ``result``  with an ``<tokenChallengeResponse>`` message containg the result :
+The receiving party (in the example above a device) base64 decodes the incoming data in the ``<tokenChallenge>`` and then decrypts the data using the private key of the certificate. Then, the party then sends a new XMPP ``iq`` stanza of type ``result``  with an ``<tokenChallengeResponse>`` message containg the result:
 
 ```
   <iq type='get'
