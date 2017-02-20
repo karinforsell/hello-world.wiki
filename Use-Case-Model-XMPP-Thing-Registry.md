@@ -735,7 +735,7 @@ The system checks the Thing Registry and returns a number of ``found`` messages 
 
 ## Actor Definitions
 
-In the following section all the Actors within the XMPP Thing Registry([Use Case Model](#use-case-list)) are listed. An Actor is anything that exchanges data with the system, such as a user, external hardware or another system. 
+In the following section all the Actors within the XMPP Thing Registry [Use Case Model](#use-case-list) are listed. An Actor is anything that exchanges data with the system, such as a user, external hardware or another system. 
 
 ###Concentrator 
 Device managing a set of devices which it publishes on the XMPP network. The specification [XEP-0326 Internet of Things - Concentrators] defines how to handle architectures containing concentrators using XMPP.
@@ -749,9 +749,6 @@ Internet of Things basically consists of Things connected to the Internet. Thing
 ###XMPP Client
 
 Application connected to an XMPP network, having a [JID](#jid). Note that [sensors](#sensor), as well as applications requesting [sensor](#sensor) data can be XMPP clients.
-
-[Back to Use Case List](#actors)
-[Back to Use Case List](#use-case-list)
 
 
 [//]: # ( )
