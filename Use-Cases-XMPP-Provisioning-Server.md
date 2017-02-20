@@ -1,18 +1,18 @@
 ## Use Case List
 
 - [Thing registers itself](#thing-registers-itself)
-- [[Concentrator registers Thing behind concentrator]]
-- [[Thing unregisters itself]]
-- [[Concentrator unregisters Thing behind concentrator]]
-- [[Owner (to be) claims ownership of Thing]]
-- [[Owner (to be) claims ownership of Thing behind a concentrator]]
-- [[Owner disowns a Thing]]
-- [[Owner disowns a Thing behind a concentrator]]
-- [[Thing updates its meta data]]
-- [[Concentrator updates meta data for Thing]]
-- [[Owner updates meta data for Thing]]
-- [[Owner updates meta data for Thing behind concentrator]]
-- [[XMPP client searches for public Things]]
+- [Concentrator registers Thing behind concentrator](#concentrator-registers-thing-behind-concentrator)
+- [Thing unregisters itself](#thing-unregisters-itself)
+- [Concentrator unregisters Thing behind concentrator](#concentrator-unregisters-thing-behind-concentrator)
+- [Owner to be claims ownership of Thing](#owner-to-be-claims-ownership-of-thing)
+- [Owner to be claims ownership of Thing behind a concentrator](#owner-to-be-claims-ownership-of-thing-behind-concentrator)
+- [Owner disowns a Thing](#owner-disowns-a-thing)
+- [Owner disowns a Thing behind a concentrator](#owner-disowns-a-thing-behind-a-concentrator)
+- [Thing updates its meta data](#thing-updates-its-meta-data)
+- [Concentrator updates meta data for Thing](#concentrator-updates-meta-data-for-thing)
+- [Owner updates meta data for Thing](#owner-updates-meta-data-for-thing)
+- [Owner updates meta data for Thing behind concentrator](#concentrator-updates-meta-data-for-thing-behind-concentrator)
+- [XMPP client searches for public Things](#xmpp-client-searches-for-public-things)
 
 ## Thing registers itself
 
