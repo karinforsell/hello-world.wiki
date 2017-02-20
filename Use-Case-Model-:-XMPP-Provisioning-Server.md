@@ -21,17 +21,18 @@ This document describes the use case model for the XMPP communication to and fro
 - [Service requests user token](#service-requests-user-token)
 - [Service sends user logged in message](#service-sends-user-logged-in-message)
 
+
 ## Thing checks friendship
 
 [Back to Use Case List](#use-case-list)
 
 
-## Thing checks read rule
+## Thing checks readout access
 
 [Back to Use Case List](#use-case-list)
 
 
-## Thing checks control rule
+## Thing checks control access
 
 [Back to Use Case List](#use-case-list)
 
