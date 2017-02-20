@@ -11,7 +11,7 @@
 - [[Use Case Model : XMPP Provisioning Server]]
 - [[Use Case Model : Portal Device Owner]]
 
-** Technology
+**Technology**
 - [[XMPP]]
 - [[Redis]]
 
