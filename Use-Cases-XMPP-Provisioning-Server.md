@@ -1,6 +1,6 @@
 ## Use Case List
 
-- [[Thing registers itself]]
+- [Thing registers itself](#thing-registers-itself)
 - [[Concentrator registers Thing behind concentrator]]
 - [[Thing unregisters itself]]
 - [[Concentrator unregisters Thing behind concentrator]]
