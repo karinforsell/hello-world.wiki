@@ -59,8 +59,9 @@ If the corresponding [Thing](#thing) already exist but is NOT claimed, the syste
        to='thing@example.org/imc'
        id='1'/>     
 ```
+
 ####Condition 3.C
-: If the [Thing](#thing) exist and is already claimed, the system does NOT update the information in the Thing Registry. The system then sends an XMPP ``iq`` stanza of type ``result``  with a ``<clamied>`` message  to the [Thing](#thing), see example below:
+If the [Thing](#thing) exist and is already claimed, the system does NOT update the information in the Thing Registry. The system then sends an XMPP ``iq`` stanza of type ``result``  with a ``<clamied>`` message  to the [Thing](#thing), see example below:
 
 ```
  <iq type='result'
@@ -76,15 +77,15 @@ If the corresponding [Thing](#thing) already exist but is NOT claimed, the syste
 ## Concentrator registers Thing behind concentrator 
 
 ###Step 1
-: The [Concentrator](#concentrator) sends an XMPP iq stanza of typewith a register to the system, containing all Tags that are required to be specified when a User wants to clain ownership of the Thing. 
+The [Concentrator](#concentrator) sends an XMPP iq stanza of typewith a register to the system, containing all Tags that are required to be specified when a User wants to clain ownership of the Thing. 
 
 ###Step 2
-: The system parses the incomming iq stanza request 
+The system parses the incomming iq stanza request 
 
 ###Step 3 
-: The system checks the Thing Registry if a corresponding record exists for this resource-less JID and, if so, whether the [Thing](#thing) is clamied or not, see the different conditions 3.A, 3.B and 3.C below.
+The system checks the Thing Registry if a corresponding record exists for this resource-less JID and, if so, whether the [Thing](#thing) is clamied or not, see the different conditions 3.A, 3.B and 3.C below.
 
- **Condition 3.A** 
+####Condition 3.A
 If the corresponding [Thing](#thing) does not exist, the system updates the Thing Registry with a meta data record about the new [Thing](#thing). If the attrubute ``self-owned`` is present in the ``<register>`` message, the Thing will be stored as PUBLIC CLAIMED (i.e. with a public flag set to true and with the Owner JID equal to JID of the concentrator). The system then sends an XMPP iq stanza of type ``<result>``  to the [Thing](#thing), for example:
 
  ```
@@ -94,7 +95,7 @@ If the corresponding [Thing](#thing) does not exist, the system updates the Thin
        id='1'/>
  ```
  
- **Condition 3.B**
+####Condition 3.B
 If the corresponding [Thing](#thing) exist but is NOT claimed, the system overrides the new registation data in the Thing Registry, including meta tags previously reported but not available in the current ``<register>`` request, see example below:
 
  ```
@@ -103,7 +104,8 @@ If the corresponding [Thing](#thing) exist but is NOT claimed, the system overri
        to='rack@example.org/plcs'
        id='1'/>     
  ```
-**Condition 3.C**
+
+####Condition 3.C
 : If the [Thing](#thing) exist and is already claimed, the system does NOT update the information in the Thing Registry. The system then sends an XMPP ``iq`` stanza of type ``result``  containg a ``<clamied>`` message to the [Concentrator](#concentrator), see example below:
 
 ```
@@ -114,15 +116,15 @@ If the corresponding [Thing](#thing) exist but is NOT claimed, the system overri
       <claimed xmlns='urn:xmpp:iot:discovery' jid='owner@example.org'/>
    </iq>            
 ```
-[[Back to Use Case List|Use Case List]]
 
+[[Back to Use Case List|use-case-list]]
 
 
 
 ## Thing unregisters itself
 
 ### Step 1
-:  The [Thing](#thing) itself sends an XMPP ``iq`` stanza of type ``set`` containg a  ``<unregister>``  message to the system, for example:
+The [Thing](#thing) itself sends an XMPP ``iq`` stanza of type ``set`` containg a  ``<unregister>``  message to the system, for example:
 
 ```
  <iq type='set'
