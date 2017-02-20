@@ -70,7 +70,7 @@ If the corresponding [Thing](#thing) already exist but is NOT claimed, the syste
       <claimed xmlns='urn:xmpp:iot:discovery' jid='owner@example.org'/>
    </iq>            
 ```
-[Back to Use Case List](#Use-Case-List)
+[Back to Use Case List](#use-case-list)
 
 
 
