@@ -73,8 +73,6 @@ If the corresponding [Thing](#thing) already exist but is NOT claimed, the syste
 [Back to Use Case List](#use-case-list)
 
 
-
-
 ## Concentrator registers Thing behind concentrator 
 
 ###Step 1
@@ -147,8 +145,7 @@ The system first removes the Thing from the Thing Registry, if the Thing exists.
        to='thing@example.org/imc'
        id='10'/>
 ```
-[[Back to Use Case List|Use Case List]]
-
+[Back to Use Case List](#use-case-list)
 
 
 
@@ -178,12 +175,10 @@ The system first removes the Thing from the Thing Registry, if the Thing exists.
        to='rack@example.org/plcs'
        id='11'/>
 ```
-[[Back to Use Case List|Use Case List]]
+[Back to Use Case List](#use-case-list)
 
 
-
-
-## Owner (to be) claims ownership of Thing
+## Owner to be claims ownership of Thing
 
 ###Step 1
 The [Owner](#owner) (to be) sends an XMPP ``iq`` stanza of type ``set``  containing a ``<mine>`` message to the system.  The message contains all meta data tags of the Thing, as well as a `public` attribute that tells if the thing will be claimed as a private or a private thing (a private thing will NOT be publically available in the Thing Registry after the claim). 
@@ -234,12 +229,10 @@ If the corresponding [Thing](#thing) does not exist, or if the Thing exist but i
    </iq>
              
 ```
-[[Back to Use Case List|Use Case List]]
+[Back to Use Case List](#use-case-list)
 
 
-
-
-## Owner (to be) claims ownership of Thing behind a concentrator
+## Owner to be claims ownership of Thing behind a concentrator
 
 ###Step 1
 The [Owner](#owner) (to be) sends an XMPP ``iq`` stanza of type ``set``  with an ``<mine>`` message to the system.  The message contains all meta data tags of the Thing, as well as a `public` attribute that tells if the thing will be claimed as a private or a private thing (a private thing will NOT be publically available in the Thing Registry after the claim). 
@@ -290,9 +283,7 @@ If the corresponding [Thing](#thing) does not exist, or if the Thing exist bit i
       </error>
    </iq>           
 ```
-[[Back to Use Case List|Use Case List]]
-
-
+[Back to Use Case List](#use-case-list)
 
 
 ## Owner disowns a Thing
@@ -358,10 +349,7 @@ If the [Thing](#thing) exist, and is claimed by the owner, the system removes th
 ###Step 4
 The system handles an incomming 'result' from
 
-[[Back to Use Case List|Use Case List]]
-
-
-
+[Back to Use Case List](#use-case-list)
 
 
 ## Owner disowns a Thing behind a concentrator
@@ -423,6 +411,10 @@ If the [Thing](#thing) exist, and is claimed by the owner, the system removes th
       </error>
    </iq>
 ```
+
+[Back to Use Case List](#use-case-list)
+
+
 
 ## Thing updates its meta data
 
@@ -486,9 +478,11 @@ If the corresponding [Thing](#thing) exist but is NOT claimed, the system must n
    </iq>   
 ```
 
+[Back to Use Case List](#use-case-list)
+
+
 
 ## Concentrator updates meta data for Thing
-
 
 ###Step 1
 The [Concentrator](#concenrator) sends XMPP ``iq`` stanza of type ``set``  with an ``<update>`` message to the system.  The message contains meta data tags to update, as well as the needed identification parameters for the [Thing](#thing), see example below. Meta data updated in this way will only overwrite tags provided in the request, and leave other tags previously reported as is. To remove a string-valued tag, it should be updated with an empty value. 
@@ -550,6 +544,10 @@ If the corresponding [Thing](#thing) exist but is NOT claimed, the system must n
    </iq>   
 ```
 
+[Back to Use Case List](#use-case-list)
+
+
+
 ## Owner updates meta data for Thing through XMPP
 
 The owner can also update the meta data of one of its claimed things. This use case describes how the system should handle an incomming XMPP message send from an owner JID to update the meta data for thing with a specified JID .
@@ -607,6 +605,10 @@ If the registered owner of the Thing is not the sender of the current message (i
    </iq>
 ```
 
+[Back to Use Case List](#use-case-list)
+
+
+
 ## Owner updates meta data for Thing behind concentrator through XMPP
 
 The owner can also update the meta data of one of its claimed things behind a concentrator. This use case describes how the system should handle an incomming XMPP message send from an owner JID to update the meta data for thing with a specified Identification properties behind a concentrator with a specified JID.
@@ -663,6 +665,9 @@ If the registered owner of the Thing is not the sender of the current message (i
       </error>
    </iq>
 ```
+
+[Back to Use Case List](#use-case-list)
+
 
 ## XMPP client searches for public Things
 
