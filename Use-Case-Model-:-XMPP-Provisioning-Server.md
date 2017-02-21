@@ -296,7 +296,7 @@ In the following section all the Actors within the XMPP Thing Registry [Use Case
 In the context of this use case model, a device represents a Thing connected to the Internet, which can communicate with other parties over XMPP.
 
 ###Service
-In the context of this use case model, a service represents some software in another system that service users can connect to and interact with. The service can communicate with the Provisioning Server and [Things](#thing) over XMPP.
+In the context of this use case model, a service represents some software in another system that service users can connect to and interact with. The service can communicate with the Provisioning Server and Things over XMPP.
 
 
 [//]: # ( )
