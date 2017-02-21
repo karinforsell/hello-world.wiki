@@ -58,7 +58,7 @@ If a friend rule for the [Device](#device) exists and the XMPP client is a frien
 ```
 
 ####Condition 3.B
-If a friend rule for the [Device](#device) exists and the XMPP client is a friend, the system sends a negative an XMPP ``iq`` stanza of type ``result`` with an ``<isFriendResponse>`` message with attribute ``result='false'`` back to the device:
+If a friend rule for the [Device](#device) exists , but the XMPP client is not a friend, the system sends a negative an XMPP ``iq`` stanza of type ``result`` with an ``<isFriendResponse>`` message with attribute ``result='false'`` back to the device:
 
 ```
   <iq type='result'
@@ -70,7 +70,7 @@ If a friend rule for the [Device](#device) exists and the XMPP client is a frien
 ```
 
 ####Condition 3.C
-If a friend rule for the [Device](#device) does not exists, the system must able to notify the owner of the device about a new descission to be made concerning the . How this interaction with the owner is handled is described in the documents Use Case Model : Device Owner Portal and Use Case Model : Device Owner Portal. Since the friend rule does not exist, the system sends an XMPP ``iq`` stanza of type ``result``  with an ``<isFriendResponse>`` message with attribute ``result='false'`` back to the device:
+If a friend rule for the [Device](#device) does not exists, the system must able to notify the owner of the device about a new descission to make concerning the new friendship request. How this interaction with the owner is handled is described in the documents Use Case Model : Device Owner Portal and Use Case Model : Device Owner Portal. Since the friend rule does not exist, the system sends an XMPP ``iq`` stanza of type ``result``  with an ``<isFriendResponse>`` message with attribute ``result='false'`` back to the device:
 
 ```
   <iq type='result'
@@ -86,10 +86,12 @@ If a friend rule for the [Device](#device) does not exists, the system must able
 
 ## Device checks readout access
 
-When a [Device](#device) receives a readout request from an XMPP Client, it should always check with the Provisiong Server, whether or not it should accept or reject the request.
+When a [Device](#device) receives a "new" readout request from an XMPP Client, it should always check with the Provisiong Server, whether or not it should accept or reject the readout request.
 
 ###Step 1
-The [Device](#device) sends an XMPP ``iq`` stanza of type ``get``  with an ``<canRead>`` message to the system to ask if a specified XMPP Client (identified by the jid attribute in the ``<canRead>`` message), together with the optionally specified tokens (specified by the deviceToken, serviceToken and userTokens attributes in the ``<canRead>`` message) should be able start a readout from the device. I the canRead one can optionally specify restriction on which field types, fields names and nodes to get readout access to).
+The [Device](#device) sends an XMPP ``iq`` stanza of type ``get``  with an ``<canRead>`` message to the system to ask if a specified XMPP Client (identified by the jid attribute in the ``<canRead>`` message), together with the optionally specified tokens (given by the deviceToken, serviceToken and userTokens attributes in the ``<canRead>`` message) should be able start a readout from the device. 
+
+> Note: In the canRead message, the device one can optionally specify restriction on which fields and nodes to get readout access to. These special cases  are descibed in the next use case and the second next use case, respecively.
 
 ```
  <iq type='get'
@@ -110,7 +112,20 @@ The system parses the incomming iq stanza request
 The system checks the Provisioning Rules to see whether the Device has a readout access rule defined for the specified XMPP Client, and if so whether the XMPP Client which of the requested data it is allowed to read, see the different conditions 3.A, 3.B and 3.C below.
 
 ####Condition 3.A
-If a friend rule for the [Device](#device) exists and the XMPP client is a friend, the system sends an XMPP ``iq`` stanza of type ``result``  with an ``<isFriendResponse>`` message with attribute ``result='true'`` back to the device:
+If a readout access rule for the [Device](#device) exists and the XMPP client is allowed to read all the requested data, the system sends an XMPP ``iq`` stanza of type ``result``  with an ``<canReadResponse>`` message with attribute ``result='true'`` back to the device:
+
+```
+<iq type='result'
+       from='provisioning.example.org'
+       to='device@example.org/device'
+       id='14'>
+      <canReadResponse xmlns='urn:xmpp:iot:provisioning' jid='master@example.org' momentary='true' result='true'>
+      </canReadResponse>
+   </iq>
+                                
+```
+####Condition 3.B
+If a readout access rule for the [Device](#device) exists and the XMPP client is only allowed to read some node in the requested data, the system sends an XMPP ``iq`` stanza of type ``result`` with an ``<canReadResponse>`` message with attribute ``result='true'`` back to the device, and in the reponse :
 
 ```
 <iq type='result'
@@ -123,7 +138,6 @@ If a friend rule for the [Device](#device) exists and the XMPP client is a frien
    </iq>
                                 
 ```
-
 ####Condition 3.B
 If a friend rule for the [Device](#device) exists and the XMPP client is a friend, the system sends a negative an XMPP ``iq`` stanza of type ``result`` with an ``<isFriendResponse>`` message with attribute ``result='false'`` back to the device:
 
