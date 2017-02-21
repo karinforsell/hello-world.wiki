@@ -7,13 +7,12 @@ This document describes the use case model for the XMPP communication to and fro
 
 - [Device](#device)
 - [Service](#service)
-- [Thing](#thing)
 
 ## Use Case List
 
-- [Thing checks friendship](#thing-checks-friendship)
-- [Thing checks readout access](#thing-checks-readout-access)
-- [Thing checks control access](#thing-checks-control-access)
+- [Device checks friendship](#device-checks-friendship)
+- [Device checks readout access](#device-checks-readout-access)
+- [Device checks control access](#device-checks-control-access)
 - [Provisioning Server removes friendship](#provisioning-server-removes-friendship)
 - [Provisioning Server recommends friendship](#provisioning-server-recommends-friendship)
 - [Provisioning Server clears device cache](#provisioning-server-clears-device-cache)
@@ -294,12 +293,10 @@ The receiving party (in the example above a device) base64 decodes the incoming 
 In the following section all the Actors within the XMPP Thing Registry [Use Case Model](#use-case-list) are listed. An Actor is anything that exchanges data with the system, such as a user, external hardware or another system. 
 
 ###Device 
+In the context of this use case model, a device represents a Thing connected to the Internet, which can communicate with other parties over XMPP.
 
 ###Service
-A service represents software in another system that some service users can connect to and interact with. The service can communicate with Provisioning Server and Things usimg XMPP.
-
-###Thing
-Internet of Things basically consists of Things connected to the Internet. Things can be any device, sensor, actuator etc. that can have an Internet connection.  
+In the context of this use case model, a service represents some software in another system that service users can connect to and interact with. The service can communicate with the Provisioning Server and [Things](#thing) over XMPP.
 
 
 [//]: # ( )
