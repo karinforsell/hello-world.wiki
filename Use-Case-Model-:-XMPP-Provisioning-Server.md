@@ -296,6 +296,7 @@ In the following section all the Actors within the XMPP Thing Registry [Use Case
 ###Device 
 
 ###Service
+A service represents software in another system that some service users can connect to and interact with. The service can communicate with Provisioning Server and Things usimg XMPP.
 
 ###Thing
 Internet of Things basically consists of Things connected to the Internet. Things can be any device, sensor, actuator etc. that can have an Internet connection.  
