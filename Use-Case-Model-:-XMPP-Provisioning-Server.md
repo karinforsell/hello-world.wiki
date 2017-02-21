@@ -24,10 +24,129 @@ This document describes the use case model for the XMPP communication to and fro
 
 ## Device checks friendship
 
+When a [Device](#device) receives a "new" presence subscribe from an XMPP Client, it should always check with the Provisiong Server, wether or not it should accept or reject the presence subscribe.
+
+###Step 1
+The [Device](#device) sends an XMPP ``iq`` stanza of type ``get``  with an ``<isFriend>`` message to the system to ask if a spefified XMPP Client (identified by the jid attribute in the ``<isFriend>`` message) is to be considered a friend or not.  
+
+```
+ <iq type='get'
+       from='device@example.org/device'
+       to='provisioning.example.org'
+       id='9'>
+      <isFriend xmlns='urn:xmpp:iot:provisioning' jid='client1@example.org'/>
+   </iq>
+```
+
+###Step 2
+The system parses the incomming iq stanza request 
+
+###Step 3  
+The system checks the Provisioning Rules to see whether the Device has a friend rule with the specified XMPP Client, and if so whether the XMppClient is to be considerred a friend ot not, see the different conditions 3.A, 3.B and 3.C below.
+
+####Condition 3.A
+If a friend rule for the [Device](#device) exists and the XMPP client is a friend, the system sends an XMPP ``iq`` stanza of type ``result``  with an ``<isFriendResponse>`` message with attribute ``result='true'`` back to the device:
+
+```
+  <iq type='result'
+       from='provisioning.example.org'
+       to='device@example.org/device'
+       id='9'>
+      <isFriendResponse xmlns='urn:xmpp:iot:provisioning' jid='client1@example.org' result='true'/>
+   </iq>
+                                
+```
+
+####Condition 3.B
+If a friend rule for the [Device](#device) exists and the XMPP client is a friend, the system sends a negative an XMPP ``iq`` stanza of type ``result`` with an ``<isFriendResponse>`` message with attribute ``result='false'`` back to the device:
+
+```
+  <iq type='result'
+       from='provisioning.example.org'
+       to='device@example.org/device'
+       id='9'>
+      <isFriendResponse xmlns='urn:xmpp:iot:provisioning' jid='client1@example.org' result='false'/>
+   </iq>                            
+```
+
+####Condition 3.C
+If a friend rule for the [Device](#device) does not exists, the system must able to notify the owner of the device about a new descission to be made concerning the . How this interaction with the owner is handled is described in the documents Use Case Model : Device Owner Portal and Use Case Model : Device Owner Portal. Since the friend rule does not exist, the system sends an XMPP ``iq`` stanza of type ``result``  with an ``<isFriendResponse>`` message with attribute ``result='false'`` back to the device:
+
+```
+  <iq type='result'
+       from='provisioning.example.org'
+       to='device@example.org/device'
+       id='9'>
+      <isFriendResponse xmlns='urn:xmpp:iot:provisioning' jid='client1@example.org' result='false'/>
+   </iq>                            
+```
+
 [Back to Use Case List](#use-case-list)
 
 
 ## Device checks readout access
+
+When a [Device](#device) receives a readout request from an XMPP Client, it should always check with the Provisiong Server, whether or not it should accept or reject the request.
+
+###Step 1
+The [Device](#device) sends an XMPP ``iq`` stanza of type ``get``  with an ``<canRead>`` message to the system to ask if a specified XMPP Client (identified by the jid attribute in the ``<canRead>`` message), together with the optionally specified tokens (specified by the deviceToken, serviceToken and userTokens attributes in the ``<canRead>`` message) should be able start a readout from the device. I the canRead one can optionally specify restriction on which field types, fields names and nodes to get readout access to).
+
+```
+ <iq type='get'
+       from='device@example.org/device'
+       to='provisioning.example.org'
+       id='14'>
+      <canRead xmlns='urn:xmpp:iot:provisioning' jid='master@example.org' momentary='true' serviceToken='SERVICETOKEN1' userToken='USERTOKEN1'>
+         <node nodeId='Device02'/>
+         <node nodeId='Device03'/>
+      </canRead>
+   </iq>
+```
+
+###Step 2
+The system parses the incomming iq stanza request 
+
+###Step 3  
+The system checks the Provisioning Rules to see whether the Device has a readout access rule defined for the specified XMPP Client, and if so whether the XMPP Client which of the requested data it is allowed to read, see the different conditions 3.A, 3.B and 3.C below.
+
+####Condition 3.A
+If a friend rule for the [Device](#device) exists and the XMPP client is a friend, the system sends an XMPP ``iq`` stanza of type ``result``  with an ``<isFriendResponse>`` message with attribute ``result='true'`` back to the device:
+
+```
+<iq type='result'
+       from='provisioning.example.org'
+       to='device@example.org/device'
+       id='14'>
+      <canReadResponse xmlns='urn:xmpp:iot:provisioning' jid='master@example.org' momentary='true' result='true'>
+         <node nodeId='Device02'/>
+      </canReadResponse>
+   </iq>
+                                
+```
+
+####Condition 3.B
+If a friend rule for the [Device](#device) exists and the XMPP client is a friend, the system sends a negative an XMPP ``iq`` stanza of type ``result`` with an ``<isFriendResponse>`` message with attribute ``result='false'`` back to the device:
+
+```
+  <iq type='result'
+       from='provisioning.example.org'
+       to='device@example.org/device'
+       id='9'>
+      <isFriendResponse xmlns='urn:xmpp:iot:provisioning' jid='client1@example.org' result='false'/>
+   </iq>                            
+```
+
+####Condition 3.C
+If a friend rule for the [Device](#device) does not exists, the system must able to notify the owner of the device about a new descission to be made concerning the . How this interaction with the owner is handled is described in the documents Use Case Model : Device Owner Portal and Use Case Model : Device Owner Portal. Since the friend rule does not exist, the system sends an XMPP ``iq`` stanza of type ``result``  with an ``<isFriendResponse>`` message with attribute ``result='false'`` back to the device:
+
+```
+  <iq type='result'
+       from='provisioning.example.org'
+       to='device@example.org/device'
+       id='9'>
+      <isFriendResponse xmlns='urn:xmpp:iot:provisioning' jid='client1@example.org' result='false'/>
+   </iq>                            
+```
 
 [Back to Use Case List](#use-case-list)
 
@@ -280,6 +399,80 @@ The receiving party (in the example above a device) base64 decodes the incoming 
 
 ## Service requests user token
 
+###Step 1
+The service sends an XMPP ``iq`` stanza of type ``get``  with an ``<canAccess>`` message to the system, 
+containing the service token and the user credentails:
+
+```
+<iq type='get'
+       from='service@example.org/service'
+       to='provisioning.example.org'
+       id='26'>
+      <canAccess xmlns='urn:xmpp:iot:provisioning' serviceToken='SERVICETOKEN1'>
+          <credentials type='IpAddress' value='10.0.0.1'/>
+          <credentials type='Longitude' value='123.45'/>
+          <credentials type='Latitude' value='67.89'/>
+      </canAccess>
+   </iq>
+```
+
+###Step 2
+The system parses the incomming iq stanza request 
+
+###Step 3 
+The system checks if the service token in the request is valid, see the different conditions 9.A, 9.B and 9.C below. 
+
+####Condition 8.A
+If the service token is valid, the system computes a token for the user, based in the service token and the list of credentials and then stores a Token Data object (containg the Token and the list of credentials) in the system. The system then sends a XMPP ``iq`` stanza of type ``result``  with an ``<getTokenResponse>`` message to the [service](#service), which contains the Service Token string:
+
+```
+ <iq type='result'
+       from='provisioning.example.org'
+       to='device@example.org/device'
+       id='5'>
+      <getTokenResponse xmlns='urn:xmpp:iot:provisioning' token='TOKEN'/>
+   </iq>
+```
+
+####Condition 8.B
+If the incoming data is wrong, the system then sends a new XMPP ``iq`` stanza of type ``error`` with a ``<bad-request>`` message to the [service](#service):
+
+```
+ <iq type='result'
+       from='provisioning.example.org'
+       to='service@example.org/service'
+       id='5'>
+      <error type='modify'>
+         <bad-request xmlns='urn:ietf:params:xml:ns:xmpp-stanzas'/>
+      </error>
+   </iq>
+```
+
+####Condition 8.C
+If the sequence number identifying the challenge is not found on the system, the system returns an XMPP ``iq`` stanza of type ``error``  with an ``<item-not-found>`` message to the [service](#service):
+
+```
+  <iq type='result'
+       from='provisioning.example.org'
+       to='service@example.org/service'
+       id='5'>
+      <error type='cancel'>
+         <item-not-found xmlns='urn:ietf:params:xml:ns:xmpp-stanzas'/>
+      </error>
+   </iq>
+```
+
+```
+<iq type='result'
+       from='provisioning.example.org'
+       to='service@example.org/service'
+       id='26'>
+      <canAccessResponse xmlns='urn:xmpp:iot:provisioning' userToken='USERTOKEN1' result='true'/>
+   </iq>
+ 
+```
+
+
 [Back to Use Case List](#use-case-list)
 
 
@@ -296,7 +489,7 @@ In the following section all the Actors within the XMPP Thing Registry [Use Case
 In the context of this use case model, a device represents a Thing connected to the Internet, which can communicate with other parties over XMPP.
 
 ###Service
-In the context of this use case model, a service represents some software in another system that service users can connect to and interact with. The service can communicate with the Provisioning Server and Things over XMPP.
+In the context of this use case model, a service represents some software in another system that service users can connect to and interact with (using XMPP, HTTP or some other means). The service can identyfy users based on some credentials. The service can communicate with the Provisioning Server and Things over XMPP.
 
 
 [//]: # ( )
