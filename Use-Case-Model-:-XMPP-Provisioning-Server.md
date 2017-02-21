@@ -12,7 +12,11 @@ This document describes the use case model for the XMPP communication to and fro
 
 - [Device checks friendship](#device-checks-friendship)
 - [Device checks readout access](#device-checks-readout-access)
+- [Device checks readout access with node restriction](#device-checks-readout-access-with-node-restriction)
+- [Device checks readout access with field restriction](#device-checks-readout-access-with-field-restriction)
 - [Device checks control access](#device-checks-control-access)
+- [Device checks control access with node restriction](#device-checks-control-access-with-node-restriction)
+- [Device checks control access with parameter restriction](#device-checks-control-access-with-parameter-restriction)
 - [Provisioning Server removes friendship](#provisioning-server-removes-friendship)
 - [Provisioning Server recommends friendship](#provisioning-server-recommends-friendship)
 - [Provisioning Server clears device cache](#provisioning-server-clears-device-cache)
@@ -91,16 +95,14 @@ When a [Device](#device) receives a "new" readout request from an XMPP Client, i
 ###Step 1
 The [Device](#device) sends an XMPP ``iq`` stanza of type ``get``  with an ``<canRead>`` message to the system to ask if a specified XMPP Client (identified by the jid attribute in the ``<canRead>`` message), together with the optionally specified tokens (given by the deviceToken, serviceToken and userTokens attributes in the ``<canRead>`` message) should be able start a readout from the device. 
 
-> Note: In the canRead message, the device one can optionally specify restriction on which fields and nodes to get readout access to. These special cases  are descibed in the next use case and the second next use case, respecively.
+> Note: In the canRead message, the device can optionally specify restriction on which fields and nodes to get readout access to. These special cases are descibed in the [next use case](#device-checks-readout-readout-access-with-node-restriction) and the [second next use case](#device-checks-readout-readout-access-with-field-restriction), respecively.
 
 ```
  <iq type='get'
        from='device@example.org/device'
        to='provisioning.example.org'
        id='14'>
-      <canRead xmlns='urn:xmpp:iot:provisioning' jid='master@example.org' momentary='true' serviceToken='SERVICETOKEN1' userToken='USERTOKEN1'>
-         <node nodeId='Device02'/>
-         <node nodeId='Device03'/>
+      <canRead xmlns='urn:xmpp:iot:provisioning' jid='master@example.org' serviceToken='SERVICETOKEN1' userToken='USERTOKEN1'>
       </canRead>
    </iq>
 ```
