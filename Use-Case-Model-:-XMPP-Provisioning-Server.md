@@ -95,7 +95,7 @@ When a [Device](#device) receives a "new" readout request from an XMPP Client, i
 ###Step 1
 The [Device](#device) sends an XMPP ``iq`` stanza of type ``get``  with an ``<canRead>`` message to the system to ask if a specified XMPP Client (identified by the jid attribute in the ``<canRead>`` message), together with the optionally specified tokens (given by the deviceToken, serviceToken and userTokens attributes in the ``<canRead>`` message) should be able start a readout from the device. 
 
-> Note: In the canRead message, the device can optionally specify restriction on which fields and nodes to get readout access to. These special cases are descibed in the [next use case](#device-checks-readout-readout-access-with-node-restriction) and the [second next use case](#device-checks-readout-readout-access-with-field-restriction), respecively.
+> Note: In the canRead message, the device can optionally specify restriction on which fields and nodes to get readout access to. These special cases are descibed in the use cases [Device checks readout access with node restriction](#device-checks-readout-access-with-node-restriction) and the [Device checks readout access with field restriction](#device-checks-readout-access-with-field-restriction), respecively.
 
 ```
  <iq type='get'
