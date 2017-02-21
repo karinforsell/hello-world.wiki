@@ -22,17 +22,17 @@ This document describes the use case model for the XMPP communication to and fro
 - [Service sends user logged in message](#service-sends-user-logged-in-message)
 
 
-## Thing checks friendship
+## Device checks friendship
 
 [Back to Use Case List](#use-case-list)
 
 
-## Thing checks readout access
+## Device checks readout access
 
 [Back to Use Case List](#use-case-list)
 
 
-## Thing checks control access
+## Device checks control access
 
 [Back to Use Case List](#use-case-list)
 
