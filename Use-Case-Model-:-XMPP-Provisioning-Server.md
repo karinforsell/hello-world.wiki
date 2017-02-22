@@ -13,12 +13,12 @@ and also
  - **JID** of the requesting XMPP client, and 
  - (Optional) **Tokens** (device, service and/or user tokens), which identifies the requesting party 
 
-*(and finally*
+( and finally 
 
-- *if a user should have access to a specific service or not), see Note below*
+- if a user should have access to a specific service or not , see Note below)
 
->> **Note:** 
-[XEP-0324 Internet of Things - Provisioning] states the following regarding user tokens : *"The provisioning server receives these credentials, and decides if the user should have access to the service or not, based on rules configured in the provisioning service. If the user is granted access, a userToken is generated and returned to the service"*.
+> **Note:** 
+[XEP-0324 Internet of Things - Provisioning] states the following regarding requesting user tokens in the section **3.6.2 User access to service** : *"The provisioning server receives these credentials, and decides if the user should have access to the service or not, based on rules configured in the provisioning service. If the user is granted access, a userToken is generated and returned to the service"*.
 
 Tokens can be used if you want to assign a particular device, service or user specific access rules, regardless of the JID used to perform the action:
 
