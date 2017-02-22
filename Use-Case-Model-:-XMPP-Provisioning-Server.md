@@ -569,7 +569,7 @@ If the service token is valid *(and the Provisiong server has User access rules 
    </iq>
 ```
 
-####Condition 8.B
+####Condition 3.B
 If the service token is valid *(and the Provisiong Server has user access rules defined for the service and user)*, but the user is not allowed to use the server, the system then sends a XMPP ``iq`` stanza of type ``result`` with an ``canAccessResponse>`` message to the [service](#service)  with attribute ``result='false'`` back to the device:
 
 ```
@@ -581,7 +581,7 @@ If the service token is valid *(and the Provisiong Server has user access rules 
    </iq>
 ```
 
-####Condition 8.C
+####Condition 3.C
 If the incoming data is wrong, the system then sends a new XMPP ``iq`` stanza of type ``error`` with a ``<bad-request>`` message to the [service](#service):
 
 ```
