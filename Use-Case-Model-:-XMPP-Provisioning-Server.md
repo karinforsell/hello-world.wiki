@@ -183,7 +183,7 @@ If a readout access rule for the [Device](#device) exists and the requesting par
   <iq type='result'
        from='provisioning.example.org'
        to='device@example.org/device'
-       id='9'>
+       id='14'>
       <isFriendResponse xmlns='urn:xmpp:iot:provisioning' jid='client1@example.org' result='false'/>
    </iq>                            
 ```
@@ -195,7 +195,7 @@ If a readout access rule for the [Device](#device) does not exists, the system m
   <iq type='result'
        from='provisioning.example.org'
        to='device@example.org/device'
-       id='9'>
+       id='14'>
       <canReadResponse xmlns='urn:xmpp:iot:provisioning' jid='client1@example.org' result='false'/>
    </iq>                            
 ```
