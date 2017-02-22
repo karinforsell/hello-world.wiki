@@ -1,9 +1,9 @@
 ## Introduction
 This document describes the use case model for the XMPP communication to and from the Provisioning Server in the Clayster system. The Provisioning Server stores a set of rules defining: 
 
--  who can communicate with whom (**friendship**)
+- who can communicate with whom (**friendship**)
 
-but also
+and also
 
 - which kind of operation can be performed:
  - accept/reject specific **readout** request, 
@@ -12,6 +12,13 @@ but also
 - by whom:
  - **JID** of the requesting XMPP client, and 
  - (Optional) **Tokens** (device, service and/or user tokens), which identifies the requesting party 
+
+*(and finally*
+
+- *if a user should have access to a specific service or not), see Note below*
+
+>> **Note:** 
+[XEP-0324 Internet of Things - Provisioning] states the following regarding user tokens : *"The provisioning server receives these credentials, and decides if the user should have access to the service or not, based on rules configured in the provisioning service. If the user is granted access, a userToken is generated and returned to the service"*.
 
 Tokens can be used if you want to assign a particular device, service or user specific access rules, regardless of the JID used to perform the action:
 
@@ -548,21 +555,33 @@ containing the service token and the user credentails:
 The system parses the incomming iq stanza request 
 
 ###Step 3 
-The system checks if the service token in the request is valid, see the different conditions 9.A, 9.B and 9.C below. 
+The system checks if the service token in the request is valid *( and the Provisioning Server has User access rules defined for this service and user)*, and if so whether the user is allowed to use the service or not, see the different conditions 3.A, 3.B and 3.C below. 
 
-####Condition 8.A
-If the service token is valid, the system computes a token for the user, based in the service token and the list of credentials and then stores a Token Data object (containg the Token and the list of credentials) in the system. The system then sends a XMPP ``iq`` stanza of type ``result``  with an ``<getTokenResponse>`` message to the [service](#service), which contains the Service Token string:
+####Condition 3.A
+If the service token is valid *(and the Provisiong server has User access rules defined for this service and user,)* and the user is allowed to use the server, the system computes a token for the user, based in the service token and the list of credentials and then stores a Token Data object (containg the Token and the list of credentials) in the system. The system then sends a XMPP ``iq`` stanza of type ``result``  with an ``<getTokenResponse>`` message to the [service](#service), which contains the Service Token string:
 
 ```
- <iq type='result'
+  <iq type='result'
        from='provisioning.example.org'
-       to='device@example.org/device'
-       id='5'>
-      <getTokenResponse xmlns='urn:xmpp:iot:provisioning' token='TOKEN'/>
+       to='service@example.org/service'
+       id='26'>
+      <canAccessResponse xmlns='urn:xmpp:iot:provisioning' userToken='USERTOKEN1' result='true'/>
    </iq>
 ```
 
 ####Condition 8.B
+If the service token is valid *(and the Provisiong Server has user access rules defined for the service and user)*, but the user is not allowed to use the server, the system then sends a XMPP ``iq`` stanza of type ``result`` with an ``canAccessResponse>`` message to the [service](#service)  with attribute ``result='false'`` back to the device:
+
+```
+  <iq type='result'
+       from='provisioning.example.org'
+       to='service@example.org/service'
+       id='26'>
+      <canAccessResponse xmlns='urn:xmpp:iot:provisioning' result='false'/>
+   </iq>
+```
+
+####Condition 8.C
 If the incoming data is wrong, the system then sends a new XMPP ``iq`` stanza of type ``error`` with a ``<bad-request>`` message to the [service](#service):
 
 ```
@@ -574,30 +593,6 @@ If the incoming data is wrong, the system then sends a new XMPP ``iq`` stanza of
          <bad-request xmlns='urn:ietf:params:xml:ns:xmpp-stanzas'/>
       </error>
    </iq>
-```
-
-####Condition 8.C
-If the sequence number identifying the challenge is not found on the system, the system returns an XMPP ``iq`` stanza of type ``error``  with an ``<item-not-found>`` message to the [service](#service):
-
-```
-  <iq type='result'
-       from='provisioning.example.org'
-       to='service@example.org/service'
-       id='5'>
-      <error type='cancel'>
-         <item-not-found xmlns='urn:ietf:params:xml:ns:xmpp-stanzas'/>
-      </error>
-   </iq>
-```
-
-```
-<iq type='result'
-       from='provisioning.example.org'
-       to='service@example.org/service'
-       id='26'>
-      <canAccessResponse xmlns='urn:xmpp:iot:provisioning' userToken='USERTOKEN1' result='true'/>
-   </iq>
- 
 ```
 
 
