@@ -1,5 +1,20 @@
 ## Introduction
-This document describes the use case model for the XMPP communication to and from the Provisioning Server in the Clayster system. 
+This document describes the use case model for the XMPP communication to and from the Provisioning Server in the Clayster system. The Provisioning Server stores a set of rules defining: 
+
+-  who can communicate with whom (**friendship**)
+
+but also
+
+- which kind of operation can be performed:
+ - accept/reject specific **readout** request, 
+ - accept/reject specific **control** request 
+
+- by whom, identified by:
+ - **JID** of the requesting XMPP client, and
+ - **Tokens** (device, servive and/or user tokens) which identifying the requesting party 
+
+Tokens can be used if you want to assign a particular device or service specific access rules, regardless of the JID used to perform the action. In this case, the device or service identify itself in the network using X.509 certificates. The service or device can request a token from the Provisioning Server by sending the public part of its certificate to the Provisioning Sever. The token can the be used in future requests and can be propagated in the network if multiple parties are being part of the operation. 
+
 > Related Specifications:  
 > [XEP-0324 Internet of Things - Provisioning]
 
