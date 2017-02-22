@@ -600,6 +600,30 @@ If the incoming data is wrong, the system sends a new XMPP ``iq`` stanza of type
 
 ## Service sends user logged in message
 
+###Step 1
+
+The service sends a XMPP ``message`` stanza with an ``userLoggedIn`` message to notify the system that a user has logged in to the service.
+
+```
+<message from='service@example.org/service'
+            to='provisioning.example.org'>
+      <userLoggedIn xmlns='urn:xmpp:iot:provisioning' serviceToken='SERVICETOKEN1' userToken='USERTOKEN1' userName='Kermit' />
+   </message>
+```
+
+###Step 2
+
+The system parses the incoming ``message`` stanza.
+
+
+###Step 3
+
+The system checks if a corresponding token object can be found in the database, see Condition 3.A, 3.B and 3.C below:
+
+#### Condition 3.A
+
+The corresponding Token object can be found in the database. The system updates the username property for the Token object stored in the database with the value specified in the ``username```attribute in the ``userLoggedIn`` message.
+
 [Back to Use Case List](#use-case-list)
 
 
