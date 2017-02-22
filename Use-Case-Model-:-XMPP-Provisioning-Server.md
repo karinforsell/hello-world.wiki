@@ -140,7 +140,7 @@ In the ``canRead`` message, the device can optionally specify restrictions on wh
 The system parses the incomming iq stanza request 
 
 ###Step 3  
-The system checks the Provisioning Rules to see whether the Device has a readout access rule defined for the specified XMPP Client and tokens, and if so which of the requested data it is allowed the requsting party is allowed to read, see the different conditions 3.A, 3.B, 3.C and 3.D below.
+The system checks the Provisioning Rules to see whether the Device has a readout access rule defined for the requesting party (XMPP Client together with the tokens), and if so which of the requested data the requsting party is allowed to read, see the different conditions 3.A, 3.B, 3.C and 3.D below.
 
 ####Condition 3.A
 If a readout access rule for the [Device](#device) exists and the requesting party (XMPP client together with tokens) is allowed to read all the requested data, the system sends an XMPP ``iq`` stanza of type ``result`` with an ``<canReadResponse>`` message with attribute ``result='true'`` back to the device:
@@ -203,66 +203,82 @@ When a [Device](#device) receives a "new" control request from an XMPP Client, i
 The [Device](#device) sends an XMPP ``iq`` stanza of type ``get`` with an ``<canRead>`` message to the system to ask if a specified XMPP Client (identified by the jid attribute in the ``<canControl>`` message), together with the optionally specified tokens (given by the ``deviceToken``, ``serviceToken`` and ``userTokens`` attributes in the ``<canControl>`` message) should be able start a readout from the device:
 
 ```
- <iq type='get'
-       from='device@example.org/device'
+  <iq type='get'
+       from='concentrator@example.org/plc'
        to='provisioning.example.org'
-       id='14'>
-      <canRead xmlns='urn:xmpp:iot:provisioning' jid='master@example.org' serviceToken='SERVICETOKEN1' userToken='USERTOKEN1'>
-      </canRead>
+       id='18'>
+      <canControl xmlns='urn:xmpp:iot:provisioning' jid='master@example.org' serviceToken='SERVICETOKEN1' userToken='USERTOKEN1'>
+      </canControl>
    </iq>
 ```
 
 In the ``canControl`` message, the device can optionally specify restriction on which nodes (e.g. "Device03" and "Device08") and control parameters (e.g. "Fan1" ) to the XMPP Client wants to get control access to, e.g. 
 
+```
+  <iq type='get'
+       from='concentrator@example.org/plc'
+       to='provisioning.example.org'
+       id='18'>
+      <canControl xmlns='urn:xmpp:iot:provisioning' jid='master@example.org' serviceToken='SERVICETOKEN1' userToken='USERTOKEN1'>
+          <parameter name='Output'/>
+      </canControl>
+   </iq>
+```
+
 ###Step 2
 The system parses the incomming iq stanza request 
 
 ###Step 3  
-The system checks the Provisioning Rules to see whether the Device has a control access rule defined for the requsting party (XMPP Client togteher with tokens), and if so which of the node and parameters that the requsting party is allowed to control, see the different conditions 3.A, 3.B, 3.C and 3.D below.
+The system checks the Provisioning Rules to see whether the Device has a control access rule defined for the requesting party (XMPP Client togteher with tokens), and if so which of the nodes and parameters that the requesting party is allowed to control, see the different conditions 3.A, 3.B, 3.C and 3.D below.
 
 ####Condition 3.A
 If a control access rule for the [Device](#device) exists and the requsting party (XMPP client together with tokens) is allowed to control everything specified in the ``canControl`` request, the system sends an XMPP ``iq`` stanza of type ``result``  with an ``<canReadResponse>`` message with attribute ``result='true'`` back to the device:
 
 ```
-<iq type='result'
+ <iq type='result'
        from='provisioning.example.org'
-       to='device@example.org/device'
-       id='14'>
-      <canReadControl xmlns='urn:xmpp:iot:provisioning' jid='master@example.org' result='true'>
-      </canControlResponse>
+       to='concentrator@example.org/plc'
+       id='18'>
+      <canControlResponse xmlns='urn:xmpp:iot:provisioning' jid='master@example.org' result='true'/>
    </iq>
                                 
 ```
 ####Condition 3.B
-If a control access rule for the [Device](#device) exists and the requesting party (XMPP client together with tokens) is only allowed to control some nodes and or some parameters in the request, the system sends an XMPP ``iq`` stanza of type ``result`` with an ``<canReadResponse>`` message with attribute ``result='true'`` back to the device, and in the message specify the node and field restrictions, for example:
+If a control access rule for the [Device](#device) exists and the requesting party (XMPP client together with tokens) is only allowed to control some nodes and/or some parameters in the request, the system sends an XMPP ``iq`` stanza of type ``result`` with an ``<canReadResponse>`` message with attribute ``result='true'`` back to the device, and in the message specify the node and field restrictions, for example:
 
 ```
-<iq type='result'
+ <iq type='result'
        from='provisioning.example.org'
-       to='device@example.org/device'
-       id='14'>
-      <canReadResponse xmlns='urn:xmpp:iot:provisioning' jid='master@example.org' momentary='true' result='true'>
-         <node nodeId='Device02'/>
-      </canReadResponse>
-   </iq>
-                                
+       to='concentrator@example.org/plc'
+       id='18'>
+      <canControlResponse xmlns='urn:xmpp:iot:provisioning' jid='master@example.org' result='true'>
+          <node nodeId='DigitalOutput2'/>
+          <node nodeId='DigitalOutput3'/>
+      </canControlResponse>
+   </iq>                          
 ```
 ####Condition 3.C
-If a readout access rule for the [Device](#device) exists and the requsting party (XMPP client together with tokens) is not allowed to read requested data from the device, the system sends an XMPP ``iq`` stanza of type ``result`` with an ``<canControlResponse>`` message with attribute ``result='false'`` back to the device:
+If a readout access rule for the [Device](#device) exists and the requsting party (XMPP client together with tokens) is not allowed to control the device as requested, the system sends an XMPP ``iq`` stanza of type ``result`` with an ``<canControlResponse>`` message with attribute ``result='false'`` back to the device:
 
-```                         
+```
+   <iq type='result'
+       from='provisioning.example.org'
+       to='concentrator@example.org/plc'
+       id='18'>
+      <canControlResponse xmlns='urn:xmpp:iot:provisioning' jid='master@example.org' result='false'/>
+   </iq>                        
 ```
 
 ####Condition 3.D
 If a control access rule for the [Device](#device) does not exists, the system must able to notify the owner of the device about a new descission to be made concerning the control request. How this interaction with the owner is handled is described in the documents Use Case Model : REST API. Since the readout access rule does not exist, the system sends an XMPP ``iq`` stanza of type ``result``  with an ``<canControlResponse>`` message with attribute ``result='false'`` back to the device:
 
 ```
-  <iq type='result'
+   <iq type='result'
        from='provisioning.example.org'
-       to='device@example.org/device'
-       id='9'>
-      <canControlResponse xmlns='urn:xmpp:iot:provisioning' jid='client1@example.org' result='false'/>
-   </iq>                            
+       to='concentrator@example.org/plc'
+       id='18'>
+      <canControlResponse xmlns='urn:xmpp:iot:provisioning' jid='master@example.org' result='false'/>
+   </iq>                           
 ```
 
 [Back to Use Case List](#use-case-list)
