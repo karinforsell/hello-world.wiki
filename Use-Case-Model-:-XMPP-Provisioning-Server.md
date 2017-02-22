@@ -622,7 +622,7 @@ The system checks if a corresponding token object can be found in the database, 
 
 #### Condition 3.A
 
-The corresponding Token object can be found in the database. The system updates the username property for the Token object stored in the database with the value specified in the ``username```attribute in the ``userLoggedIn`` message.
+The corresponding Token object can be found in the database. The system updates the username property for the Token object stored in the database with the value specified in the ``username``attribute in the ``userLoggedIn`` message.
 
 [Back to Use Case List](#use-case-list)
 
@@ -635,7 +635,7 @@ In the following section all the Actors within the XMPP Thing Registry [Use Case
 In the context of this use case model, a device represents a Thing connected to the Internet, which can communicate with other parties over XMPP.
 
 ###Service
-In the context of this use case model, a service represents some software in another system that service users can connect to and interact with (using XMPP, HTTP or some other means). The service can identyfy users based on some credentials. The service can communicate with the Provisioning Server and Things over XMPP.
+In the context of this use case model, a service represents some software in another system that service users can connect to and interact with (using XMPP, HTTP or some other means). The service can identify users based on some credentials. The service can communicate with the Provisioning Server and Things over XMPP.
 
 
 [//]: # ( )
