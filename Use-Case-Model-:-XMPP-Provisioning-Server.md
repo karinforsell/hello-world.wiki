@@ -13,7 +13,7 @@ and also
  - **JID** of the requesting XMPP client, and 
  - (Optional) **Tokens** (device, service and/or user tokens), which identifies the requesting party 
 
-( and finally 
+( and finally ?? 
 
 - if a user should have access to a specific service or not , see Note below)
 
