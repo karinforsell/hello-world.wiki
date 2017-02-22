@@ -10,8 +10,8 @@ but also
  - accept/reject specific **control** request 
 
 - by whom:
- - **JID** of the requesting XMPP client, and (optionally)
- - **Tokens** (device, service and/or user tokens), which identifies the requesting party 
+ - **JID** of the requesting XMPP client, and 
+ - (Optional) **Tokens** (device, service and/or user tokens), which identifies the requesting party 
 
 Tokens can be used if you want to assign a particular device, service or user specific access rules, regardless of the JID used to perform the action:
 
