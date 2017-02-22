@@ -98,7 +98,7 @@ If a friend rule for the [Device](#device) exists , but the XMPP client is not a
 ```
 
 ####Condition 3.C
-If a friend rule for the [Device](#device) does not exists, the system must able to notify the device owner about a new descission to make concerning the new friendship request. How this interaction with the owner is handled is described in the documents Use Case Model : Device Owner Portal and Use Case Model : REST API. Since the friend rule does not exist, the system sends an XMPP ``iq`` stanza of type ``result`` with an ``<isFriendResponse>`` message with attribute ``result='false'`` back to the device:
+If a friend rule for the [Device](#device) does not exists, the system must able to notify the device owner about a new decision to make concerning the new friendship request. How this interaction with the owner is handled is described in the documents Use Case Model : Device Owner Portal and Use Case Model : REST API. Since the friend rule does not exist, the system sends an XMPP ``iq`` stanza of type ``result`` with an ``<isFriendResponse>`` message with attribute ``result='false'`` back to the device:
 
 ```
   <iq type='result'
@@ -133,7 +133,7 @@ In the ``canRead`` message, the device can optionally specify restrictions on wh
 
 ```
  <iq type='get'
-       from='device@example.org/device'
+       from='concentrator@example.org/plc'
        to='provisioning.example.org'
        id='14'>
       <canRead xmlns='urn:xmpp:iot:provisioning' jid='master@example.org' momentary='true' serviceToken='SERVICETOKEN1' userToken='USERTOKEN1'>
@@ -155,7 +155,7 @@ If a readout access rule for the [Device](#device) exists and the requesting par
 ```
 <iq type='result'
        from='provisioning.example.org'
-       to='device@example.org/device'
+       to='concentrator@example.org/plc'
        id='14'>
       <canReadResponse xmlns='urn:xmpp:iot:provisioning' jid='master@example.org' result='true'>
       </canReadResponse>
@@ -168,7 +168,7 @@ If a readout access rule for the [Device](#device) exists and requesting party (
 ```
 <iq type='result'
        from='provisioning.example.org'
-       to='device@example.org/device'
+       to='concentrator@example.org/plc'
        id='14'>
       <canReadResponse xmlns='urn:xmpp:iot:provisioning' jid='master@example.org' momentary='true' result='true'>
          <node nodeId='Device02'/>
@@ -182,19 +182,19 @@ If a readout access rule for the [Device](#device) exists and the requesting par
 ```
   <iq type='result'
        from='provisioning.example.org'
-       to='device@example.org/device'
+       to='concentrator@example.org/plc'
        id='14'>
-      <isFriendResponse xmlns='urn:xmpp:iot:provisioning' jid='client1@example.org' result='false'/>
+      <canReadResponse xmlns='urn:xmpp:iot:provisioning' jid='client1@example.org' result='false'/>
    </iq>                            
 ```
 
 ####Condition 3.C
-If a readout access rule for the [Device](#device) does not exists, the system must able to notify the owner of the device about a new descission to be made concerning the readout request. How this interaction with the owner is handled is described in the documents Use Case Model : Device Owner Portal and Use Case Model : Device Owner Portal. Since the readout access rule does not exist, the system sends an XMPP ``iq`` stanza of type ``result``  with an ``<isFriendResponse>`` message with attribute ``result='false'`` back to the device:
+If a readout access rule for the [Device](#device) does not exists, the system must able to notify the owner of the device about a new decision to be made concerning the readout request. How this interaction with the owner is handled is described in the documents Use Case Model : Device Owner Portal and Use Case Model : Device Owner Portal. Since the readout access rule does not exist, the system sends an XMPP ``iq`` stanza of type ``result`` with an ``<canReadResponse>`` message with attribute ``result='false'`` back to the device:
 
 ```
   <iq type='result'
        from='provisioning.example.org'
-       to='device@example.org/device'
+       to='concentrator@example.org/plc'
        id='14'>
       <canReadResponse xmlns='urn:xmpp:iot:provisioning' jid='client1@example.org' result='false'/>
    </iq>                            
