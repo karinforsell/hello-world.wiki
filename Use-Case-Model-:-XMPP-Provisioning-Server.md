@@ -311,6 +311,17 @@ The provisioning server should only send such messages to clients that have prev
 
 ## Provisioning Server recommends friendship
 
+The Provisioning Server can, apart from accepting new friendships and rejecting old friendships, also recommend new friendships. In this case, the Provisioning Server simply sends an XMPP ``message`` stanza with a ``friend`` message to one or both of the soon to be friends, as follows:
+   
+```                 
+   <message from='provisioning.example.org'
+            to='device@example.org'>
+      <friend xmlns='urn:xmpp:iot:provisioning' jid='client2@example.org'/>
+   </message>
+```
+                
+Note that the receptor can still ask the Provisioning Server if it can form a friendship with the suggested friend, using the ``isFriend`` command.
+
 [Back to Use Case List](#use-case-list)
 
 
