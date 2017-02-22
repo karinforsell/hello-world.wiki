@@ -293,9 +293,7 @@ If a control access rule for the [Device](#device) does not exists, the system m
 
 ## Provisioning Server removes friendship
 
-###Step 1
-
-If the provisioning server decides that two friends in the network should no longer be friends and communicate with each other, it simply sends a XMPP ``message`` to at least one of the friends as follows:
+If the Provisioning Server decides that two friends in the network should no longer be friends and communicate with each other, it simply sends a XMPP ``message`` to at least one of the friends as follows:
 
 ```
  <message from='provisioning.example.org'
@@ -311,7 +309,7 @@ The provisioning server should only send such messages to clients that have prev
 
 ## Provisioning Server recommends friendship
 
-The Provisioning Server can, apart from accepting new friendships and rejecting old friendships, also recommend new friendships. In this case, the Provisioning Server simply sends an XMPP ``message`` stanza with a ``friend`` message to one or both of the soon to be friends, as follows:
+The Provisioning Server can, apart from accepting new friendships and rejecting old friendships, also recommend new friendships. The Provisioning Server simply sends an XMPP ``message`` stanza with a ``friend`` message to one or both of the soon to be friends, as follows:
    
 ```                 
    <message from='provisioning.example.org'
@@ -326,6 +324,29 @@ Note that the receptor can still ask the Provisioning Server if it can form a fr
 
 
 ## Provisioning Server clears device cache
+
+When the provisioning server updates access rights and user privileges in the system, it will send a clearCache command to corresponding devices. If a device was offline during the change, the provisioning server must send the clearCache message when the device comes online again. To acknowledge the receipt of the command, the client responds with a clearCacheResponse element. This response message does not contain any information on what was done by the client. It simply acknowledges the receipt of the command, to make sure the provisioning server does not resend the clear cache command again.
+
+>**Note:** 
+The clearCache command does not include information on what has been changed, so the device needs to clear the entire cache. This to avoid complexities in making sure updates made to the provisioning rules works in all cases, and to minimize complexity in the implementation of the protocol on the sensor side. It is also not deemed to decrease network performance, since changing provisioning rules for a device is an exceptional event and therefore does not affect performance during normal operation.
+
+### Step 1
+
+The Provisioning Server sends a ``iq`` of type ``set`` to the device:
+
+```
+<iq type='set'
+       from='provisioning.example.org'
+       to='device@example.org'
+       id='23'>
+      <clearCache xmlns='urn:xmpp:iot:provisioning'/>
+   </iq>
+```
+
+### Step 2
+
+The device sends a ``clearCacheResponse`` back to the Provisioning Server informing the system on weather the cached was successfully cleared or not..
+
 
 [Back to Use Case List](#use-case-list)
 
