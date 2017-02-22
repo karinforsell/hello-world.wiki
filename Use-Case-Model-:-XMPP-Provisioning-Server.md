@@ -251,7 +251,7 @@ If a control access rule for the [Device](#device) exists and the requsting part
                                 
 ```
 ####Condition 3.B
-If a control access rule for the [Device](#device) exists and the requesting party (XMPP client together with tokens) is only allowed to control some nodes and/or some parameters in the request, the system sends an XMPP ``iq`` stanza of type ``result`` with an ``<canReadResponse>`` message with attribute ``result='true'`` back to the device, and in the message specify the node and field restrictions, for example:
+If a control access rule for the [Device](#device) exists and the requesting party (XMPP client together with tokens) is only allowed to control some nodes and/or some parameters in the request, the system sends an XMPP ``iq`` stanza of type ``result`` with an ``<canReadResponse>`` message with attribute ``result='true'`` back to the device, and in the message specifies the node and/or field restrictions, for example:
 
 ```
  <iq type='result'
