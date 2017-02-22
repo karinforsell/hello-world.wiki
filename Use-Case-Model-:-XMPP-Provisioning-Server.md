@@ -5,7 +5,7 @@ This document describes the use case model for the XMPP communication to and fro
 
 and also
 
-- which kind of operation can be performed:
+- which kind of operation that can be performed on a specific device:
  - accept/reject specific **readout** request, 
  - accept/reject specific **control** request 
 
