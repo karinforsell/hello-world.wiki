@@ -293,6 +293,19 @@ If a control access rule for the [Device](#device) does not exists, the system m
 
 ## Provisioning Server removes friendship
 
+###Step 1
+
+If the provisioning server decides that two friends in the network should no longer be friends and communicate with each other, it simply sends a XMPP ``message`` to at least one of the friends as follows:
+
+```
+ <message from='provisioning.example.org'
+            to='device@example.org'>
+      <unfriend xmlns='urn:xmpp:iot:provisioning' jid='client2@example.org'/>
+   </message>
+```
+
+The provisioning server should only send such messages to clients that have previously asked the provisioning server if friendship requests should be accepted or not.
+
 [Back to Use Case List](#use-case-list)
 
 
