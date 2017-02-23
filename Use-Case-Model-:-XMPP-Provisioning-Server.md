@@ -555,23 +555,23 @@ For reasons the Provisioning Server (system) determines, it can challenge the us
 The system sends an XMPP ``iq`` stanza of type ``get``  with an ``<tokenChallenge>`` message to the party sending the token, e.g.
 
 ```
-<iq type='result'
+<iq type='get'
        from='provisioning.example.org'
        to='device@example.org/device'
-       id='4'>
-      <getTokenChallenge xmlns='urn:xmpp:iot:provisioning' seqnr='1'>BASE-64 ENCODED ENCRYPTED CHALLENGE</getTokenChallenge>
-   </iq>
+       id='6'>
+      <tokenChallenge xmlns='urn:xmpp:iot:provisioning' token='TOKEN'>BASE-64 encoded challenge</tokenChallenge>
+   </iq>     
 ```
 
 ###Step 2
 The receiving party (in the example above a device) base64 decodes the incoming data in the ``<tokenChallenge>`` and then decrypts the data using the private key of the certificate. Then, the party then sends a new XMPP ``iq`` stanza of type ``result``  with an ``<tokenChallengeResponse>`` message containg the result:
 
 ```
-  <iq type='get'
+   <iq type='result'
        from='device@example.org/device'
        to='provisioning.example.org'
-       id='5'>
-      <tokenChallengeResponse xmlns='urn:xmpp:iot:provisioning' seqnr='1'>BASE-64 ENCODED RESULT</tokenChallengeResponse>
+       id='6'>
+      <tokenChallengeResponse xmlns='urn:xmpp:iot:provisioning'>BASE-64 encoded response</tokenChallengeResponse>
    </iq>
 ```
 
