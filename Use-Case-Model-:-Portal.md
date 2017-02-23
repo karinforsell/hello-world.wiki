@@ -7,8 +7,11 @@ This document describes the use case model for the Clayster Exchange web portal.
 
 ## Use Case List
 
+- [Owner registers new account](#owner-registers-new-account)
+- [Owner resets password for account](#owner-resets-password-for-account)
 - [Owner logs in with portal user credentials](#owner-logs-in-using-portal-user-credentials)
 - [Owner logs in using TeliaEID](#owner-logs-in-using-teliaeid)
+- [Owner edits account](#owner-edits-account)
 - [Owner to be claims Thing](#owner-to-be-claims-thing)
 - [Owner lists Things](#owner-lists-things)
 - [Owner edits properties for Thing](#owner-disowns-thing)
@@ -29,6 +32,15 @@ This document describes the use case model for the Clayster Exchange web portal.
 - [Owner edits registration unit](#owner-edits-registration-unit)
 - [Owner removes registration unit](#owner-removes-registration-unit)
 
+## Owner registers new account
+
+[Back to Use Case List](#use-case-list)
+
+
+## Owner resets password for account
+
+[Back to Use Case List](#use-case-list)
+
 
 ## Owner logs in with portal user credentials
 
@@ -36,6 +48,11 @@ This document describes the use case model for the Clayster Exchange web portal.
 
 
 ## Owner logs in using TeliaEID
+
+[Back to Use Case List](#use-case-list)
+
+
+## Owner edits account
 
 [Back to Use Case List](#use-case-list)
 
@@ -141,7 +158,7 @@ In the following section all the Actors within the XMPP Thing Registry [Use Case
 
 ### Owner
  
-In the context of this use case model, a device owner represents a user that logs in via the Clayster Exchange Portal.
+In the context of this use case model, a owner represents a user that can own one or more Things that can log in via the Clayster Exchange Portal to claim Things and to administer provisioning rules for its own claimed Things.
 
 
 [//]: # ( )
