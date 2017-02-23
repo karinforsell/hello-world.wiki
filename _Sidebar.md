@@ -10,6 +10,7 @@
 - [[Use Case Model : XMPP Thing Registry]]
 - [[Use Case Model : XMPP Provisioning Server]]
 - [[Use Case Model : Portal]]
+- [[Use Case Model : REST API]]
 
 **Technology**
 - [[XMPP]]
