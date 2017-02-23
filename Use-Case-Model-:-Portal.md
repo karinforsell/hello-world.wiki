@@ -5,25 +5,35 @@ This document describes the use case model for the XMPP communication to and fro
 
 ## Actors
 
-- [Device](#device)
-- [Service](#service)
+- [Owner](#owner)
 
 ## Use Case List
 
-- [Owner logs in using portal user credentials](#owner-logs-in-using-portal-user-credentionals)
+- [Owner logs in using portal user credentials](#owner-logs-in-using-portal-user-credentials)
 - [Owner logs in using TeliaEID](#owner-logs-in-using-teliaeid)
 - [Owner to be claims Thing](#owner-to-be-claims-thing)
-- [Owner lists claimed Things](#owner-lists-claimed-thing)
+- [Owner lists Things](#owner-lists-things)
 - [Owner edits properties for Thing](#owner-disowns-thing)
 - [Owner edits properties for multiple Thing](#owner-disowns-thing)
+- [Owner edits friendship rules for Thing](#owner-edits-friendship-rules-for-thing)
+- [Owner edits friendship rules for multiple Things](#owner-edits-friendship-rules-for-multiple-things)
+- [Owner edits read rules for Thing](#owner-edits-read-rules-for-thing)
+- [Owner edits read rules for multiple Things](#owner-edits-read-rules-for-multiple-things)
+- [Owner edits control rules for Thing](#owner-edits-control-rules-for-thing)
+- [Owner edits control rules for multiple Things](#owner-edits-control-rules-for-multiple-things)
 - [Owner clears cache for Thing](#owner-clears-cache-for-thing)
 - [Owner clears cache for multiple Things](#owner-clears-cache-for-multiple-things)
 - [Owner resets rules for Thing](#owner-resets-rules-for-thing)
 - [Owner resets rules for multiple Things](#owner-resets-rules-for-multiple-things)
+- [Owner receives and handles rules notifications](#owner-receives-and-handles-rules-notifications)
+- [Owner lists registration units](#owner-lists-registration-units)
+- [Owner adds registration unit](#owner-adds-registration-unit)
+- [Owner edits registration unit](#owner-edits-registration-unit)
+- [Owner removes registration unit](#owner-removes-registration-unit)
 
 [Back to Use Case List](#use-case-list)
 
-
+ 
 ## Owner edit read rules for Thing
 
 [Back to Use Case List](#use-case-list)
