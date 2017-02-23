@@ -1,6 +1,25 @@
+## Introduction
+
+This document describes the software architecture of Clayster Exchange. 
+
 ## Architectural Representation
 
-## Architectural Goals and Constraints
+## Goals and Constraints
+The goal of the system is to create a backend system with focus on Thing Registry and Provisioning. 
 
-The goal of the syetm is to create a system with focus on Thing Registry and Provisioning.
-The server part of the system .NET based which uses the Clayster.
+## Logical View
+The logical view is concerned with the functionality that the system provides to end-users.
+
+## Use Caes View
+
+## Process View
+
+### Backend
+
+### Frontend
+
+## Deployment View
+
+## Size and Performance
+
+
