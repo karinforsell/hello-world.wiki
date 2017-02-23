@@ -1,7 +1,5 @@
 ## Introduction
-This document describes the use case model for the XMPP communication to and from the Provisioning Server in the Clayster system. 
-> Related Specifications:  
-> [XEP-0324 Internet of Things - Provisioning]
+This document describes the use case model for the Clayster Exchange web portal. 
 
 ## Actors
 
@@ -9,7 +7,7 @@ This document describes the use case model for the XMPP communication to and fro
 
 ## Use Case List
 
-- [Owner logs in using portal user credentials](#owner-logs-in-using-portal-user-credentials)
+- [Owner logs in with portal user credentials](#owner-logs-in-using-portal-user-credentials)
 - [Owner logs in using TeliaEID](#owner-logs-in-using-teliaeid)
 - [Owner to be claims Thing](#owner-to-be-claims-thing)
 - [Owner lists Things](#owner-lists-things)
@@ -31,76 +29,108 @@ This document describes the use case model for the XMPP communication to and fro
 - [Owner edits registration unit](#owner-edits-registration-unit)
 - [Owner removes registration unit](#owner-removes-registration-unit)
 
-[Back to Use Case List](#use-case-list)
 
- 
-## Owner edit read rules for Thing
+## Owner logs in with portal user credentials
 
 [Back to Use Case List](#use-case-list)
 
 
-## Owner views control rules for Thing
+## Owner logs in using TeliaEID
 
 [Back to Use Case List](#use-case-list)
 
 
-## Owner edit control rules for Thing
+## Owner to be claims Thing
 
 [Back to Use Case List](#use-case-list)
 
 
-## Owner read fields from a Thing
+## Owner lists Things
 
 [Back to Use Case List](#use-case-list)
 
 
-
-## Owner logs in 
-
-[Back to Use Case List](#use-case-list)
-
-
-## Owner to be claims a Thing
+## Owner edits properties for Thing
 
 [Back to Use Case List](#use-case-list)
 
 
-## Owner lists claimed Things
+## Owner edits properties for multiple Thing] 
 
 [Back to Use Case List](#use-case-list)
 
 
-## Owner edit Thing 
+## Owner edits friendship rules for Thing
 
 [Back to Use Case List](#use-case-list)
 
 
-## Owner edits Thing
+## Owner edits friendship rules for multiple Things
 
 [Back to Use Case List](#use-case-list)
 
 
-## Owner disowns Thing
+## Owner edits read rules for Thing
 
 [Back to Use Case List](#use-case-list)
 
 
-## Owner edit read rules for Thing
+## Owner edits read rules for multiple Things
 
 [Back to Use Case List](#use-case-list)
 
 
-## Owner views control rules for Thing
+## Owner edits control rules for Thing
 
 [Back to Use Case List](#use-case-list)
 
 
-## Owner edit control rules for Thing
+## Owner edits control rules for multiple Things
 
 [Back to Use Case List](#use-case-list)
 
 
-## Owner read fields from a Thing
+## Owner clears cache for Thing
+
+[Back to Use Case List](#use-case-list)
+
+
+## Owner clears cache for multiple Things
+
+[Back to Use Case List](#use-case-list)
+
+
+## Owner resets rules for Thing
+
+[Back to Use Case List](#use-case-list)
+
+
+## Owner resets rules for multiple Things
+
+[Back to Use Case List](#use-case-list)
+
+
+## Owner receives and handles rules notifications
+
+[Back to Use Case List](#use-case-list)
+
+
+## Owner lists registration units
+
+[Back to Use Case List](#use-case-list)
+
+
+## Owner adds registration unit
+
+[Back to Use Case List](#use-case-list)
+
+
+## Owner edits registration unit
+
+[Back to Use Case List](#use-case-list)
+
+
+## Owner removes registration unit
 
 [Back to Use Case List](#use-case-list)
 
