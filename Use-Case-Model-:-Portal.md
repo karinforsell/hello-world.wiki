@@ -14,6 +14,7 @@ This document describes the use case model for the Clayster Exchange web portal.
 - [Owner edits account](#owner-edits-account)
 - [Owner to be claims Thing](#owner-to-be-claims-thing)
 - [Owner lists Things](#owner-lists-things)
+- [Owner searches Things](#owner-searches-things)
 - [Owner edits properties for Thing](#owner-disowns-thing)
 - [Owner edits properties for multiple Thing](#owner-disowns-thing)
 - [Owner edits friendship rules for Thing](#owner-edits-friendship-rules-for-thing)
