@@ -1,6 +1,16 @@
 
-# Clayster Exchange REST API
+# Clayster Exchange REST APIs
 ## Account Events
+
+The Account Events REST API lets you get and update Account Events stored for an Account. There are types of Account Events that can exist for an account:
+
+- FRIENDSHIP_REQUEST = 0
+- THING_CLAIMED = 1;
+- NEW_NODE_TO_READ = 2;
+- CERTIFICATE_INVALIDATED = 3;
+- NEW_NODE_TO_CONTROL = 4;
+- CERTIFICATE_INVALIDATED2 = 5;
+
 
 Resource URI|Description
 :---|:---
@@ -953,7 +963,7 @@ Value|boolean|
 System.String[]
 
 ###ControlRuleType
-System.String[]
+enum ControlRuleType { Service, Device, User, Controller, Parameter }
 
 ###ReadRuleType
-System.String[]
+export enum ReadRuleType { Service, Device, User, Reader, Type, Field }
