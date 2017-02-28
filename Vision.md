@@ -5,12 +5,12 @@
 Resource URI|Description
 :---|:---
 [GET accountevents](#GET-accountevents)|Gets all account events.
+[GET accountevents/old](#GET-accountevents/old)|Gets all account events.
 [PUT accountevents/{EventId}/friendships/{Action}](#PUT-accountevents/{EventId}/friendships/{Action})|Allow or deny new connections.
 [PUT accountevents/{EventId}/invalidcertificates/{Accept}](#PUT-accountevents/{EventId}/invalidcertificates/{Accept})|Perform an action for a control request from a client.
 [GET accountevents/{EventId}/newnodetoread](#GET-accountevents/{EventId}/newnodetoread)|Get new node to read info
 [PUT accountevents/acknowledge](#PUT-accountevents/acknowledge)|Acknowledge an array of AccountEvent without any action.
 [PUT accountevents/devicerules/{TokenId}/{Action}](#PUT-accountevents/devicerules/{TokenId}/{Action})|Perform an action for a device request.
-[GET accountevents/old](#GET-accountevents/old)|Gets all account events.
 [PUT accountevents/readerrules/{Jid}/{Action}](#PUT-accountevents/readerrules/{Jid}/{Action})|Perform an action for a reader request.
 [PUT accountevents/servicerules/{TokenId}/{Action}](#PUT-accountevents/servicerules/{TokenId}/{Action})|Perform an action for a service request.
 
