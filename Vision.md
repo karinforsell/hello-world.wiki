@@ -1,5 +1,5 @@
 
-# /Services/Exchange.ext
+# Clayster Exchange REST API
 ## Account Events
 
 Resource URI|Description
@@ -104,7 +104,6 @@ Resource URI|Description
 [POST things/{Jid}/unregister](#POST-things/{Jid}/unregister)|Unregister a thing (debug).
 [PUT things/{ThingId}/controlrules](#PUT-things/{ThingId}/controlrules)|Set the thing read rules.
 [PUT things/{ThingId}/readrules](#PUT-things/{ThingId}/readrules)|Set the thing read rules.
-[POST things/tags/{Jid}/{NodeId}/{SourceId}/{CacheType}/{TagType}/{TagName}/{TagValue}](#POST-things/tags/{Jid}/{NodeId}/{SourceId}/{CacheType}/{TagType}/{TagName}/{TagValue})|Disown a thing.
 [POST token](#POST-token)|Update a token for an account.
 
 ## User infos
@@ -117,8 +116,6 @@ Resource URI|Description
 [PUT userinfos/{Jid}](#PUT-userinfos/{Jid})|Update a registration device.
 [POST userinfos/{Jid}/pin](#POST-userinfos/{Jid}/pin)|Validate a registration device with a PIN code.
 
-Web Service Interface for the Provisioning server.
-NOTE: These web services can ONLY be accessed through HTTPS.
 
 ***
 
