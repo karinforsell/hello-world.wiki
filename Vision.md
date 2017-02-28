@@ -14,7 +14,7 @@ The Account Events REST API lets you get and update Account Events stored for an
 
 Resource URI|Description
 :---|:---
-[GET accountevents](#GET-accountevents)|Gets all account events.
+[GET accountevents](#get-accountevents)|Gets all account events.
 [GET accountevents/old](#GET-accountevents/old)|Gets all account events.
 [PUT accountevents/{EventId}/friendships/{Action}](#PUT-accountevents/{EventId}/friendships/{Action})|Allow or deny new connections.
 [PUT accountevents/{EventId}/invalidcertificates/{Accept}](#PUT-accountevents/{EventId}/invalidcertificates/{Accept})|Perform an action for a control request from a client.
