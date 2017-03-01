@@ -30,17 +30,14 @@ Everyone|Deny|EveryoneDenyConnections|Deny all future friend requests from this 
 
 Who|Fields|Action|Description
 :---|:---|:---|:---
- | |
 **Reader**| | |
 Reader|All|ReaderCanReadAllFields|Allow this Reader to read all fields from this Thing
 Reader|Selected|ReaderCanReadSelectedFields|Allow this Reader (Jid) to read selected fields from this Thing
 Reader|No|ReaderCanReadNoFields|Deny this Reader to read any fields from this Thing
- | |
 **Domain**| | |
 Domain|All|DomainCanReadAllFields|Alllow anyone from this XMPP Domain to read all fields from this Thing
 Domain|Selected|DomainCanReadSelectedFields|Allow anyone from this XMPP Domain to read selected fields from this Thing
 Domain|No|DomainCanReadNoFields|Deny anyone from this XMPP Domain to read any fields from this Thing
- | |
 **Everyone**| | |
 Everyone|All|EveryoneCanReadAllFields|Allow Everyone to read all fields from this Thing
 Everyone|Selected|EveryoneCanReadSelectedFields|Allow Everyone to read selected fields from this Thing
