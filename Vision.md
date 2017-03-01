@@ -1,3 +1,11 @@
+## List of Content
+
+- [Resources](#resources)
+- [Data Structures](#data-structures)
+- [Enumerations](#enumerations)
+
+
+## Resources
 
 ### Account Events
 
@@ -898,8 +906,8 @@ ByParameter|[ControlRuleStub[]](#controlrulestub)
 CertificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)
 
 ###ReadRules
-Field|Type|Optional
-:---|:---|:---
+Field|Type
+:---|:---
 ByService|[ReadRuleStub[]](#readrulestub)|
 ByDevice|[ReadRuleStub[]](#readrulestub)|
 ByReader|[ReadRuleStub[]](#readrulestub)|
@@ -937,7 +945,10 @@ RuleType|[ReadRuleType](#readruletype)
 ## Enumerations
 
 ###TagStubType
-System.String[]
+|Enum Value|Description
+|:---|:---|
+|String|The Tag represents a string value.
+|Numerical|The Tag represents a numerical value.
 
 ###ControlRuleType
 |Enum Value|Description
