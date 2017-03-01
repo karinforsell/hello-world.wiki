@@ -6,7 +6,7 @@
 Resource URI|Description
 :---|:---
 [GET accountevents](#GET+accountevents)|Gets all account events.
-[PUT accountevents/{EventId}/friendships/{Action}](#PUT+accountevents%2F%7BEventId%7D%2Ffriendships%2F%7BAction%7D)|Allow or deny new connections.
+[PUT accountevents/{EventId}/friendships/{Action}](#PUT+accountevents%2F%7BeventId%7D%2Ffriendships%2F%7Baction%7D)|Allow or deny new connections.
 [PUT accountevents/{EventId}/invalidcertificates/{Accept}](#PUT+accountevents%2F%7BEventId%7D%2Finvalidcertificates%2F%7BAccept%7D)|Perform an action for a control request from a client.
 [GET accountevents/{EventId}/newnodetoread](#GET+accountevents%2F%7BEventId%7D%2Fnewnodetoread)|Get new node to read info
 [PUT accountevents/acknowledge](#PUT+accountevents%2Facknowledge)|Acknowledge an array of AccountEvent without any action.
