@@ -845,74 +845,74 @@ Pin|number|Required|The PIN code to verify the device with.
 ###AccountStub
 Name|Type
 :---|:---
-Id|string|
-Password|string|
-OldPassword|string|
-FirstName|string|
-MiddleName|string|
-LastName|string|
-Address|string|
-Zip|string|
-City|string|
-Country|string|
-Company|string|
-Department|string|
-EmailAddress|string|
-CellularPhone|string|
-Description|string|
-PredefinedOwnerId|string|
-Language|string|
-NewEvents|boolean|
-LoggedIn|boolean|
+Id|string
+Password|string
+OldPassword|string
+FirstName|string
+MiddleName|string
+LastName|string
+Address|string
+Zip|string
+City|string
+Country|string
+Company|string
+Department|string
+EmailAddress|string
+CellularPhone|string
+Description|string
+PredefinedOwnerId|string
+Language|string
+NewEvents|boolean
+LoggedIn|boolean
 
 ###TagStub
 Name|Type
 :---|:---
-Name|string|
-Value|string|
-TagType|TagStubType|
+Name|string
+Value|string
+TagType|TagStubType(#tagstubstype)
 
 ###ThingStub
 Name|Type
 :---|:---
-Name|string|
-CanRead|Nullable`1|
-CanConfig|[Nullable`1](#Nullable`1)|
-Public|[Nullable`1](#Nullable`1)|
-AllowNewFriends|[Nullable`1](#Nullable`1)|
+Name|string
+CanRead|bool?
+CanConfig|bool?
+Public|bool?
+AllowNewFriends|bool?
 
 ###UserInfoStub
 Name|Type
 :---|:---
-Jid|string|
-Name|string|
+Jid|string
+Name|string
 
 ###ControlRules
 Name|Type
 :---|:---
-ByService|ControlRuleStub[]|
-ByDevice|[ControlRuleStub[]](#ControlRuleStub[])|
-ByController|[ControlRuleStub[]](#ControlRuleStub[])|
-ByUser|[ControlRuleStub[]](#ControlRuleStub[])|
-ByParameter|[ControlRuleStub[]](#ControlRuleStub[])|
-CertificateExceptions|CertificateExceptionStub[]|
+ByService|[ControlRuleStub[]](#controlrulestub)
+ByDevice|[ControlRuleStub[]](#controlrulestub)
+ByController|[ControlRuleStub[]](#controlrulestub)
+ByUser|[ControlRuleStub[]](#controlrulestub)
+ByParameter|[ControlRuleStub[]](#controlrulestub)
+CertificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)
 
 ###ReadRules
 Name|Type
 :---|:---
-ByService|ReadRuleStub[]|
-ByDevice|[ReadRuleStub[]](#ReadRuleStub[])|
-ByReader|[ReadRuleStub[]](#ReadRuleStub[])|
-ByUser|[ReadRuleStub[]](#ReadRuleStub[])|
-ByType|[ReadRuleStub[]](#ReadRuleStub[])|
-ByField|[ReadRuleStub[]](#ReadRuleStub[])|
-CertificateExceptions|[CertificateExceptionStub[]](#CertificateExceptionStub[])|
+ByService|ReadRuleStub[]](#readrulestub)
+ByDevice|[ReadRuleStub[]](#readrulestub)
+ByReader|[ReadRuleStub[]](#readrulestub)
+ByUser|[ReadRuleStub[]](#readrulestub)
+ByType|[ReadRuleStub[]](#readrulestub)
+ByField|[ReadRuleStub[]](#readrulestub)
+CertificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)
 
 ###CertificateExceptionStub
 Name|Type
 :---|:---
 Thumbprint|string|
-Allow|[Nullable`1](#Nullable`1)|
+Allow|bool?|
 
 ###ControlRuleStub
 Name|Type
@@ -920,9 +920,9 @@ Name|Type
 Value|string|
 DisplayName|string|
 IsToken|boolean|
-Allow|[Nullable`1](#Nullable`1)|
-SubRules|[ControlRules](#ControlRules)|
-RuleType|ControlRuleType|
+Allow|bool?|
+SubRules|bool?|
+RuleType|[ControlRuleType](#controlruletype)
 
 ###ReadRuleStub
 Name|Type
@@ -930,15 +930,9 @@ Name|Type
 Value|string|
 DisplayName|string|
 IsToken|boolean|
-Allow|[Nullable`1](#Nullable`1)|
-SubRules|[ReadRules](#ReadRules)|
-RuleType|ReadRuleType|
-
-###Nullable`1
-Name|Type
-:---|:---
-HasValue|boolean|
-Value|boolean|
+Allow|boolean?|
+SubRules|[ReadRules](#readrules)
+RuleType|[ReadRuleType](#readruletype)
 
 ## Enumerations
 
@@ -946,7 +940,13 @@ Value|boolean|
 System.String[]
 
 ###ControlRuleType
+```
 enum ControlRuleType { Service, Device, User, Controller, Parameter }
+```
 
 ###ReadRuleType
+```
 export enum ReadRuleType { Service, Device, User, Reader, Type, Field }
+````
+
+
