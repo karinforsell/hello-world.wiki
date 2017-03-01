@@ -877,9 +877,9 @@ Field|Type
 :---|:---
 Name|string|
 CanRead|boolean
-CanConfig|bool
-Public|bool
-AllowNewFriends|bool
+CanConfig|boolean
+Public|boolean
+AllowNewFriends|boolean
 
 ###UserInfoStub
 Field|Type
@@ -942,10 +942,10 @@ System.String[]
 ###ControlRuleType
 |Enum Value|Description
 |:---|:---|
-|Service|This rule applies to a Service
-|Device|This rule applies to a Device
-|User|This rule applies to a User
-|Controller|This rule applies to a Controller with JID 
+|Service|This rule applies to a Service with ServiceToken given by the [ControlRuleStub](#controlrulestub) `Value` field.
+|Device|This rule applies to a Device with DeviceToken given by the [ControlRuleStub](#controlrulestub) `Value` field.
+|User|This rule applies to a User with UserToken given by the [ControlRuleStub](#controlrulestub) `Value` field.
+|Controller|This rule applies to a Controller with a JID given by the [ControlRuleStub](#controlrulestub) `Value` field.
 |Parameter|This rule applies to a control parameter with Parameter Name given by the [ControlRuleStub](#controlrulestub) `Value` field.
 
 ###ReadRuleType
