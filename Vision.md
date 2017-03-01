@@ -104,7 +104,7 @@ Resource URI|Description
 
 Resource URI|Description
 :---|:---
-[GET userinfos](#get-userinfos)|Get a list of UserInfo for an account.
+[GET userinfos](#get-userinfos)|Get a list of user infos for an account.
 [POST userinfos](#post-userinfos)|Add a registration device to an account.
 [DELETE userinfos/{Jid}](#delete-userinfosjid)|Update a registration device.
 [PUT userinfos/{Jid}](#put-userinfosjid)|Update a registration device.
@@ -870,7 +870,7 @@ Field|Type
 :---|:---
 Name|string
 Value|string
-TagType|TagStubType(#tagstubstype)
+TagType|TagStubType(#tagstubtype)
 
 ###ThingStub
 Field|Type
@@ -900,7 +900,7 @@ CertificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)
 ###ReadRules
 Field|Type|Optional
 :---|:---|:---
-ByService|ReadRuleStub[]](#readrulestub)|
+ByService|[ReadRuleStub[]](#readrulestub)|
 ByDevice|[ReadRuleStub[]](#readrulestub)|
 ByReader|[ReadRuleStub[]](#readrulestub)|
 ByUser|[ReadRuleStub[]](#readrulestub)|
@@ -929,10 +929,10 @@ Field|Type
 :---|:---
 Value|string
 DisplayName|string
-IsToken|boolean|Required
-Allow|boolean|Optional
-SubRules|[ReadRules](#readrules)|Required
-RuleType|[ReadRuleType](#readruletype)|Required
+IsToken|boolean
+Allow|boolean
+SubRules|[ReadRules](#readrules)
+RuleType|[ReadRuleType](#readruletype)
 
 ## Enumerations
 
