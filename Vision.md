@@ -845,25 +845,25 @@ Pin|number|Required|The PIN code to verify the device with.
 ###AccountStub
 Field|Type
 :---|:---
-Id|string
-Password|string
-OldPassword|string
-FirstName|string
-MiddleName|string
-LastName|string
-Address|string
-Zip|string
-City|string
-Country|string
-Company|string
-Department|string
-EmailAddress|string
-CellularPhone|string
-Description|string
-PredefinedOwnerId|string
-Language|string
-NewEvents|boolean
-LoggedIn|boolean
+Id|string|
+Password|string|
+OldPassword|string|
+FirstName|string|
+MiddleName|string|
+LastName|string|
+Address|string|
+Zip|string|
+City|string|
+Country|string|
+Company|string|
+Department|string|
+EmailAddress|string|
+CellularPhone|string|
+Description|string|
+PredefinedOwnerId|string|
+Language|string|
+NewEvents|boolean|
+LoggedIn|boolean|
 
 ###TagStub
 Field|Type
@@ -875,11 +875,11 @@ TagType|TagStubType(#tagstubstype)
 ###ThingStub
 Field|Type
 :---|:---
-Name|string
-CanRead|bool?
-CanConfig|bool?
-Public|bool?
-AllowNewFriends|bool?
+Name|string|
+CanRead|boolean
+CanConfig|bool
+Public|bool
+AllowNewFriends|bool
 
 ###UserInfoStub
 Field|Type
@@ -898,41 +898,41 @@ ByParameter|[ControlRuleStub[]](#controlrulestub)
 CertificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)
 
 ###ReadRules
-Field|Type
-:---|:---
-ByService|ReadRuleStub[]](#readrulestub)
-ByDevice|[ReadRuleStub[]](#readrulestub)
-ByReader|[ReadRuleStub[]](#readrulestub)
-ByUser|[ReadRuleStub[]](#readrulestub)
-ByType|[ReadRuleStub[]](#readrulestub)
-ByField|[ReadRuleStub[]](#readrulestub)
-CertificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)
+Field|Type|Optional
+:---|:---|:---
+ByService|ReadRuleStub[]](#readrulestub)|
+ByDevice|[ReadRuleStub[]](#readrulestub)|
+ByReader|[ReadRuleStub[]](#readrulestub)|
+ByUser|[ReadRuleStub[]](#readrulestub)|
+ByType|[ReadRuleStub[]](#readrulestub)|
+ByField|[ReadRuleStub[]](#readrulestub)|
+CertificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)|
 
 ###CertificateExceptionStub
 Field|Type
 :---|:---
-Thumbprint|string|
-Allow|bool?|
+Thumbprint|string
+Allow|boolean
 
 ###ControlRuleStub
 Field|Type
 :---|:---
-Value|string|
-DisplayName|string|
-IsToken|boolean|
-Allow|bool?|
-SubRules|bool?|
+Value|string
+DisplayName|string
+IsToken|boolean
+Allow|boolean
+SubRules|[ControlRules](#controlrules)
 RuleType|[ControlRuleType](#controlruletype)
 
 ###ReadRuleStub
 Field|Type
 :---|:---
-Value|string|
-DisplayName|string|
-IsToken|boolean|
-Allow|boolean?|
-SubRules|[ReadRules](#readrules)
-RuleType|[ReadRuleType](#readruletype)
+Value|string
+DisplayName|string
+IsToken|boolean|Required
+Allow|boolean|Optional
+SubRules|[ReadRules](#readrules)|Required
+RuleType|[ReadRuleType](#readruletype)|Required
 
 ## Enumerations
 
