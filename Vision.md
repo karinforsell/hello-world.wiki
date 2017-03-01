@@ -3,112 +3,112 @@
 
 Resource URI|Description
 :---|:---
-[GET-accountevents](#get-accountevents)|Gets all account events.
-[PUT-accountevents/{EventId}/friendships/{Action}](#put-accounteventseventidfriendshipsaction)|Allow or deny new connections.
-[PUT-accountevents/{EventId}/invalidcertificates/{Accept}](#put-accounteventseventidinvalidcertificatesaccept)|Perform an action for a control request from a client.
-[GET-accountevents/{EventId}/newnodetoread](#get-accounteventseventidnewnodetoread)|Get new node to read info
-[PUT-accountevents/acknowledge](#put-accounteventsacknowledge)|Acknowledge an array of AccountEvent without any action.
-[PUT-accountevents/devicerules/{TokenId}/{Action}](#put-accounteventsdevicerulestokenidaction)|Perform an action for a device request.
-[GET-accountevents/old](#get-accounteventsold)|Gets all account events.
-[PUT-accountevents/readerrules/{Jid}/{Action}](#put-accounteventsreaderrulesjidaction)|Perform an action for a reader request.
-[PUT-accountevents/servicerules/{TokenId}/{Action}](#put-accounteventsservicerulestokenidaction)|Perform an action for a service request.
+[GET accountevents](#get-accountevents)|Gets all account events.
+[PUT accountevents/{EventId}/friendships/{Action}](#put-accounteventseventidfriendshipsaction)|Allow or deny new connections.
+[PUT accountevents/{EventId}/invalidcertificates/{Accept}](#put-accounteventseventidinvalidcertificatesaccept)|Perform an action for a control request from a client.
+[GET accountevents/{EventId}/newnodetoread](#get-accounteventseventidnewnodetoread)|Get new node to read info
+[PUT accountevents/acknowledge](#put-accounteventsacknowledge)|Acknowledge an array of AccountEvent without any action.
+[PUT accountevents/devicerules/{TokenId}/{Action}](#put-accounteventsdevicerulestokenidaction)|Perform an action for a device request.
+[GET accountevents/old](#get-accounteventsold)|Gets all account events.
+[PUT accountevents/readerrules/{Jid}/{Action}](#put-accounteventsreaderrulesjidaction)|Perform an action for a reader request.
+[PUT accountevents/servicerules/{TokenId}/{Action}](#put-accounteventsservicerulestokenidaction)|Perform an action for a service request.
 
 ### Accounts
 
 Resource URI|Description
 :---|:---
-[GET-accounts](#get-accounts)|Get an account.
-[POST-accounts](#post-accounts)|Add a new account.
-[PUT-accounts](#put-accounts)|Update an existing account.
-[POST-accounts/{UserId}/passwordresetmail](#post-accountsuseridpasswordresetmail)|Send a mail containing a link to reset the password for an account.
-[POST-claim/{AddUserInfo?}](#post-claimadduserinfo?)|Claim ownership of a thing.
+[GET accounts](#get-accounts)|Get an account.
+[POST accounts](#post-accounts)|Add a new account.
+[PUT accounts](#put-accounts)|Update an existing account.
+[POST accounts/{UserId}/passwordresetmail](#post-accountsuseridpasswordresetmail)|Send a mail containing a link to reset the password for an account.
+[POST claim/{AddUserInfo?}](#post-claimadduserinfo?)|Claim ownership of a thing.
 
 ### Devices
 
 Resource URI|Description
 :---|:---
-[GET-devices](#get-devices)|Get all devices that belong to the account.
-[DELETE-devices/{DeviceId}](#delete-devicesdeviceid)|Delete a device that belong to the account.
-[GET-devices/{DeviceId}](#get-devicesdeviceid)|Get a device that belong to the account.
-[PUT-devices/{DeviceId}/blocked/{Blocked}](#put-devicesdeviceidblockedblocked)|Set if a device should be blocked or not.
-[PUT-devices/{DeviceId}/controlrules/{Action}](#put-devicesdeviceidcontrolrulesaction)|Set control rules for things in a device.
-[PUT-devices/{DeviceId}/readrules/{Action}](#put-devicesdeviceidreadrulesaction)|Set read rules for things in a device.
-[GET-languages](#get-languages)|Gets a list of available languages.
-[POST-mine](#post-mine)|Claim ownership of a thing.
+[GET devices](#get-devices)|Get all devices that belong to the account.
+[DELETE devices/{DeviceId}](#delete-devicesdeviceid)|Delete a device that belong to the account.
+[GET devices/{DeviceId}](#get-devicesdeviceid)|Get a device that belong to the account.
+[PUT devices/{DeviceId}/blocked/{Blocked}](#put-devicesdeviceidblockedblocked)|Set if a device should be blocked or not.
+[PUT devices/{DeviceId}/controlrules/{Action}](#put-devicesdeviceidcontrolrulesaction)|Set control rules for things in a device.
+[PUT devices/{DeviceId}/readrules/{Action}](#put-devicesdeviceidreadrulesaction)|Set read rules for things in a device.
+[GET languages](#get-languages)|Gets a list of available languages.
+[POST mine](#post-mine)|Claim ownership of a thing.
 
 ### Readers
 
 Resource URI|Description
 :---|:---
-[GET-readers](#get-readers)|Get all readers that belong to the account.
-[DELETE-readers/{Jid}](#delete-readersjid)|Delete a reader that belong to the account.
-[GET-readers/{Jid}](#get-readersjid)|Get a reader that belong to the account.
-[PUT-readers/{Jid}/blocked/{Blocked}](#put-readersjidblockedblocked)|Set if a reader should be blocked or not.
-[PUT-readers/{Jid}/controlrules/{Action}](#put-readersjidcontrolrulesaction)|Set control rules for things in a reader.
-[PUT-readers/{Jid}/readrules/{Action}](#put-readersjidreadrulesaction)|Set read rules for things in a reader.
+[GET readers](#get-readers)|Get all readers that belong to the account.
+[DELETE readers/{Jid}](#delete-readersjid)|Delete a reader that belong to the account.
+[GET readers/{Jid}](#get-readersjid)|Get a reader that belong to the account.
+[PUT readers/{Jid}/blocked/{Blocked}](#put-readersjidblockedblocked)|Set if a reader should be blocked or not.
+[PUT readers/{Jid}/controlrules/{Action}](#put-readersjidcontrolrulesaction)|Set control rules for things in a reader.
+[PUT readers/{Jid}/readrules/{Action}](#put-readersjidreadrulesaction)|Set read rules for things in a reader.
 
 ### Services
 
 Resource URI|Description
 :---|:---
-[GET-services](#get-services)|Get all services that belong to the account.
-[DELETE-services/{ServiceId}](#delete-servicesserviceid)|Delete a service that belong to the account.
-[GET-services/{ServiceId}](#get-servicesserviceid)|Get a service that belong to the account.
-[PUT-services/{ServiceId}/blocked/{Blocked}](#put-servicesserviceidblockedblocked)|Set if a service should be blocked or not.
-[PUT-services/{ServiceId}/controlrules/{Action}/{UserId?}](#put-servicesserviceidcontrolrulesactionuserid?)|Set control rules for things in a service.
-[PUT-services/{ServiceId}/readrules/{Action}/{UserId?}](#put-servicesserviceidreadrulesactionuserid?)|Set read rules for things in a service.
+[GET services](#get-services)|Get all services that belong to the account.
+[DELETE services/{ServiceId}](#delete-servicesserviceid)|Delete a service that belong to the account.
+[GET services/{ServiceId}](#get-servicesserviceid)|Get a service that belong to the account.
+[PUT services/{ServiceId}/blocked/{Blocked}](#put-servicesserviceidblockedblocked)|Set if a service should be blocked or not.
+[PUT services/{ServiceId}/controlrules/{Action}/{UserId?}](#put-servicesserviceidcontrolrulesactionuserid?)|Set control rules for things in a service.
+[PUT services/{ServiceId}/readrules/{Action}/{UserId?}](#put-servicesserviceidreadrulesactionuserid?)|Set read rules for things in a service.
 
 ### Thing Details
 
 Resource URI|Description
 :---|:---
-[GET-thingdetails/{Id}](#get-thingdetailsid)|Get a thing that belongs to the account.
-[GET-thingdetails/{Jid}/{NodeId}/{SourceId}/{CacheType}](#get-thingdetailsjidnodeidsourceidcachetype)|Get a thing that belongs to the account.
+[GET thingdetails/{Id}](#get-thingdetailsid)|Get a thing that belongs to the account.
+[GET thingdetails/{Jid}/{NodeId}/{SourceId}/{CacheType}](#get-thingdetailsjidnodeidsourceidcachetype)|Get a thing that belongs to the account.
 
 ### Thing Readout
 
 Resource URI|Description
 :---|:---
-[GET-thingreadout/{Jid}/{NodeId}/{SourceId}/{CacheType}](#get-thingreadoutjidnodeidsourceidcachetype)|Read fields from a Thing.
+[GET thingreadout/{Jid}/{NodeId}/{SourceId}/{CacheType}](#get-thingreadoutjidnodeidsourceidcachetype)|Read fields from a Thing.
 
 ### Things
 
 Resource URI|Description
 :---|:---
-[GET-things](#get-things)|Get all things that belong to the account.
-[POST-things/{Jid}](#post-thingsjid)|Register a thing (debug).
-[DELETE-things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#delete-thingsjidnodeidsourceidcachetype)|Disown a thing.
-[GET-things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#get-thingsjidnodeidsourceidcachetype)|Get a thing that belongs to the account.
-[PUT-things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#put-thingsjidnodeidsourceidcachetype)|Update thing properties.
-[DELETE-things/{Jid}/{NodeId}/{SourceId}/{CacheType}/cache](#delete-thingsjidnodeidsourceidcachetypecache)|Clear the cache in a Thing.
-[DELETE-things/{Jid}/{NodeId}/{SourceId}/{CacheType}/rules](#delete-thingsjidnodeidsourceidcachetyperules)|Reset all freindships, readout rules and config rules for a thing.
-[DELETE-things/{Jid}/debug](#delete-thingsjiddebug)|Remove a thing.
-[GET-things/{Jid}/friends](#get-thingsjidfriends)|Get all friends that belongs to the thing.
-[POST-things/{Jid}/friends](#post-thingsjidfriends)|Add a friend rule to a Thing.
-[DELETE-things/{Jid}/friends/{ApplicantJid}](#delete-thingsjidfriendsapplicantjid)|Delete a friend rule from a thing.
-[GET-things/{Jid}/friends/{ApplicantJid}](#get-thingsjidfriendsapplicantjid)|Get a friend that belongs to the thing.
-[PUT-things/{Jid}/friends/{ApplicantJid}](#put-thingsjidfriendsapplicantjid)|Set friend status.
-[GET-things/{Jid}/online](#get-thingsjidonline)|Gets if a thing is online or not.
-[POST-things/{Jid}/unregister](#post-thingsjidunregister)|Unregister a thing (debug).
-[PUT-things/{ThingId}/controlrules](#put-thingsthingidcontrolrules)|Set the thing read rules.
-[PUT-things/{ThingId}/readrules](#put-thingsthingidreadrules)|Set the thing read rules.
-[POST-things/tags/{Jid}/{NodeId}/{SourceId}/{CacheType}/{TagType}/{TagName}/{TagValue}](#post-thingstagsjidnodeidsourceidcachetypetagtypetagnametagvalue)|Disown a thing.
+[GET things](#get-things)|Get all things that belong to the account.
+[POST things/{Jid}](#post-thingsjid)|Register a thing (debug).
+[DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#delete-thingsjidnodeidsourceidcachetype)|Disown a thing.
+[GET things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#get-thingsjidnodeidsourceidcachetype)|Get a thing that belongs to the account.
+[PUT things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#put-thingsjidnodeidsourceidcachetype)|Update thing properties.
+[DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}/cache](#delete-thingsjidnodeidsourceidcachetypecache)|Clear the cache in a Thing.
+[DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}/rules](#delete-thingsjidnodeidsourceidcachetyperules)|Reset all freindships, readout rules and config rules for a thing.
+[DELETE things/{Jid}/debug](#delete-thingsjiddebug)|Remove a thing.
+[GET things/{Jid}/friends](#get-thingsjidfriends)|Get all friends that belongs to the thing.
+[POST things/{Jid}/friends](#post-thingsjidfriends)|Add a friend rule to a Thing.
+[DELETE things/{Jid}/friends/{ApplicantJid}](#delete-thingsjidfriendsapplicantjid)|Delete a friend rule from a thing.
+[GET things/{Jid}/friends/{ApplicantJid}](#get-thingsjidfriendsapplicantjid)|Get a friend that belongs to the thing.
+[PUT things/{Jid}/friends/{ApplicantJid}](#put-thingsjidfriendsapplicantjid)|Set friend status.
+[GET things/{Jid}/online](#get-thingsjidonline)|Gets if a thing is online or not.
+[POST things/{Jid}/unregister](#post-thingsjidunregister)|Unregister a thing (debug).
+[PUT things/{ThingId}/controlrules](#put-thingsthingidcontrolrules)|Set the thing read rules.
+[PUT things/{ThingId}/readrules](#put-thingsthingidreadrules)|Set the thing read rules.
+[POST things/tags/{Jid}/{NodeId}/{SourceId}/{CacheType}/{TagType}/{TagName}/{TagValue}](#post-thingstagsjidnodeidsourceidcachetypetagtypetagnametagvalue)|Disown a thing.
 
 ### Token
 
 Resource URI|Description
 :---|:---
-[POST-token](#post-token)|Update a token for an account.
+[POST token](#post-token)|Update a token for an account.
 
 ### User Infos
 
 Resource URI|Description
 :---|:---
-[GET-userinfos](#get-userinfos)|Get a list of UserInfo for an account.
-[POST-userinfos](#post-userinfos)|Add a registration device to an account.
-[DELETE-userinfos/{Jid}](#delete-userinfosjid)|Update a registration device.
-[PUT-userinfos/{Jid}](#put-userinfosjid)|Update a registration device.
-[POST-userinfos/{Jid}/pin](#post-userinfosjidpin)|Validate a registration device with a PIN code.
+[GET userinfos](#get-userinfos)|Get a list of UserInfo for an account.
+[POST userinfos](#post-userinfos)|Add a registration device to an account.
+[DELETE userinfos/{Jid}](#delete-userinfosjid)|Update a registration device.
+[PUT userinfos/{Jid}](#put-userinfosjid)|Update a registration device.
+[POST userinfos/{Jid}/pin](#post-userinfosjidpin)|Validate a registration device with a PIN code.
 
 ***
 
