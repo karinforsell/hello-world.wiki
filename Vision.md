@@ -843,7 +843,7 @@ Pin|number|Required|The PIN code to verify the device with.
 ## Data Structures
 
 ###AccountStub
-Name|Type
+Field|Type
 :---|:---
 Id|string
 Password|string
@@ -866,14 +866,14 @@ NewEvents|boolean
 LoggedIn|boolean
 
 ###TagStub
-Name|Type
+Field|Type
 :---|:---
 Name|string
 Value|string
 TagType|TagStubType(#tagstubstype)
 
 ###ThingStub
-Name|Type
+Field|Type
 :---|:---
 Name|string
 CanRead|bool?
@@ -882,13 +882,13 @@ Public|bool?
 AllowNewFriends|bool?
 
 ###UserInfoStub
-Name|Type
+Field|Type
 :---|:---
 Jid|string
 Name|string
 
 ###ControlRules
-Name|Type
+Field|Type
 :---|:---
 ByService|[ControlRuleStub[]](#controlrulestub)
 ByDevice|[ControlRuleStub[]](#controlrulestub)
@@ -898,7 +898,7 @@ ByParameter|[ControlRuleStub[]](#controlrulestub)
 CertificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)
 
 ###ReadRules
-Name|Type
+Field|Type
 :---|:---
 ByService|ReadRuleStub[]](#readrulestub)
 ByDevice|[ReadRuleStub[]](#readrulestub)
@@ -909,13 +909,13 @@ ByField|[ReadRuleStub[]](#readrulestub)
 CertificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)
 
 ###CertificateExceptionStub
-Name|Type
+Field|Type
 :---|:---
 Thumbprint|string|
 Allow|bool?|
 
 ###ControlRuleStub
-Name|Type
+Field|Type
 :---|:---
 Value|string|
 DisplayName|string|
@@ -925,7 +925,7 @@ SubRules|bool?|
 RuleType|[ControlRuleType](#controlruletype)
 
 ###ReadRuleStub
-Name|Type
+Field|Type
 :---|:---
 Value|string|
 DisplayName|string|
@@ -940,13 +940,21 @@ RuleType|[ReadRuleType](#readruletype)
 System.String[]
 
 ###ControlRuleType
-```
-enum ControlRuleType { Service, Device, User, Controller, Parameter }
-```
+|Enum Value|Description
+|:---|:---|
+|Service|This rule applies to a Service
+|Device|This rule applies to a Device
+|User|This rule applies to a User
+|Controller|This rule applies to a Controller with JID 
+|Parameter|This rule applies to a control parameter with Parameter Name given by the [ControlRuleStub](#controlrulestub) `Value` field.
 
 ###ReadRuleType
-```
-export enum ReadRuleType { Service, Device, User, Reader, Type, Field }
-````
 
-
+|Enum Value|Description
+|:---|:---|
+|Service|This rule applies to a Service with ServiceToken given by the [ControlRuleStub](#controlrulestub) `Value` field.
+|Device|This rule applies to a Device with DeviceToken given by the [ControlRuleStub](#controlrulestub) `Value` field.
+|User|This rule applies to a User with UserToken given by the [ControlRuleStub](#controlrulestub) `Value` field.
+|Reader|This rule applies to a Reader with JID given by the [ControlRuleStub](#controlrulestub) `Value` field.
+|Type|This rule applies to fields that have a Field Type given by the [ControlRuleStub](#controlrulestub) `Value` field.
+|Field|This rule applies to fields that have a Field Name given by the [ControlRuleStub](#controlrulestub) `Value` field.
