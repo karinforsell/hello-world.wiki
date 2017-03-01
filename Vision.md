@@ -2,7 +2,9 @@
 # Clayster Exchange REST APIs
 ## Account Events
 
-The Account Events REST API lets you get and update Account Events stored for an Account. There are types of Account Events that can exist for an account:
+The Account Events REST API lets you get and update Account Events stored for an Account. Account Event object are created 
+### Account Event Types
+There are types of Account Events that can exist for an account:
 
 - FRIENDSHIP_REQUEST = 0
 - THING_CLAIMED = 1;
@@ -10,6 +12,80 @@ The Account Events REST API lets you get and update Account Events stored for an
 - CERTIFICATE_INVALIDATED = 3;
 - NEW_NODE_TO_CONTROL = 4;
 - CERTIFICATE_INVALIDATED2 = 5;
+
+
+### Account Event Actions 
+
+#### Friendship
+
+Who|Friend|Action|Description
+:---|:---|:---|:---
+Applicant|Allow|ApplicantAllowConnection|Allow all future friend requests from this Applicant that is send to this Thing
+Applicant|Deny|ApplicantDenyConnection"|Deny all future friend requests from any Applicant that is send to this Thing
+ | |
+Everyone|Allow|EveryoneAllowConnection|Allow all future friend requests from any Applicant send to this thing
+Everyone|Deny|EveryoneDenyConnections|Deny all future friend requests from this Applicant that is send to this Thing
+
+#### Readout
+
+Who|Fields|Action|Description
+:---|:---|:---|:---
+ | |
+**Reader**| | |
+Reader|All|ReaderCanReadAllFields|Allow this Reader to read all fields from this Thing
+Reader|Selected|ReaderCanReadSelectedFields|Allow this Reader (Jid) to read selected fields from this Thing
+Reader|No|ReaderCanReadNoFields|Deny this Reader to read any fields from this Thing
+ | |
+**Domain**| | |
+Domain|All|DomainCanReadAllFields|Alllow anyone from this XMPP Domain to read all fields from this Thing
+Domain|Selected|DomainCanReadSelectedFields|Allow anyone from this XMPP Domain to read selected fields from this Thing
+Domain|No|DomainCanReadNoFields|Deny anyone from this XMPP Domain to read any fields from this Thing
+ | |
+**Everyone**| | |
+Everyone|All|EveryoneCanReadAllFields|Allow Everyone to read all fields from this Thing
+Everyone|Selected|EveryoneCanReadSelectedFields|Allow Everyone to read selected fields from this Thing
+Everyone|No|EveryoneCanReadNoFields|Deny this User to read any fields from this Thing
+**Device**| | |
+Device|All|DeviceCanReadAllFields|Allow this Device to read all fields from this Thing
+Device|Selected|DeviceCanReadSelectedFields|Allow this Device to read selected fields from this Thing
+Device|No|DeviceCanReadNoFields|Deny this User to read any fields from this Thing
+**Service**| | |
+Service|All|ServiceCanReadAllFields|Allow this Service to read all fields from this Thing
+Service|Selected|ServiceCanReadSelectedFields|Allow this Service to read selected fields from this Thing
+Service|No|ServiceCanReadNoFields|Deny this User to read any fields from this Thing
+**User**| | |
+User|All|UserCanReadAllFields|Allow this User to read all fields from this Thing
+User|Selected|UserCanReadSelectedFields|Allow this User to read selected fields from this Thing
+User|No|UserCanReadNoFields|Deny this User to read any fields from this Thing
+
+#### Control
+
+Who|Fields|Action|Description
+:---|:---|:---|:---
+**Controller**| | |
+Controller|All|ControllerCanControlAllParameters|Allow this Reader to control all parameters for this Thing
+Controller|Selected|ControllerCanControlSelectedParameters|Allow this Reader to control selected parameters for this Thing
+Controller|No|ControllerCanControlNoParameters|Deny this Reader to control any parameters for this Thing
+**Domain**| | |
+Domain|All|DomainCanControlAllParameters|Alllow anyone from this XMPP Domain to control all parameters for this Thing
+Domain|Selected|DomainCanControlSelectedParameters|Allow anyone from this XMPP Domain to control selected parameters for this Thing
+Domain|No|DomainCanControlNoParameters|Deny anyone from this XMPP Domain to control any parameters for this Thing
+**Everyone**  | | 
+Everyone|All|EveryoneCanControlAllParameters|Allow Everyone to control all parameters for this Thing
+Everyone|Selected|EveryoneCanControlSelectedParameters|Allow Everyone to control selected parameters for this Thing
+Everyone|No|EveryoneCanControlNoParameters|Deny Everyone to control any parameters for this Thing
+**Device**  | || |**Corresponding to the deviceToken in the request**
+Device|All|DeviceCanControlAllParameters|Allow this Device to control all parameters for this Thing
+Device|Selected|DeviceCanControlSelectedParameters|Allow this Device to control selected parameters for this Thing
+Device|No|DeviceCanControlNoParameters|Deny this Device to control any parameters for this Thing
+**Service** | |
+Service|All|ServiceCanControlAllParameters|Allow this Service to control all parameters for this Thing
+Service|Selected|ServiceCanControlSelectedParameters|Allow this Service to control selected parameters for this Thing
+Service|No|ServiceCanControlNoParameters|Deny this Service to control any parameters for this Thing
+**User** | |
+User|All|UserCanControlAllParameters|Allow this User to control all parameters for this Thing
+User|Selected|UserCanControlSelectedParameters|Allow this User to control selected parameters for this Thing
+User|No|UserCanControlNoParameters|Deny this User to control any parameters for this Thing
 
 
 Resource URI|Description
