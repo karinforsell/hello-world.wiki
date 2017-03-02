@@ -9,7 +9,7 @@
  - [Thing Details](#thing-details)
  - [Things](#things)
  - [Token](#token)
- - [User Infos](#userinfos)
+ - [User Infos](#user-infos)
 - [Data Structures](#data-structures)
  - [AccountStub](#accountstub)
  - [TagStub](#tagstub)
