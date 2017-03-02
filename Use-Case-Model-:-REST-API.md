@@ -5,201 +5,998 @@ This document describes the use case model for the Clayster Exchange web portal.
 
 - [Owner](#owner)
 
-## End Point List
-
- 
-- [Owner registers new account](#owner-registers-new-account)
-- [Owner resets password for account](#owner-resets-password-for-account)
-- [Owner logs in with portal user credentials](#owner-logs-in-using-portal-user-credentials)
-- [Owner logs in using TeliaEID](#owner-logs-in-using-teliaeid)
-- [Owner edits account](#owner-edits-account)
-- [Owner to be claims Thing](#owner-to-be-claims-thing)
-- [Owner lists Things](#owner-lists-things)
-- [Owner edits properties for Thing](#owner-disowns-thing)
-- [Owner edits properties for multiple Thing](#owner-disowns-thing)
-- [Owner edits friendship rules for Thing](#owner-edits-friendship-rules-for-thing)
-- [Owner edits friendship rules for multiple Things](#owner-edits-friendship-rules-for-multiple-things)
-- [Owner edits read rules for Thing](#owner-edits-read-rules-for-thing)
-- [Owner edits read rules for multiple Things](#owner-edits-read-rules-for-multiple-things)
-- [Owner edits control rules for Thing](#owner-edits-control-rules-for-thing)
-- [Owner edits control rules for multiple Things](#owner-edits-control-rules-for-multiple-things)
-- [Owner clears cache for Thing](#owner-clears-cache-for-thing)
-- [Owner clears cache for multiple Things](#owner-clears-cache-for-multiple-things)
-- [Owner resets rules for Thing](#owner-resets-rules-for-thing)
-- [Owner resets rules for multiple Things](#owner-resets-rules-for-multiple-things)
-- [Owner receives and handles rules notifications](#owner-receives-and-handles-rules-notifications)
-- [Owner lists registration units](#owner-lists-registration-units)
-- [Owner adds registration unit](#owner-adds-registration-unit)
-- [Owner edits registration unit](#owner-edits-registration-unit)
-- [Owner removes registration unit](#owner-removes-registration-unit)## Use Case List
+## List of Resources
+
+- [Resources](#resources)
+ - [Account Events](#account-events)
+ - [Accounts](#accounts)
+ - [Devices](#devices)
+ - [Readers](#readers)
+ - [Services](#services)
+ - [Thing Details](#thing-details)
+ - [Things](#things)
+ - [Token](#token)
+ - [User Infos](#user-infos)
+- [Data Structures](#data-structures)
+ - [AccountStub](#accountstub)
+ - [TagStub](#tagstub)
+ - [ThingStub](#thingstub)
+ - [UserInfoStub](#userinfostub)
+ - [ControlRules](#controlrules)
+ - [ReadRules](#readrules)
+ - [CertificateExceptionStub](#certificateexceptionstub)
+ - [ControlRuleStub](#controlrulestub)
+ - [ReadRuleStub](#readrulestub)
+- [Enumerations](#enumerations)
+ - [TagStubType](#tagstubtype)
+ - [ControlRuleType](#controlruletype)
+ - [ReadRuleType](#readruletype)
+
+
+## Resources
+
+### Account Events
+
+Resource URI|Description
+:---|:---
+[GET accountevents](#get-accountevents)|Gets all account events.
+[PUT accountevents/{EventId}/friendships/{Action}](#put-accounteventseventidfriendshipsaction)|Allow or deny new connections.
+[PUT accountevents/{EventId}/invalidcertificates/{Accept}](#put-accounteventseventidinvalidcertificatesaccept)|Perform an action for a control request from a client.
+[GET accountevents/{EventId}/newnodetoread](#get-accounteventseventidnewnodetoread)|Get new node to read info
+[PUT accountevents/acknowledge](#put-accounteventsacknowledge)|Acknowledge an array of AccountEvent without any action.
+[PUT accountevents/devicerules/{TokenId}/{Action}](#put-accounteventsdevicerulestokenidaction)|Perform an action for a device request.
+[GET accountevents/old](#get-accounteventsold)|Gets all account events.
+[PUT accountevents/readerrules/{Jid}/{Action}](#put-accounteventsreaderrulesjidaction)|Perform an action for a reader request.
+[PUT accountevents/servicerules/{TokenId}/{Action}](#put-accounteventsservicerulestokenidaction)|Perform an action for a service request.
+
+### Accounts
+
+Resource URI|Description
+:---|:---
+[GET accounts](#get-accounts)|Get an account.
+[POST accounts](#post-accounts)|Add a new account.
+[PUT accounts](#put-accounts)|Update an existing account.
+[POST accounts/{UserId}/passwordresetmail](#post-accountsuseridpasswordresetmail)|Send a mail containing a link to reset the password for an account.
+[POST claim/{AddUserInfo?}](#post-claimadduserinfo?)|Claim ownership of a thing.
+
+### Devices
+
+Resource URI|Description
+:---|:---
+[GET devices](#get-devices)|Get all devices that belong to the account.
+[DELETE devices/{DeviceId}](#delete-devicesdeviceid)|Delete a device that belong to the account.
+[GET devices/{DeviceId}](#get-devicesdeviceid)|Get a device that belong to the account.
+[PUT devices/{DeviceId}/blocked/{Blocked}](#put-devicesdeviceidblockedblocked)|Set if a device should be blocked or not.
+[PUT devices/{DeviceId}/controlrules/{Action}](#put-devicesdeviceidcontrolrulesaction)|Set control rules for things in a device.
+[PUT devices/{DeviceId}/readrules/{Action}](#put-devicesdeviceidreadrulesaction)|Set read rules for things in a device.
+[GET languages](#get-languages)|Gets a list of available languages.
+[POST mine](#post-mine)|Claim ownership of a thing.
+
+### Readers
+
+Resource URI|Description
+:---|:---
+[GET readers](#get-readers)|Get all readers that belong to the account.
+[DELETE readers/{Jid}](#delete-readersjid)|Delete a reader that belong to the account.
+[GET readers/{Jid}](#get-readersjid)|Get a reader that belong to the account.
+[PUT readers/{Jid}/blocked/{Blocked}](#put-readersjidblockedblocked)|Set if a reader should be blocked or not.
+[PUT readers/{Jid}/controlrules/{Action}](#put-readersjidcontrolrulesaction)|Set control rules for things in a reader.
+[PUT readers/{Jid}/readrules/{Action}](#put-readersjidreadrulesaction)|Set read rules for things in a reader.
+
+### Services
+
+Resource URI|Description
+:---|:---
+[GET services](#get-services)|Get all services that belong to the account.
+[DELETE services/{ServiceId}](#delete-servicesserviceid)|Delete a service that belong to the account.
+[GET services/{ServiceId}](#get-servicesserviceid)|Get a service that belong to the account.
+[PUT services/{ServiceId}/blocked/{Blocked}](#put-servicesserviceidblockedblocked)|Set if a service should be blocked or not.
+[PUT services/{ServiceId}/controlrules/{Action}/{UserId?}](#put-servicesserviceidcontrolrulesactionuserid?)|Set control rules for things in a service.
+[PUT services/{ServiceId}/readrules/{Action}/{UserId?}](#put-servicesserviceidreadrulesactionuserid?)|Set read rules for things in a service.
+
+### Thing Details
+
+Resource URI|Description
+:---|:---
+[GET thingdetails/{Id}](#get-thingdetailsid)|Get a thing that belongs to the account.
+[GET thingdetails/{Jid}/{NodeId}/{SourceId}/{CacheType}](#get-thingdetailsjidnodeidsourceidcachetype)|Get a thing that belongs to the account.
+
+### Thing Readout
+
+Resource URI|Description
+:---|:---
+[GET thingreadout/{Jid}/{NodeId}/{SourceId}/{CacheType}](#get-thingreadoutjidnodeidsourceidcachetype)|Read fields from a Thing.
+
+### Things
+
+Resource URI|Description
+:---|:---
+[GET things](#get-things)|Get all things that belong to the account.
+[POST things/{Jid}](#post-thingsjid)|Register a thing (debug).
+[DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#delete-thingsjidnodeidsourceidcachetype)|Disown a thing.
+[GET things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#get-thingsjidnodeidsourceidcachetype)|Get a thing that belongs to the account.
+[PUT things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#put-thingsjidnodeidsourceidcachetype)|Update thing properties.
+[DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}/cache](#delete-thingsjidnodeidsourceidcachetypecache)|Clear the cache in a Thing.
+[DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}/rules](#delete-thingsjidnodeidsourceidcachetyperules)|Reset all freindships, readout rules and config rules for a thing.
+[DELETE things/{Jid}/debug](#delete-thingsjiddebug)|Remove a thing.
+[GET things/{Jid}/friends](#get-thingsjidfriends)|Get all friends that belongs to the thing.
+[POST things/{Jid}/friends](#post-thingsjidfriends)|Add a friend rule to a Thing.
+[DELETE things/{Jid}/friends/{ApplicantJid}](#delete-thingsjidfriendsapplicantjid)|Delete a friend rule from a thing.
+[GET things/{Jid}/friends/{ApplicantJid}](#get-thingsjidfriendsapplicantjid)|Get a friend that belongs to the thing.
+[PUT things/{Jid}/friends/{ApplicantJid}](#put-thingsjidfriendsapplicantjid)|Set friend status.
+[GET things/{Jid}/online](#get-thingsjidonline)|Gets if a thing is online or not.
+[POST things/{Jid}/unregister](#post-thingsjidunregister)|Unregister a thing (debug).
+[PUT things/{ThingId}/controlrules](#put-thingsthingidcontrolrules)|Set the thing read rules.
+[PUT things/{ThingId}/readrules](#put-thingsthingidreadrules)|Set the thing read rules.
+[POST things/tags/{Jid}/{NodeId}/{SourceId}/{CacheType}/{TagType}/{TagName}/{TagValue}](#post-thingstagsjidnodeidsourceidcachetypetagtypetagnametagvalue)|Disown a thing.
 
-- [Owner registers new account](#owner-registers-new-account)
-- [Owner resets password for account](#owner-resets-password-for-account)
-- [Owner logs in with portal user credentials](#owner-logs-in-using-portal-user-credentials)
-- [Owner logs in using TeliaEID](#owner-logs-in-using-teliaeid)
-- [Owner edits account](#owner-edits-account)
-- [Owner to be claims Thing](#owner-to-be-claims-thing)
-- [Owner lists Things](#owner-lists-things)
-- [Owner edits properties for Thing](#owner-disowns-thing)
-- [Owner edits properties for multiple Thing](#owner-disowns-thing)
-- [Owner edits friendship rules for Thing](#owner-edits-friendship-rules-for-thing)
-- [Owner edits friendship rules for multiple Things](#owner-edits-friendship-rules-for-multiple-things)
-- [Owner edits read rules for Thing](#owner-edits-read-rules-for-thing)
-- [Owner edits read rules for multiple Things](#owner-edits-read-rules-for-multiple-things)
-- [Owner edits control rules for Thing](#owner-edits-control-rules-for-thing)
-- [Owner edits control rules for multiple Things](#owner-edits-control-rules-for-multiple-things)
-- [Owner clears cache for Thing](#owner-clears-cache-for-thing)
-- [Owner clears cache for multiple Things](#owner-clears-cache-for-multiple-things)
-- [Owner resets rules for Thing](#owner-resets-rules-for-thing)
-- [Owner resets rules for multiple Things](#owner-resets-rules-for-multiple-things)
-- [Owner receives and handles rules notifications](#owner-receives-and-handles-rules-notifications)
-- [Owner lists registration units](#owner-lists-registration-units)
-- [Owner adds registration unit](#owner-adds-registration-unit)
-- [Owner edits registration unit](#owner-edits-registration-unit)
-- [Owner removes registration unit](#owner-removes-registration-unit)
+### Token
 
-## Use Case List
+Resource URI|Description
+:---|:---
+[POST token](#post-token)|Update a token for an account.
 
-- [Owner registers new account](#owner-registers-new-account)
-- [Owner resets password for account](#owner-resets-password-for-account)
-- [Owner logs in with portal user credentials](#owner-logs-in-using-portal-user-credentials)
-- [Owner logs in using TeliaEID](#owner-logs-in-using-teliaeid)
-- [Owner edits account](#owner-edits-account)
-- [Owner to be claims Thing](#owner-to-be-claims-thing)
-- [Owner lists Things](#owner-lists-things)
-- [Owner edits properties for Thing](#owner-disowns-thing)
-- [Owner edits properties for multiple Thing](#owner-disowns-thing)
-- [Owner edits friendship rules for Thing](#owner-edits-friendship-rules-for-thing)
-- [Owner edits friendship rules for multiple Things](#owner-edits-friendship-rules-for-multiple-things)
-- [Owner edits read rules for Thing](#owner-edits-read-rules-for-thing)
-- [Owner edits read rules for multiple Things](#owner-edits-read-rules-for-multiple-things)
-- [Owner edits control rules for Thing](#owner-edits-control-rules-for-thing)
-- [Owner edits control rules for multiple Things](#owner-edits-control-rules-for-multiple-things)
-- [Owner clears cache for Thing](#owner-clears-cache-for-thing)
-- [Owner clears cache for multiple Things](#owner-clears-cache-for-multiple-things)
-- [Owner resets rules for Thing](#owner-resets-rules-for-thing)
-- [Owner resets rules for multiple Things](#owner-resets-rules-for-multiple-things)
-- [Owner receives and handles rules notifications](#owner-receives-and-handles-rules-notifications)
-- [Owner lists registration units](#owner-lists-registration-units)
-- [Owner adds registration unit](#owner-adds-registration-unit)
-- [Owner edits registration unit](#owner-edits-registration-unit)
-- [Owner removes registration unit](#owner-removes-registration-unit)
+### User Infos
 
-## Owner registers new account
+Resource URI|Description
+:---|:---
+[GET userinfos](#get-userinfos)|Get a list of user infos for an account.
+[POST userinfos](#post-userinfos)|Add a registration device to an account.
+[DELETE userinfos/{Jid}](#delete-userinfosjid)|Update a registration device.
+[PUT userinfos/{Jid}](#put-userinfosjid)|Update a registration device.
+[POST userinfos/{Jid}/pin](#post-userinfosjidpin)|Validate a registration device with a PIN code.
 
-[Back to Use Case List](#use-case-list)
+***
 
+### `GET accountevents`
+Gets all account events.
 
-## Owner resets password for account
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
 
-[Back to Use Case List](#use-case-list)
+***
 
+### `PUT accountevents/{EventId}/friendships/{Action}`
+Allow or deny new connections.
 
-## Owner logs in with portal user credentials
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+EventId|number|Required|The AccountEvent id.
+Action|string|Required|Action to perform on the friendship request event.
 
-[Back to Use Case List](#use-case-list)
+***
 
+### `PUT accountevents/{EventId}/invalidcertificates/{Accept}`
+Perform an action for a control request from a client.
 
-## Owner logs in using TeliaEID
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+EventId|number|Required|The AccountEvent id.
+Accept|boolean|Required|If invalid certificates should be accepted or not
 
-[Back to Use Case List](#use-case-list)
+***
 
+### `GET accountevents/{EventId}/newnodetoread`
+Get new node to read info
 
-## Owner edits account
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+EventId|number|Required|The AccountEvent id.
 
-[Back to Use Case List](#use-case-list)
+***
 
+### `PUT accountevents/acknowledge`
+Acknowledge an array of AccountEvent without any action.
 
-## Owner to be claims Thing
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+EventIds|number[]|Required|The AccountEvent ids.
 
-[Back to Use Case List](#use-case-list)
+***
 
+### `PUT accountevents/devicerules/{TokenId}/{Action}`
+Perform an action for a device request.
 
-## Owner lists Things
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Action|string|Required|The device rules action to take.
+TokenId|number|Required|TokenId for certificate based actions.
 
-[Back to Use Case List](#use-case-list)
+***
 
+### `GET accountevents/old`
+Gets all account events.
 
-## Owner edits properties for Thing
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
 
-[Back to Use Case List](#use-case-list)
+***
 
+### `PUT accountevents/readerrules/{Jid}/{Action}`
+Perform an action for a reader request.
 
-## Owner edits properties for multiple Thing] 
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Action|string|Required|The service rules action to take.
+Jid|string|Required|Reader Jid.
 
-[Back to Use Case List](#use-case-list)
+***
 
+### `PUT accountevents/servicerules/{TokenId}/{Action}`
+Perform an action for a service request.
 
-## Owner edits friendship rules for Thing
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Action|string|Required|The service rules action to take.
+TokenId|number|Required|TokenId for certificate based actions.
 
-[Back to Use Case List](#use-case-list)
+***
 
+### `GET accounts`
+Get an account.
 
-## Owner edits friendship rules for multiple Things
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
 
-[Back to Use Case List](#use-case-list)
+***
 
+### `POST accounts`
+Add a new account.
 
-## Owner edits read rules for Thing
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+NewAccount|AccountStub|Required|Account properties.
 
-[Back to Use Case List](#use-case-list)
+***
 
+### `PUT accounts`
+Update an existing account.
 
-## Owner edits read rules for multiple Things
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+UpdatedAccount|[AccountStub](#AccountStub)|Required|New account properties.
 
-[Back to Use Case List](#use-case-list)
+***
 
+### `POST accounts/{UserId}/passwordresetmail`
+Send a mail containing a link to reset the password for an account.
 
-## Owner edits control rules for Thing
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+UserId|string|Required|User ID of the account
 
-[Back to Use Case List](#use-case-list)
+***
 
+### `POST claim/{AddUserInfo?}`
+Claim ownership of a thing.
 
-## Owner edits control rules for multiple Things
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+AddUserInfo|boolean|Optional|If a UserInfo object should be added to the account or not.
+Tags|TagStub[]|Required|The meta tags needed to claim the thing.
 
-[Back to Use Case List](#use-case-list)
+***
 
+### `GET devices`
+Get all devices that belong to the account.
 
-## Owner clears cache for Thing
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
 
-[Back to Use Case List](#use-case-list)
+***
 
+### `DELETE devices/{DeviceId}`
+Delete a device that belong to the account.
 
-## Owner clears cache for multiple Things
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+DeviceId|number|Required|The device jid.
 
-[Back to Use Case List](#use-case-list)
+***
 
+### `GET devices/{DeviceId}`
+Get a device that belong to the account.
 
-## Owner resets rules for Thing
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+DeviceId|number|Required|The device Jid.
 
-[Back to Use Case List](#use-case-list)
+***
 
+### `PUT devices/{DeviceId}/blocked/{Blocked}`
+Set if a device should be blocked or not.
 
-## Owner resets rules for multiple Things
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+DeviceId|number|Required|The device id.
+Blocked|boolean|Required|If the device should be blocked or not.
 
-[Back to Use Case List](#use-case-list)
+***
 
+### `PUT devices/{DeviceId}/controlrules/{Action}`
+Set control rules for things in a device.
 
-## Owner receives and handles rules notifications
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+DeviceId|number|Required|The device id.
+Action|string|Required|The control rules action to take.
+ThingIds|number[]|Optional|The device can control these things.
 
-[Back to Use Case List](#use-case-list)
+***
 
+### `PUT devices/{DeviceId}/readrules/{Action}`
+Set read rules for things in a device.
 
-## Owner lists registration units
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+DeviceId|number|Required|The Service id.
+Action|string|Required|The read rules action to take.
+ThingIds|number[]|Optional|The device can read these things.
 
-[Back to Use Case List](#use-case-list)
+***
 
+### `GET languages`
+Gets a list of available languages.
 
-## Owner adds registration unit
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
 
-[Back to Use Case List](#use-case-list)
+***
 
+### `POST mine`
+Claim ownership of a thing.
 
-## Owner edits registration unit
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+SerialNumber|string|Optional|The thing registred serial number.
+Key|string|Optional|The thing registred key.
+Manufacturer|string|Optional|The thing registred manufacturer.
+Model|string|Optional|The thing registred model.
+Version|number|Optional|The thing registred version.
 
-[Back to Use Case List](#use-case-list)
+***
 
+### `GET readers`
+Get all readers that belong to the account.
 
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+
+***
+
+### `DELETE readers/{Jid}`
+Delete a reader that belong to the account.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Jid|string|Required|The reader jid.
+
+***
+
+### `GET readers/{Jid}`
+Get a reader that belong to the account.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Jid|string|Required|The reader Jid.
+
+***
+
+### `PUT readers/{Jid}/blocked/{Blocked}`
+Set if a reader should be blocked or not.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Jid|string|Required|The reader jid.
+Blocked|boolean|Required|If the reader should be blocked or not.
+
+***
+
+### `PUT readers/{Jid}/controlrules/{Action}`
+Set control rules for things in a reader.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Jid|string|Required|The reader jid.
+Action|string|Required|The control rules action to take.
+ThingIds|number[]|Optional|The reader can control these things.
+
+***
+
+### `PUT readers/{Jid}/readrules/{Action}`
+Set read rules for things in a reader.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Jid|string|Required|The Service id.
+Action|string|Required|The read rules action to take.
+ThingIds|number[]|Optional|The reader can read these things.
+
+***
+
+### `GET services`
+Get all services that belong to the account.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+
+***
+
+### `DELETE services/{ServiceId}`
+Delete a service that belong to the account.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+ServiceId|number|Required|The Service id.
+
+***
+
+### `GET services/{ServiceId}`
+Get a service that belong to the account.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+ServiceId|number|Required|The Service id.
+
+***
+
+### `PUT services/{ServiceId}/blocked/{Blocked}`
+Set if a service should be blocked or not.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+ServiceId|number|Required|The Service id.
+Blocked|boolean|Required|If the service should be blocked or not.
+
+***
+
+### `PUT services/{ServiceId}/controlrules/{Action}/{UserId?}`
+Set control rules for things in a service.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+ServiceId|number|Required|The Service id.
+Action|string|Required|The control rules action to take.
+UserId|string|Optional|Set rule on  a specific user.
+ThingIds|number[]|Optional|The service can control these things.
+
+***
+
+### `PUT services/{ServiceId}/readrules/{Action}/{UserId?}`
+Set read rules for things in a service.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+ServiceId|number|Required|The Service id.
+Action|string|Required|The read rules action to take.
+UserId|string|Optional|Set rule on  a specific user.
+ThingIds|number[]|Optional|The reader can read these things.
+
+***
+
+### `GET TaskResults/{Key}`
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Key|number|Required|
+
+***
+
+### `DELETE Tasks/{Key}`
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Key|number|Required|
+
+***
+
+### `GET Tasks/{Key}`
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Key|number|Required|
+
+***
+
+### `POST test/accountevents`
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+
+***
+
+### `DELETE test/websocketmessage/{Message}`
+Remove a thing.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Message|string|Required|
+
+***
+
+### `GET thingdetails/{Id}`
+Get a thing that belongs to the account.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Id|number|Required|Thing object Id.
+
+***
+
+### `GET thingdetails/{Jid}/{NodeId}/{SourceId}/{CacheType}`
+Get a thing that belongs to the account.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Jid|string|Required|The thing Jid to get.
+NodeId|string|Optional|Thing Node Id..
+SourceId|string|Optional|Thing Source Id.
+CacheType|string|Optional|Thing CacheType.
+
+***
+
+### `GET thingreadout/{Jid}/{NodeId}/{SourceId}/{CacheType}`
+Read fields from a Thing.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Jid|string|Required|The thing Jid to read fields from.
+NodeId|string|Optional|Thing Node Id.
+SourceId|string|Optional|Thing Source Id.
+CacheType|string|Optional|Thing CacheType.
+MomentaryValues|boolean|Optional|Momentary meter values.
+PeakValues|boolean|Optional|Peak values.
+StatusValues|boolean|Optional|Status information.
+Computed|boolean|Optional|Computed values.
+Identity|boolean|Optional|Identity parameters.
+HistoricalValuesSecond|boolean|Optional|Historical values per second.
+HistoricalValuesMinute|boolean|Optional|Historical values per minute.
+HistoricalValuesHour|boolean|Optional|Historical values per hour.
+HistoricalValuesDay|boolean|Optional|Historical values per day.
+HistoricalValuesWeek|boolean|Optional|Historical values per week.
+HistoricalValuesMonth|boolean|Optional|Historical values per month.
+HistoricalValuesQuarter|boolean|Optional|Historical values per quarter.
+HistoricalValuesYear|boolean|Optional|Historical values per year.
+HistoricalValuesOther|boolean|Optional|Historical values per other time base.
+
+***
+
+### `GET things`
+Get all things that belong to the account.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+
+***
+
+### `POST things/{Jid}`
+Register a thing (debug).
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Jid|string|Required|The thing Jid to register.
+SerialNumber|string|Required|The thing registred serial number.
+Key|string|Required|The thing registred key.
+Manufacturer|string|Optional|The thing registred manufacturer.
+Model|string|Optional|The thing registred model.
+Version|number|Optional|The thing registred version.
+
+***
+
+### `DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}`
+Disown a thing.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Jid|string|Required|The thing Jid to disown.
+NodeId|string|Optional|Thing Node Id.
+SourceId|string|Optional|Thing Source Id.
+CacheType|string|Optional|Thing CacheType.
+Force|boolean|Optional|Force disown even if the Thing is offline.
+
+***
+
+### `GET things/{Jid}/{NodeId}/{SourceId}/{CacheType}`
+Get a thing that belongs to the account.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Jid|string|Required|The thing Jid to get.
+NodeId|string|Optional|Thing Node Id..
+SourceId|string|Optional|Thing Source Id.
+CacheType|string|Optional|Thing CacheType.
+
+***
+
+### `PUT things/{Jid}/{NodeId}/{SourceId}/{CacheType}`
+Update thing properties.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Jid|string|Required|The thing Jid to update properties on.
+ThingStub|ThingStub|Required|New proprties for the thing.
+NodeId|string|Optional|Thing Node Id..
+SourceId|string|Optional|Thing Source Id.
+CacheType|string|Optional|Thing CacheType.
+
+***
+
+### `DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}/cache`
+Clear the cache in a Thing.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Jid|string|Required|The thing Jid to get friends from.
+NodeId|string|Optional|Thing Node Id..
+SourceId|string|Optional|Thing Source Id.
+CacheType|string|Optional|Thing CacheType.
+
+***
+
+### `DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}/rules`
+Reset all freindships, readout rules and config rules for a thing.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Jid|string|Required|The thing Jid to get friends from.
+NodeId|string|Optional|Thing Node Id..
+SourceId|string|Optional|Thing Source Id.
+CacheType|string|Optional|Thing CacheType.
+
+***
+
+### `DELETE things/{Jid}/debug`
+Remove a thing.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Jid|string|Required|The thing Jid to unregister.
+
+***
+
+### `GET things/{Jid}/friends`
+Get all friends that belongs to the thing.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Jid|string|Required|The thing Jid to get friends from.
+
+***
+
+### `POST things/{Jid}/friends`
+Add a friend rule to a Thing.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Jid|string|Required|The thing Jid to add a friend to.
+ApplicantJid|string|Required|The applicant Jid to add.
+
+***
+
+### `DELETE things/{Jid}/friends/{ApplicantJid}`
+Delete a friend rule from a thing.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Jid|string|Required|The thing Jid to remove.
+ApplicantJid|string|Required|The applicant Jid to remove.
+
+***
+
+### `GET things/{Jid}/friends/{ApplicantJid}`
+Get a friend that belongs to the thing.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Jid|string|Required|The thing Jid to get a friend from.
+ApplicantJid|string|Required|The applicant Jid to add.
+
+***
+
+### `PUT things/{Jid}/friends/{ApplicantJid}`
+Set friend status.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Jid|string|Required|The thing Jid to set status on.
+ApplicantJid|string|Required|The applicant Jid to set status on.
+Status|boolean|Required|If friend reguest should be allowed or denied.
+
+***
+
+### `GET things/{Jid}/online`
+Gets if a thing is online or not.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Jid|string|Required|The thing Jid to check online status on.
+
+***
+
+### `POST things/{Jid}/unregister`
+Unregister a thing (debug).
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Jid|string|Required|The thing Jid to unregister.
+
+***
+
+### `PUT things/{ThingId}/controlrules`
+Set the thing read rules.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+ThingId|number|Required|The thing id.
+ControlRules|ControlRules|Required|Thing Source Id.
+
+***
+
+### `PUT things/{ThingId}/readrules`
+Set the thing read rules.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+ThingId|number|Required|The thing id.
+ReadRules|ReadRules|Required|Thing Source Id.
+
+***
+
+### `POST things/tags/{Jid}/{NodeId}/{SourceId}/{CacheType}/{TagType}/{TagName}/{TagValue}`
+Disown a thing.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Jid|string|Required|The thing Jid to disown.
+TagType|string|Required|
+TagName|string|Required|
+TagValue|string|Required|
+NodeId|string|Optional|Thing Node Id..
+SourceId|string|Optional|Thing Source Id.
+CacheType|string|Optional|Thing CacheType.
+
+***
+
+### `POST token`
+Update a token for an account.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+
+***
+
+### `GET userinfos`
+Get a list of UserInfo for an account.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+
+***
+
+### `POST userinfos`
+Add a registration device to an account.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+UserInfoStub|UserInfoStub|Required|User info to add.
+
+***
+
+### `DELETE userinfos/{Jid}`
+Update a registration device.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Jid|string|Required|The Jid of the registration device.
+
+***
+
+### `PUT userinfos/{Jid}`
+Update a registration device.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Jid|string|Required|The Jid of the registration device.
+Name|string|Required|The new name of the device.
+
+***
+
+### `POST userinfos/{Jid}/pin`
+Validate a registration device with a PIN code.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Jid|string|Required|The Jid of the registration device.
+Pin|number|Required|The PIN code to verify the device with.
+
+
+## Data Structures
+
+###AccountStub
+Field|Type
+:---|:---
+Id|string|
+Password|string|
+OldPassword|string|
+FirstName|string|
+MiddleName|string|
+LastName|string|
+Address|string|
+Zip|string|
+City|string|
+Country|string|
+Company|string|
+Department|string|
+EmailAddress|string|
+CellularPhone|string|
+Description|string|
+PredefinedOwnerId|string|
+Language|string|
+NewEvents|boolean|
+LoggedIn|boolean|
+
+###TagStub
+Field|Type
+:---|:---
+Name|string
+Value|string
+TagType|TagStubType(#tagstubtype)
+
+###ThingStub
+Field|Type
+:---|:---
+Name|string|
+CanRead|boolean
+CanConfig|boolean
+Public|boolean
+AllowNewFriends|boolean
+
+###UserInfoStub
+Field|Type
+:---|:---
+Jid|string
+Name|string
+
+###ControlRules
+Field|Type
+:---|:---
+ByService|[ControlRuleStub[]](#controlrulestub)
+ByDevice|[ControlRuleStub[]](#controlrulestub)
+ByController|[ControlRuleStub[]](#controlrulestub)
+ByUser|[ControlRuleStub[]](#controlrulestub)
+ByParameter|[ControlRuleStub[]](#controlrulestub)
+CertificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)
+
+###ReadRules
+Field|Type
+:---|:---
+ByService|[ReadRuleStub[]](#readrulestub)|
+ByDevice|[ReadRuleStub[]](#readrulestub)|
+ByReader|[ReadRuleStub[]](#readrulestub)|
+ByUser|[ReadRuleStub[]](#readrulestub)|
+ByType|[ReadRuleStub[]](#readrulestub)|
+ByField|[ReadRuleStub[]](#readrulestub)|
+CertificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)|
+
+###CertificateExceptionStub
+Field|Type
+:---|:---
+Thumbprint|string
+Allow|boolean
+
+###ControlRuleStub
+Field|Type
+:---|:---
+Value|string
+DisplayName|string
+IsToken|boolean
+Allow|boolean
+SubRules|[ControlRules](#controlrules)
+RuleType|[ControlRuleType](#controlruletype)
+
+###ReadRuleStub
+Field|Type
+:---|:---
+Value|string
+DisplayName|string
+IsToken|boolean
+Allow|boolean
+SubRules|[ReadRules](#readrules)
+RuleType|[ReadRuleType](#readruletype)
+
+## Enumerations
+
+###TagStubType
+|Enum Value|Description
+|:---|:---|
+|String|The Tag represents a string value.
+|Numerical|The Tag represents a numerical value.
+
+###ControlRuleType
+|Enum Value|Description
+|:---|:---|
+|Service|This rule applies to a Service with ServiceToken given by the [ControlRuleStub](#controlrulestub) `Value` field.
+|Device|This rule applies to a Device with DeviceToken given by the [ControlRuleStub](#controlrulestub) `Value` field.
+|User|This rule applies to a User with UserToken given by the [ControlRuleStub](#controlrulestub) `Value` field.
+|Controller|This rule applies to a Controller with a JID given by the [ControlRuleStub](#controlrulestub) `Value` field.
+|Parameter|This rule applies to a control parameter with Parameter Name given by the [ControlRuleStub](#controlrulestub) `Value` field.
+
+###ReadRuleType
+
+|Enum Value|Description
+|:---|:---|
+|Service|This rule applies to a Service with ServiceToken given by the [ControlRuleStub](#controlrulestub) `Value` field.
+|Device|This rule applies to a Device with DeviceToken given by the [ControlRuleStub](#controlrulestub) `Value` field.
+|User|This rule applies to a User with UserToken given by the [ControlRuleStub](#controlrulestub) `Value` field.
+|Reader|This rule applies to a Reader with JID given by the [ControlRuleStub](#controlrulestub) `Value` field.
+|Type|This rule applies to fields that have a Field Type given by the [ControlRuleStub](#controlrulestub) `Value` field.
+|Field|This rule applies to fields that have a Field Name given by the [ControlRuleStub](#controlrulestub) `Value` field.
 ## Owner removes registration unit
 
 [Back to Use Case List](#use-case-list)
