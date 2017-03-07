@@ -8,18 +8,18 @@ This document describes the software architecture of Clayster Exchange.
 
 ### Accepted for Current Release
 
-**WE WILL** 
+**WE WILL ** 
 - Develop a high performance cross platform (Linux, Windows) backend system with focus on Thing Registry and Provisioning, according to the functionality described in the XMPP protocol extensions [XEP-0347 Internet of Things - Discovery] and [XEP-0324 Internet of Things - Provisioning] (but without support for User Privileges desribed in XEP-0324).
-- It should be easy to setup, operate and monitor the system.
-- REST API for third party to create Device owner portal and IoT Services without direct XMPP communication.
-- Great documentation for Operators how to setup, operate and monitor the required features of the system.
-- Great REST API and WebSocket documentation.
-- ? Simple Mobile First Web Portal for a device owners to claim things and manage provisiong rules for its claimed things?
-- Getting Started Kit for Developers and Operators in order to setup and playaround with the system.
+- Develop a system that is easy to setup, operate and monitor.
+- Develop REST API (and WebSocket API?) for third party to create Device owner portal and IoT Services without direct XMPP communication.
+- Produce necessary documentation needed for Operators to setup, operate and monitor the required features of the system.
+- Produce REST API (and WebSocket?) documentation.
+- (Develop a Simple Mobile First Web Portal for a device owners?)
+- Getting Started Kit for Developers and Operators in order to getting started with the system.
 
 **WE WILL NOT**
 - Deliver a system that is depending on the old CMT in order to manager the server.
-- (If we use the Clayster Server as the HTTP server) describe how to plug in other modules in the Clayster server. We will simply document the features that are needed in order to setup, operate and monitor the system
+- (If we use the Clayster Server as the HTTP server), describe how to develop and load in other Clayster based modules in the Clayster server. We will simply document the features that are needed in order to setup, operate and monitor the system.
 
 
 ### Proposed for Future Releases
