@@ -9,7 +9,7 @@ This document describes the software architecture of Clayster Exchange.
 ### Accepted for Current Release
 
 **WE WILL** 
-- Develop a high performance cross platform (Linux, Windows) backend system with focus on Thing Registry and Provisioning, according to the functionality described in the XMPP protocol extensions  [XEP 0347 - Discovery] and [XEP 0324 - Provisioning]
+- Develop a high performance cross platform (Linux, Windows) backend system with focus on Thing Registry and Provisioning, according to the functionality described in the XMPP protocol extensions [XEP-0347 Internet of Things - Discovery] and [XEP-0324 Internet of Things - Provisioning] (but without support for User Privileges desribed in XEP-0324).
 - It should be easy to setup, operate and monitor the system.
 - REST API for third party to create Device owner portal and IoT Services without direct XMPP communication.
 - Great documentation for Operators how to setup, operate and monitor the required features of the system.
@@ -46,5 +46,13 @@ The logical view is concerned with the functionality that the system provides to
 ## Deployment View
 
 ## Size and Performance
+
+[//]: # ( )
+
+[XEP-0347 Internet of Things - Discovery]: <https://xmpp.org/extensions/xep-0347.html>
+
+[XEP-0324 Internet of Things - Provisioning]: <https://xmpp.org/extensions/xep-0324.html>
+
+[XEP-0326 Internet of Things - Concentrators]: <https://xmpp.org/extensions/xep-0326.html>
 
 
