@@ -52,10 +52,6 @@ The logical view is concerned with the functionality that the system provides to
 
 ## Process View
 
-### Backend
-
-### Frontend
-
 ## Deployment View
 
 ## Size and Performance
