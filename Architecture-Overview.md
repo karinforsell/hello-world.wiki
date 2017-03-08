@@ -2,6 +2,15 @@
 
 This document describes the software architecture of Clayster Exchange. 
 
+## References
+
+|Type|Title|
+|:---|:---|
+|Internal|[Glossary]|
+|External|[XEP-0347 Internet of Things - Discovery]|
+|External|[XEP-0324 Internet of Things - Provisioning]|
+
+
 ## Architectural Representation
 
 ## Goals and Constraints
@@ -9,13 +18,16 @@ This document describes the software architecture of Clayster Exchange.
 ### Accepted for Current Release
 
 **WE WILL** 
-- Develop a high performance cross platform (Linux, Windows) backend system with focus on Thing Registry and Provisioning, according to the functionality described in the XMPP protocol extensions [XEP-0347 Internet of Things - Discovery] and [XEP-0324 Internet of Things - Provisioning] (but without support for User Privileges desribed in XEP-0324).
-- Develop a system that is easy to setup, operate and monitor.
+- Develop a high performance cross platform backend system with focus on Thing Registry and Provisioning, according to the functionality described in the XMPP protocol extensions [XEP-0347 Internet of Things - Discovery] and [XEP-0324 Internet of Things - Provisioning] (but without support for User Privileges desribed in XEP-0324).
+- Develop a system that is easy to setup, operate and monitor. 
+  
+  > **Question:**
+Do we ne need a GUI for this? If Yes, which are the requirements for such a tool? If No, are there any features that must be added/removed to the server in order to be able to easily setup, operate and monitor required features in the server?
 - Develop REST API (and WebSocket API?) for third party to create Device owner portal and IoT Services without direct XMPP communication.
 - Produce necessary documentation needed for Operators to setup, operate and monitor the required features of the system.
 - Produce REST API (and WebSocket?) documentation.
 - (Develop a Simple Mobile First Web Portal for a device owners?)
-- Getting Started Kit for Developers and Operators in order to getting started with the system.
+- (Deliver a Getting Started Kit for Developers and Operators in order to getting started with the system?)
 
 **WE WILL NOT**
 - Deliver a system that is depending on the old CMT in order to manager the server.
@@ -24,16 +36,17 @@ This document describes the software architecture of Clayster Exchange.
 
 ### Proposed for Future Releases
 
->Used to describe goals that are under discussion but have not yet been reviewed and accepted by the for the current Release
+This section describes goals that are under discussion for future releases, but have NOT yet been reviewed and accepted for the current Release
 
-|Category|Goal Decription|
-|---|---| 
-||The product can be a base platform for companies like Telia to be able to sell connectivity as a service.|
-||SDK for XMPP device developers.|
+|Stakeholder|Goal Decription|
+|:---|:---| 
+|Telia|The product can be a base platform for companies like Telia to be able to sell connectivity as a service.|
+|Device Developers?|SDK for XMPP device developers?|
 
 
 ## Logical View
 The logical view is concerned with the functionality that the system provides to end-users.
+
 
 ## Use Case View
 
@@ -47,7 +60,11 @@ The logical view is concerned with the functionality that the system provides to
 
 ## Size and Performance
 
+## Quality
+
 [//]: # ( )
+
+[Glossary]: </Clayster/clayster-exchange/wiki/glossary>
 
 [XEP-0347 Internet of Things - Discovery]: <https://xmpp.org/extensions/xep-0347.html>
 
