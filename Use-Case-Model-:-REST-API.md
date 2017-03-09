@@ -1,5 +1,4 @@
 ## Introduction
-This document describes the use case model for the Clayster Exchange web portal. 
 
 ## Actors
 
@@ -8,15 +7,17 @@ This document describes the use case model for the Clayster Exchange web portal.
 ## List of Resources
 
 - [Resources](#resources)
- - [Account Events](#account-events)
  - [Accounts](#accounts)
- - [Devices](#devices)
- - [Readers](#readers)
- - [Services](#services)
- - [Thing Details](#thing-details)
+ - [Account Events](#account-events)
  - [Things](#things)
+ - [Thing Details](#thing-details)
+ - [Thing Readout](#thing-readout)
  - [Token](#token)
  - [User Infos](#user-infos)
+ - [Readers](#readers)
+ - [Controllers](#controllers)
+ - [Devices](#devices)
+ - [Services](#services)
 - [Data Structures](#data-structures)
  - [AccountStub](#accountstub)
  - [TagStub](#tagstub)
@@ -35,11 +36,24 @@ This document describes the use case model for the Clayster Exchange web portal.
 
 ## Resources
 
-### Account Events
+### Accounts
+
+The Accounts resource provide an API to create, read and update the current account, and to request a mail conating a link to reset the password.
 
 Resource URI|Description
 :---|:---
-[GET accountevents](#get-accountevents)|Gets all account events.
+[GET accounts](#get-accounts)|Get an account.
+[POST accounts](#post-accounts)|Add a new account.
+[PUT accounts](#put-accounts)|Update an existing account.
+[POST accounts/{UserId}/passwordresetmail](#post-accountsuseridpasswordresetmail)|Send a mail containing a link to reset the password for an account.
+
+### Account Events
+
+Account event objects are created when the Provisioning Server receives a "new" friend, readout or control request from the Thing, asking the server how to respond to the request. There are 6 diffrent types of Account Events:
+
+Resource URI|Description
+:---|:---
+[GET accountevents](#get-accountevents)|Gets all account events for the account
 [PUT accountevents/{EventId}/friendships/{Action}](#put-accounteventseventidfriendshipsaction)|Allow or deny new connections.
 [PUT accountevents/{EventId}/invalidcertificates/{Accept}](#put-accounteventseventidinvalidcertificatesaccept)|Perform an action for a control request from a client.
 [GET accountevents/{EventId}/newnodetoread](#get-accounteventseventidnewnodetoread)|Get new node to read info
@@ -49,15 +63,9 @@ Resource URI|Description
 [PUT accountevents/readerrules/{Jid}/{Action}](#put-accounteventsreaderrulesjidaction)|Perform an action for a reader request.
 [PUT accountevents/servicerules/{TokenId}/{Action}](#put-accounteventsservicerulestokenidaction)|Perform an action for a service request.
 
-### Accounts
-
-Resource URI|Description
-:---|:---
-[GET accounts](#get-accounts)|Get an account.
-[POST accounts](#post-accounts)|Add a new account.
-[PUT accounts](#put-accounts)|Update an existing account.
-[POST accounts/{UserId}/passwordresetmail](#post-accountsuseridpasswordresetmail)|Send a mail containing a link to reset the password for an account.
+### Ownership
 [POST claim/{AddUserInfo?}](#post-claimadduserinfo?)|Claim ownership of a thing.
+[POST mine](#post-mine)|Claim ownership of a thing.
 
 ### Devices
 
@@ -69,8 +77,16 @@ Resource URI|Description
 [PUT devices/{DeviceId}/blocked/{Blocked}](#put-devicesdeviceidblockedblocked)|Set if a device should be blocked or not.
 [PUT devices/{DeviceId}/controlrules/{Action}](#put-devicesdeviceidcontrolrulesaction)|Set control rules for things in a device.
 [PUT devices/{DeviceId}/readrules/{Action}](#put-devicesdeviceidreadrulesaction)|Set read rules for things in a device.
-[GET languages](#get-languages)|Gets a list of available languages.
-[POST mine](#post-mine)|Claim ownership of a thing.
+
+### Controllers
+
+Resource URI|Description
+:---|:---
+[GET controllers](#get-controllers)|Get all controllers that belong to the account.
+[DELETE controllers/{Jid}](#delete-readersjid)|Delete a controller that belong to the account.
+[GET controllers/{Jid}](#get-controllersjid)|Get a controller that belong to the account.
+[PUT controllers/{Jid}/blocked/{Blocked}](#put-readersjidblockedblocked)|Set if a controller should be blocked or not.
+[PUT controllers/{Jid}/controlrules/{Action}](#put-readersjidreadrulesaction)|Set control rules for things in a controller.
 
 ### Readers
 
@@ -80,8 +96,8 @@ Resource URI|Description
 [DELETE readers/{Jid}](#delete-readersjid)|Delete a reader that belong to the account.
 [GET readers/{Jid}](#get-readersjid)|Get a reader that belong to the account.
 [PUT readers/{Jid}/blocked/{Blocked}](#put-readersjidblockedblocked)|Set if a reader should be blocked or not.
-[PUT readers/{Jid}/controlrules/{Action}](#put-readersjidcontrolrulesaction)|Set control rules for things in a reader.
 [PUT readers/{Jid}/readrules/{Action}](#put-readersjidreadrulesaction)|Set read rules for things in a reader.
+
 
 ### Services
 
