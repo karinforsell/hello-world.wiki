@@ -64,10 +64,33 @@ Resource URI|Description
 [PUT accountevents/servicerules/{TokenId}/{Action}](#put-accounteventsservicerulestokenidaction)|Perform an action for a service request.
 
 ### Ownership
-[POST claim/{AddUserInfo?}](#post-claimadduserinfo?)|Claim ownership of a thing.
+Resource URI|Description
+:---|:---
+[POST claim/{AddUserInfo?}](#post-claimadduserinfo)|Claim ownership of a thing.
 [POST mine](#post-mine)|Claim ownership of a thing.
+[DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#delete-thingsjidnodeidsourceidcachetype)|Disown a thing.
+
+### Registration Device
+
+A user can add a Thing as a registration device for the account, by specifing 
+
+- JID
+- Name 
+
+for the registration device. This will allow the user to access and control access rights for all Things that are claimed by this JID. To validate the registration device, the system will send an XMPP message with a pin code to the device.  
+
+Resource URI|Description
+:---|:---
+[GET registrationdevice](#get-registrationdevices)|Get a list of registration devices for an account.
+[POST registrationdevice](#post-registrationdevices)|Add a new registration device to an account.
+[DELETE registrationdevice/{Jid}](#delete-registrationdevicesjid)|Delete a registration device.
+[PUT registrationdevice/{Jid}](#put-registrationdevicesjid)|Update a registration device.
+[POST registrationdevice/{Jid}/pin](#post-registrationdevicesjidpin)|Validate a registration device with a PIN code.
+
 
 ### Devices
+
+This group of endpoints can be used to manage access rules for devices (identified by a public certificate) that have been trying to communicate, read or control any of your Things. This resources lets you apply the same rules for a specific device for multiple Things at once, e.g. always deny a specific device (identified with its certificate) to control any of you Things. 
 
 Resource URI|Description
 :---|:---
@@ -80,15 +103,19 @@ Resource URI|Description
 
 ### Controllers
 
+This group of endpoints can be used to manage access rules for controllers (identified by a JID) that have been trying to communicate or control any of your Things. This resources lets you apply the same rules for a specific device for multiple Things at once, e.g. always deny a specific device (identified with its certificate) to control any of you Things. 
+
 Resource URI|Description
 :---|:---
 [GET controllers](#get-controllers)|Get all controllers that belong to the account.
-[DELETE controllers/{Jid}](#delete-readersjid)|Delete a controller that belong to the account.
+[DELETE controllers/{Jid}](#delete-controllersjid)|Delete a controller that belong to the account.
 [GET controllers/{Jid}](#get-controllersjid)|Get a controller that belong to the account.
-[PUT controllers/{Jid}/blocked/{Blocked}](#put-readersjidblockedblocked)|Set if a controller should be blocked or not.
-[PUT controllers/{Jid}/controlrules/{Action}](#put-readersjidreadrulesaction)|Set control rules for things in a controller.
+[PUT controllers/{Jid}/blocked/{Blocked}](#put-controllersjidblockedblocked)|Set if a controller should be blocked or not.
+[PUT controllers/{Jid}/controlrules/{Action}](#put-controllersjidreadrulesaction)|Set control rules for things in a controller.
 
 ### Readers
+
+This group of endpoints can be used to manage access rules for readers (identified by a JID) that have been trying to communicate or read any of your Things. This resources lets you apply the same rules for a specific device for multiple Things at once, e.g. always deny a specific device (identified with its certificate) to read any of you Things. 
 
 Resource URI|Description
 :---|:---
@@ -101,6 +128,9 @@ Resource URI|Description
 
 ### Services
 
+This group of endpoints can be used to manage access rules for services (identified by a public certificate) that have been trying to communicate, control or read any of your Things. This resources lets you apply the same rules for a specific service for multiple Things at once, e.g. always deny a specific service (identified with its certificate) to read any of you Things. 
+
+
 Resource URI|Description
 :---|:---
 [GET services](#get-services)|Get all services that belong to the account.
@@ -112,6 +142,8 @@ Resource URI|Description
 
 ### Thing Details
 
+These resources lets you get detailed information about a Thing.
+
 Resource URI|Description
 :---|:---
 [GET thingdetails/{Id}](#get-thingdetailsid)|Get a thing that belongs to the account.
@@ -119,17 +151,20 @@ Resource URI|Description
 
 ### Thing Readout
 
+These resources lets you perform a momentary readout of any of your Things.
+
 Resource URI|Description
 :---|:---
 [GET thingreadout/{Jid}/{NodeId}/{SourceId}/{CacheType}](#get-thingreadoutjidnodeidsourceidcachetype)|Read fields from a Thing.
 
 ### Things
 
+These resource lets you manage all THings
+
 Resource URI|Description
 :---|:---
 [GET things](#get-things)|Get all things that belong to the account.
 [POST things/{Jid}](#post-thingsjid)|Register a thing (debug).
-[DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#delete-thingsjidnodeidsourceidcachetype)|Disown a thing.
 [GET things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#get-thingsjidnodeidsourceidcachetype)|Get a thing that belongs to the account.
 [PUT things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#put-thingsjidnodeidsourceidcachetype)|Update thing properties.
 [DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}/cache](#delete-thingsjidnodeidsourceidcachetypecache)|Clear the cache in a Thing.
@@ -144,23 +179,12 @@ Resource URI|Description
 [POST things/{Jid}/unregister](#post-thingsjidunregister)|Unregister a thing (debug).
 [PUT things/{ThingId}/controlrules](#put-thingsthingidcontrolrules)|Set the thing read rules.
 [PUT things/{ThingId}/readrules](#put-thingsthingidreadrules)|Set the thing read rules.
-[POST things/tags/{Jid}/{NodeId}/{SourceId}/{CacheType}/{TagType}/{TagName}/{TagValue}](#post-thingstagsjidnodeidsourceidcachetypetagtypetagnametagvalue)|Disown a thing.
 
 ### Token
 
 Resource URI|Description
 :---|:---
 [POST token](#post-token)|Update a token for an account.
-
-### User Infos
-
-Resource URI|Description
-:---|:---
-[GET userinfos](#get-userinfos)|Get a list of user infos for an account.
-[POST userinfos](#post-userinfos)|Add a registration device to an account.
-[DELETE userinfos/{Jid}](#delete-userinfosjid)|Update a registration device.
-[PUT userinfos/{Jid}](#put-userinfosjid)|Update a registration device.
-[POST userinfos/{Jid}/pin](#post-userinfosjidpin)|Validate a registration device with a PIN code.
 
 ***
 
@@ -891,6 +915,10 @@ Name|Type|Required|Description
 Jid|string|Required|The Jid of the registration device.
 Pin|number|Required|The PIN code to verify the device with.
 
+## Owner removes registration unit
+
+[Back to Use Case List](#use-case-list)
+
 
 ## Data Structures
 
@@ -1013,9 +1041,6 @@ RuleType|[ReadRuleType](#readruletype)
 |Reader|This rule applies to a Reader with JID given by the [ControlRuleStub](#controlrulestub) `Value` field.
 |Type|This rule applies to fields that have a Field Type given by the [ControlRuleStub](#controlrulestub) `Value` field.
 |Field|This rule applies to fields that have a Field Name given by the [ControlRuleStub](#controlrulestub) `Value` field.
-## Owner removes registration unit
-
-[Back to Use Case List](#use-case-list)
 
 
 ## Actor Definitions
