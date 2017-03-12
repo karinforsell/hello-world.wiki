@@ -5,6 +5,8 @@ This document describes the use case model for the Clayster Exchange web portal.
 
 - [Owner](#owner)
 
+## Use Case View
+
 ## Use Case List
 
 - [Owner registers new account](#owner-registers-new-account)
