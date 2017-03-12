@@ -36,6 +36,49 @@ Owner -- (Removes registration unit);
 @enduml
 )
 
+
+![Alt text](https://g.gravizo.com/g?
+@startuml;
+left to right direction;
+skinparam packageStyle rectangle;
+actor Owner;
+rectangle Readers-JIDs {;
+Owner -- (Owner lists readers);
+Owner -- (Owner blocks reader);
+Owner -- (Owner deletes reader);
+Owner -- (Owner edits control rules for reader);
+Owner -- (Owner edits read rules for reader);
+@enduml
+)
+
+![Alt text](https://g.gravizo.com/g?
+@startuml;
+left to right direction;
+skinparam packageStyle rectangle;
+actor Owner;
+rectangle Devices-X509Certificates {;
+Owner -- (Owner lists device);
+Owner -- (Owner blocks device);
+Owner -- (Owner deletes device);
+Owner -- (Owner edits control rules for device);
+Owner -- (Owner edits read rules for device);
+@enduml
+)
+
+![Alt text](https://g.gravizo.com/g?
+@startuml;
+left to right direction;
+skinparam packageStyle rectangle;
+actor Owner;
+rectangle Services-X509Certificates {;
+Owner -- (Owner lists service);
+Owner -- (Owner blocks service);
+Owner -- (Owner deletes service);
+Owner -- (Owner edits control rules for service);
+Owner -- (Owner edits read rules for service);
+@enduml
+)
+
 ## Use Case List
 
 - [Owner registers new account](#owner-registers-new-account)
@@ -44,9 +87,8 @@ Owner -- (Removes registration unit);
 - [Owner logs in using TeliaEID](#owner-logs-in-using-teliaeid)
 - [Owner logs out](#owner-logs-out)
 - [Owner edits account](#owner-edits-account)
-- [Owner to be claims Thing](#owner-to-be-claims-thing)
+- [Owner claims Thing](#owner-claims-thing)
 - [Owner lists Things](#owner-lists-things)
-- [Owner searches Things](#owner-searches-things)
 - [Owner edits properties for Thing](#owner-disowns-thing)
 - [Owner edits friendship rules for Thing](#owner-edits-friendship-rules-for-thing)
 - [Owner edits read rules for Thing](#owner-edits-read-rules-for-thing)
@@ -58,6 +100,21 @@ Owner -- (Removes registration unit);
 - [Owner adds registration unit](#owner-adds-registration-unit)
 - [Owner edits registration unit](#owner-edits-registration-unit)
 - [Owner removes registration unit](#owner-removes-registration-unit)
+- [Owner lists services](#owner-lists-services)
+- [Owner blocks service](#owner-blocks-service)
+- [Owner deletes service](#owner-delets-service)
+- [Owner edits control rules for service](#owner-edits-control-rules-for-service)
+- [Owner edits read rules for service](#owner-edits-read-rules-for-service)
+- [Owner lists devices](#owner-lists-devices)
+- [Owner blocks device](#owner-blocks-device)
+- [Owner deletes device](#owner-deletes-device)
+- [Owner edits control rules for device](#owner-edits-control-rules-for-device)
+- [Owner edits read rules for device](#owner-edits-read-rules-for-device)
+- [Owner lists readers](#owner-lists-readers)
+- [Owner blocks reader](#owner-blocks-reader)
+- [Owner deletes reader](#owner-deletes-reader)
+- [Owner edits control rules for reader](#owner-edits-control-rules-for-reader)
+- [Owner edits read rules for reader](#owner-edits-read-rules-for-reader)
 
 ## Owner registers new account
 
