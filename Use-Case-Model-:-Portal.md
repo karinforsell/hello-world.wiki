@@ -7,28 +7,52 @@ This document describes the use case model for the Clayster Exchange web portal.
 
 ## Use Case View
 
+![Alt text](https://g.gravizo.com/g?
+@startuml;
+left to right direction;
+skinparam packageStyle rectangle;
+actor Owner;
+rectangle {;
+Owner -> (Registers new account);
+Owner -> (Logs in with portal user credentials);
+Owner -> (Logs in using TeliaEID);
+Owner -> (Logs out);
+Owner -> (Edits account);
+Owner -> (Resets password for account);
+@enduml
+)
+
+
+![Alt text](https://g.gravizo.com/g?
+@startuml;
+left to right direction;
+skinparam packageStyle rectangle;
+actor Owner;
+rectangle  {;
+Owner -- (Lists registration units);
+Owner -- (Adds registration unit);
+Owner -- (Edits registration unit);
+Owner -- (Removes registration unit);
+@enduml
+)
+
 ## Use Case List
 
 - [Owner registers new account](#owner-registers-new-account)
 - [Owner resets password for account](#owner-resets-password-for-account)
 - [Owner logs in with portal user credentials](#owner-logs-in-using-portal-user-credentials)
 - [Owner logs in using TeliaEID](#owner-logs-in-using-teliaeid)
+- [Owner logs out](#owner-logs-out)
 - [Owner edits account](#owner-edits-account)
 - [Owner to be claims Thing](#owner-to-be-claims-thing)
 - [Owner lists Things](#owner-lists-things)
 - [Owner searches Things](#owner-searches-things)
 - [Owner edits properties for Thing](#owner-disowns-thing)
-- [Owner edits properties for multiple Thing](#owner-disowns-thing)
 - [Owner edits friendship rules for Thing](#owner-edits-friendship-rules-for-thing)
-- [Owner edits friendship rules for multiple Things](#owner-edits-friendship-rules-for-multiple-things)
 - [Owner edits read rules for Thing](#owner-edits-read-rules-for-thing)
-- [Owner edits read rules for multiple Things](#owner-edits-read-rules-for-multiple-things)
 - [Owner edits control rules for Thing](#owner-edits-control-rules-for-thing)
-- [Owner edits control rules for multiple Things](#owner-edits-control-rules-for-multiple-things)
 - [Owner clears cache for Thing](#owner-clears-cache-for-thing)
-- [Owner clears cache for multiple Things](#owner-clears-cache-for-multiple-things)
 - [Owner resets rules for Thing](#owner-resets-rules-for-thing)
-- [Owner resets rules for multiple Things](#owner-resets-rules-for-multiple-things)
 - [Owner receives and handles rules notifications](#owner-receives-and-handles-rules-notifications)
 - [Owner lists registration units](#owner-lists-registration-units)
 - [Owner adds registration unit](#owner-adds-registration-unit)
@@ -36,6 +60,29 @@ This document describes the use case model for the Clayster Exchange web portal.
 - [Owner removes registration unit](#owner-removes-registration-unit)
 
 ## Owner registers new account
+
+### Step 1
+
+The Owner open the Registration page for Thing Owners.
+
+### Step 2
+
+The Owner registers a new account by entering
+
+- First name
+- Last name
+- Email
+- Password
+- Password Confirmation
+- ? Language (This input field is missing in the registration today)
+
+### Step 3
+
+The validates the parameters, see the different conditions 3.A, 3.B and 3.C below.
+
+#### Condition 3.A
+
+If Owner has entered valid fields for a new account, the system...
 
 [Back to Use Case List](#use-case-list)
 
@@ -47,20 +94,127 @@ This document describes the use case model for the Clayster Exchange web portal.
 
 ## Owner logs in with portal user credentials
 
+### Step 1
+
+The Owner open the Login page for Thing Owners.
+
+### Step 2
+
+The Owner registers a new account by entering
+
+- Email
+- Password
+
+### Step 3
+
+The validates the parameters, see the different conditions 3.A and 3.B below.
+
+#### Condition 3.A
+
+If the Owner has entered valid login credentials, the user is logged in to the system and the Start Page is shown for the user. 
+
+#### Condition 3.B
+
+If the Owner has entered invalid login credentials, the user should be informed that the credentials are invalid.
+
 [Back to Use Case List](#use-case-list)
 
 
 ## Owner logs in using TeliaEID
 
+### Step 1
+
+The Owner open the Login page for Thing Owners.
+
+### Step 2
+
+The Owner logs by entering 
+
+- Swedish personnummer
+
+### Step 3
+
+The validates the parameters, see the different conditions 3.A and 3.B below.
+
+#### Condition 3.A
+
+If the Owner has entered valid login credentials, the user is logged in to the system and the Start Page is shown for the user. 
+
+#### Condition 3.B
+
+If the Owner has entered invalid login credentials, the user should be informed that the credentials are invalid.
+
 [Back to Use Case List](#use-case-list)
 
+## Owner updates account
 
-## Owner edits account
+### Step 1
+
+The Owner opens the Edit Account page for Thing Owners. The Account page displays textboxes for:
+
+- First Name
+- Last Name
+- Email (Disabled)
+- Language
+- New Password
+- ?? Current Password (Disabled)
+
+### Step 2
+
+The Owner changes the values that he/she wanted to change and then presses the **Save** Button.
+
+
+### Step 3
+
+The validates the parameters, see the different conditions 3.A, 3.B and 3.C below.
+
+#### Condition 3.A
+
+If the Owner has entered valid login credentials, the user is logged in to the system and the Start Page is shown for the user. 
+
+#### Condition 3.B
+
+If the Owner has entered invalid login credentials, the user should be informed that the credentials are invalid.
+
 
 [Back to Use Case List](#use-case-list)
 
 
 ## Owner to be claims Thing
+
+### Step 1
+
+The Owner opens the **Claim Thing dialog** by pressing the **Claim Thing** button from the Start Page. In order for the user to claim a Thing, the user must the neccessary collection of Key-Value pairs of
+
+- **Tag Name**, e.g. Key, Class, Serial number
+- **Tag Value**
+
+to claim o device.
+
+### Step 2
+
+The Owner creates a list of key value pair, by 
+
+- Selecting a Key Name in a combobox that lists possible Key Names. 
+- Enter the Key Value in the text inout box
+- Pressing the **+** button
+
+for every Key that are neccessary to add to the list.
+
+
+### Step 3
+
+The User press the **Claim** button.
+
+
+### Step 4
+
+The system checks if such a Thing exists in the registry and that the Thing is not already claimed, see the different conditions 3.A, 3.B and 3.C below.
+
+#### Condition 3.A
+
+#### Condition 3.B
+
 
 [Back to Use Case List](#use-case-list)
 
@@ -75,17 +229,7 @@ This document describes the use case model for the Clayster Exchange web portal.
 [Back to Use Case List](#use-case-list)
 
 
-## Owner edits properties for multiple Thing] 
-
-[Back to Use Case List](#use-case-list)
-
-
 ## Owner edits friendship rules for Thing
-
-[Back to Use Case List](#use-case-list)
-
-
-## Owner edits friendship rules for multiple Things
 
 [Back to Use Case List](#use-case-list)
 
@@ -95,17 +239,7 @@ This document describes the use case model for the Clayster Exchange web portal.
 [Back to Use Case List](#use-case-list)
 
 
-## Owner edits read rules for multiple Things
-
-[Back to Use Case List](#use-case-list)
-
-
 ## Owner edits control rules for Thing
-
-[Back to Use Case List](#use-case-list)
-
-
-## Owner edits control rules for multiple Things
 
 [Back to Use Case List](#use-case-list)
 
@@ -124,10 +258,6 @@ This document describes the use case model for the Clayster Exchange web portal.
 
 [Back to Use Case List](#use-case-list)
 
-
-## Owner resets rules for multiple Things
-
-[Back to Use Case List](#use-case-list)
 
 
 ## Owner receives and handles rules notifications
