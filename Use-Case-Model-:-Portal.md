@@ -195,23 +195,24 @@ to claim o device.
 
 The Owner creates a list of key value pair, by 
 
-- Selecting a Key Name in a combobox that lists possible Key Names. 
-- Enter the Key Value in the text inout box
+- Selecting a Tag Name in a combobox that lists possible Key Names. 
+- Enter the Tag Value in the text input box
 - Pressing the **+** button
 
-for every Key that are neccessary to add to the list.
+for every Key that are neccessary to add to the list. If the user needs to reset the list at any point, and start over after entering wrong values, the user can click the **Reset** button.
 
 
 ### Step 3
 
-The User press the **Claim** button.
-
+When all required Tags have been added to the list, the user continues the claiming processs, by pressing the **Claim** button. 
 
 ### Step 4
 
 The system checks if such a Thing exists in the registry and that the Thing is not already claimed, see the different conditions 3.A, 3.B and 3.C below.
 
 #### Condition 3.A
+
+The Thing exists in the registry with exact the same Tag pairs and is not already claimed. 
 
 #### Condition 3.B
 
@@ -220,6 +221,15 @@ The system checks if such a Thing exists in the registry and that the Thing is n
 
 
 ## Owner lists Things
+
+### Step 1
+
+The Owner opens the start page that displays a list of Things that belongs to the Owner. The list item for each Thing should display:
+
+-Thing display Name
+-**Info** Button that lets the
+
+
 
 [Back to Use Case List](#use-case-list)
 
