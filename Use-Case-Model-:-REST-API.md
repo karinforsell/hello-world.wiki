@@ -15,7 +15,6 @@
  - [Token](#token)
  - [User Infos](#user-infos)
  - [Readers](#readers)
- - [Controllers](#controllers)
  - [Devices](#devices)
  - [Services](#services)
 - [Data Structures](#data-structures)
@@ -38,7 +37,7 @@
 
 ### Accounts
 
-The Accounts resource provide an API to create, read and update the current account, and to request a mail conating a link to reset the password.
+The Accounts resource provide an API to create, read and update the current account, and to request a mail containing a link to reset the password.
 
 Resource URI|Description
 :---|:---
@@ -49,7 +48,14 @@ Resource URI|Description
 
 ### Account Events
 
-Account event objects are created when the Provisioning Server receives a "new" friend, readout or control request from the Thing, asking the server how to respond to the request. There are 6 diffrent types of Account Events:
+Account event objects are created when the Provisioning Server receives a "new" friend, readout or control request from the Thing, asking the server how to respond to the request. There are 6 different account event types that can be raised (see AccountEventType parameters in the end points):
+
+- **FriendshipRequest** = 0, raised after "new" ``<isFriend>`` request
+- **ThingClaimed** = 1, raised after a new Thing has been claimed
+- **NewNodeToRead** = 2, raised  after "new" ``<canRead>`` request
+- **CertificateInvalidInCanRead** = 3, raised if invalid certificate is used in a ``<canRead>`` request 
+- **NewNodeToControl** = 4, raised  after "new" ``<canRead>`` request
+- **CertificateInvalidInCanControl** = 5, raised if invalid certificate is used in a ``<canControl>`` request 
 
 Resource URI|Description
 :---|:---
@@ -70,27 +76,31 @@ Resource URI|Description
 [POST mine](#post-mine)|Claim ownership of a thing.
 [DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#delete-thingsjidnodeidsourceidcachetype)|Disown a thing.
 
-### Registration Device
-
-A user can add a Thing as a registration device for the account, by specifing 
+### Registration Unit
+A registration unit is like a Thing Owner XMPP representative (identified by its JID) and will allow the owner to access and control access rights for all Things that are claimed by this JID. There is a two-request process for a user to add a device as a registration unit: the user must first send a [register registration unit request](#post-registrationdevices) by specifing 
 
 - JID
 - Name 
 
-for the registration device. This will allow the user to access and control access rights for all Things that are claimed by this JID. To validate the registration device, the system will send an XMPP message with a pin code to the device.  
+for the registration unit. When the system recives this request, it sends an XMPP message containing a pin code to the registration unit. In the last step, the user sends a [validate registration unit request](#post-registrationdevicesjidpin) with the correct 
+
+- PIN code 
+
+to the system If the pin code is valid, the registration unit is added to the account.
+
 
 Resource URI|Description
 :---|:---
 [GET registrationdevice](#get-registrationdevices)|Get a list of registration devices for an account.
-[POST registrationdevice](#post-registrationdevices)|Add a new registration device to an account.
+[POST registrationdevice](#post-registrationdevices)|Register new registration device to an account.
 [DELETE registrationdevice/{Jid}](#delete-registrationdevicesjid)|Delete a registration device.
 [PUT registrationdevice/{Jid}](#put-registrationdevicesjid)|Update a registration device.
-[POST registrationdevice/{Jid}/pin](#post-registrationdevicesjidpin)|Validate a registration device with a PIN code.
+[POST registrationdevice/{Jid}/pin](#post-registrationdevicesjidpin)|Validate the registered registration device with a PIN code. If the pin code is valid, the registration device is added to the account.
 
 
 ### Devices
 
-This group of endpoints can be used to manage access rules for devices (identified by a public certificate) that have been trying to communicate, read or control any of your Things. This resources lets you apply the same rules for a specific device for multiple Things at once, e.g. always deny a specific device (identified with its certificate) to control any of you Things. 
+This group of endpoints can be used to manage access rules for devices (identified by a public certificate) that have been trying to read or control any of your Things. This resources lets you apply the same specific device rule for multiple Things at once, e.g. always deny a specific device (identified with its certificate) to control any of you Things. 
 
 Resource URI|Description
 :---|:---
@@ -101,21 +111,9 @@ Resource URI|Description
 [PUT devices/{DeviceId}/controlrules/{Action}](#put-devicesdeviceidcontrolrulesaction)|Set control rules for things in a device.
 [PUT devices/{DeviceId}/readrules/{Action}](#put-devicesdeviceidreadrulesaction)|Set read rules for things in a device.
 
-### Controllers
-
-This group of endpoints can be used to manage access rules for controllers (identified by a JID) that have been trying to communicate or control any of your Things. This resources lets you apply the same rules for a specific device for multiple Things at once, e.g. always deny a specific device (identified with its certificate) to control any of you Things. 
-
-Resource URI|Description
-:---|:---
-[GET controllers](#get-controllers)|Get all controllers that belong to the account.
-[DELETE controllers/{Jid}](#delete-controllersjid)|Delete a controller that belong to the account.
-[GET controllers/{Jid}](#get-controllersjid)|Get a controller that belong to the account.
-[PUT controllers/{Jid}/blocked/{Blocked}](#put-controllersjidblockedblocked)|Set if a controller should be blocked or not.
-[PUT controllers/{Jid}/controlrules/{Action}](#put-controllersjidreadrulesaction)|Set control rules for things in a controller.
-
 ### Readers
 
-This group of endpoints can be used to manage access rules for readers (identified by a JID) that have been trying to communicate or read any of your Things. This resources lets you apply the same rules for a specific device for multiple Things at once, e.g. always deny a specific device (identified with its certificate) to read any of you Things. 
+This group of endpoints can be used to manage access rules for clients (identified by a JID) that have been trying to  read or control any of your Things. This resources lets you apply the same rules for a specific device for multiple Things at once, e.g. always deny a specific device (identified with its certificate) to read any of you Things. 
 
 Resource URI|Description
 :---|:---
@@ -123,13 +121,12 @@ Resource URI|Description
 [DELETE readers/{Jid}](#delete-readersjid)|Delete a reader that belong to the account.
 [GET readers/{Jid}](#get-readersjid)|Get a reader that belong to the account.
 [PUT readers/{Jid}/blocked/{Blocked}](#put-readersjidblockedblocked)|Set if a reader should be blocked or not.
+[PUT readers/{Jid}/controlrules/{Action}](#put-controllersjidreadrulesaction)|Set control rules for things in a reader.
 [PUT readers/{Jid}/readrules/{Action}](#put-readersjidreadrulesaction)|Set read rules for things in a reader.
-
 
 ### Services
 
-This group of endpoints can be used to manage access rules for services (identified by a public certificate) that have been trying to communicate, control or read any of your Things. This resources lets you apply the same rules for a specific service for multiple Things at once, e.g. always deny a specific service (identified with its certificate) to read any of you Things. 
-
+This group of endpoints can be used to manage access rules for services (identified by a public certificate) that have been trying to read or control any of your Things. This resources lets you apply the same rules for a specific service for multiple Things at once, e.g. always deny a specific service (identified with its certificate) to read any of you Things. 
 
 Resource URI|Description
 :---|:---
@@ -159,26 +156,38 @@ Resource URI|Description
 
 ### Things
 
-These resource lets you manage all THings
+These resource lets you manage all Things
 
 Resource URI|Description
 :---|:---
 [GET things](#get-things)|Get all things that belong to the account.
-[POST things/{Jid}](#post-thingsjid)|Register a thing (debug).
 [GET things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#get-thingsjidnodeidsourceidcachetype)|Get a thing that belongs to the account.
 [PUT things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#put-thingsjidnodeidsourceidcachetype)|Update thing properties.
 [DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}/cache](#delete-thingsjidnodeidsourceidcachetypecache)|Clear the cache in a Thing.
 [DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}/rules](#delete-thingsjidnodeidsourceidcachetyperules)|Reset all freindships, readout rules and config rules for a thing.
+[GET things/{Jid}/online](#get-thingsjidonline)|Gets if a thing is online or not.
+[PUT things/{ThingId}/controlrules](#put-thingsthingidcontrolrules)|Set the thing read rules.
+[PUT things/{ThingId}/readrules](#put-thingsthingidreadrules)|Set the thing read rules.
+
+### Thing Debug commands
+
+Resource URI|Description
+:---|:---
+[POST things/{Jid}](#post-thingsjid)|Register a thing (debug).
 [DELETE things/{Jid}/debug](#delete-thingsjiddebug)|Remove a thing.
+[POST things/{Jid}/unregister](#post-thingsjidunregister)|Unregister a thing (debug).
+
+### Thing Friends
+
+These resource lets you manage the friends for a Thing
+
+Resource URI|Description
+:---|:---
 [GET things/{Jid}/friends](#get-thingsjidfriends)|Get all friends that belongs to the thing.
 [POST things/{Jid}/friends](#post-thingsjidfriends)|Add a friend rule to a Thing.
 [DELETE things/{Jid}/friends/{ApplicantJid}](#delete-thingsjidfriendsapplicantjid)|Delete a friend rule from a thing.
 [GET things/{Jid}/friends/{ApplicantJid}](#get-thingsjidfriendsapplicantjid)|Get a friend that belongs to the thing.
 [PUT things/{Jid}/friends/{ApplicantJid}](#put-thingsjidfriendsapplicantjid)|Set friend status.
-[GET things/{Jid}/online](#get-thingsjidonline)|Gets if a thing is online or not.
-[POST things/{Jid}/unregister](#post-thingsjidunregister)|Unregister a thing (debug).
-[PUT things/{ThingId}/controlrules](#put-thingsthingidcontrolrules)|Set the thing read rules.
-[PUT things/{ThingId}/readrules](#put-thingsthingidreadrules)|Set the thing read rules.
 
 ### Token
 
