@@ -1,37 +1,37 @@
 ## Introduction
 
-## Actors
+## Authentication
 
-- [Owner](#owner)
+### Login using email and password
 
-## List of Resources
+#### Step 1 - Client gets a JSON Web Token
 
-- [Resources](#resources)
- - [Accounts](#accounts)
- - [Account Events](#account-events)
- - [Things](#things)
- - [Thing Details](#thing-details)
- - [Thing Readout](#thing-readout)
- - [Token](#token)
- - [User Infos](#user-infos)
- - [Readers](#readers)
- - [Devices](#devices)
- - [Services](#services)
-- [Data Structures](#data-structures)
- - [AccountStub](#accountstub)
- - [TagStub](#tagstub)
- - [ThingStub](#thingstub)
- - [UserInfoStub](#userinfostub)
- - [ControlRules](#controlrules)
- - [ReadRules](#readrules)
- - [CertificateExceptionStub](#certificateexceptionstub)
- - [ControlRuleStub](#controlrulestub)
- - [ReadRuleStub](#readrulestub)
-- [Enumerations](#enumerations)
- - [TagStubType](#tagstubtype)
- - [ControlRuleType](#controlruletype)
- - [ReadRuleType](#readruletype)
+To login, the client requests a JSON Web Token at using Basic Authentication. When using Basic Authentication, the credentials are suppmitted as a base64 encoded version of a string created as ``<email>:<password>``.
 
+|Request|Authorization Header|
+|:---|:---|
+|``GET <serverUrl>/exchangetoken`` | ``Basic <base64-encoded-email-password-string>``|
+
+The server validates the credentials, and if the credentials are valid the server creates a JSON Web Token and returns the token in the response body.
+
+|Response Body|
+|:---|
+|``<token>``|
+
+The client then saved the token in local storage, to use is subsequent requests (as long as the token is not expired).
+
+#### Step 2 - Client uses token in subsequent requests
+
+The client uses the token is subsequent requests by using Bearer Authentication scheme, e.g.
+
+|Request|Authorization Header|
+|:---|:---|
+|``GET <serverUrl>/api/v1.0/exchange/accounts`` | ``Bearer <token>``|
+
+
+### Login using TeliaEID
+
+// TODO
 
 ## Resources
 
@@ -195,6 +195,36 @@ Resource URI|Description
 :---|:---
 [POST token](#post-token)|Update a token for an account.
 
+
+
+## List of Resources
+
+- [Resources](#resources)
+ - [Accounts](#accounts)
+ - [Account Events](#account-events)
+ - [Things](#things)
+ - [Thing Details](#thing-details)
+ - [Thing Readout](#thing-readout)
+ - [Token](#token)
+ - [User Infos](#user-infos)
+ - [Readers](#readers)
+ - [Devices](#devices)
+ - [Services](#services)
+- [Data Structures](#data-structures)
+ - [AccountStub](#accountstub)
+ - [TagStub](#tagstub)
+ - [ThingStub](#thingstub)
+ - [UserInfoStub](#userinfostub)
+ - [ControlRules](#controlrules)
+ - [ReadRules](#readrules)
+ - [CertificateExceptionStub](#certificateexceptionstub)
+ - [ControlRuleStub](#controlrulestub)
+ - [ReadRuleStub](#readrulestub)
+- [Enumerations](#enumerations)
+ - [TagStubType](#tagstubtype)
+ - [ControlRuleType](#controlruletype)
+ - [ReadRuleType](#readruletype)
+
 ***
 
 ### `GET accountevents`
@@ -203,6 +233,7 @@ Gets all account events.
 #### URL Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
+
 
 ***
 
