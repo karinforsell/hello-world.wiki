@@ -37,7 +37,13 @@ The client uses the token is subsequent requests by using Bearer Authentication 
 
 ### Accounts
 
-The Accounts resource provide an API to create, read and update the current account, and to request a mail containing a link to reset the password.
+The Accounts resource provide an API to register a new Thing Owner account, to get read and update the information about the current account. The infromation saved for each account are:
+
+- Email (used as the user name)
+- Password
+- First Name
+- Last Name
+- Language
 
 Resource URI|Description
 :---|:---
@@ -48,14 +54,14 @@ Resource URI|Description
 
 ### Account Events
 
-Account event objects are created when the Provisioning Server receives a "new" friend, readout or control request from the Thing, asking the server how to respond to the request. There are 6 different account event types that can be raised (see AccountEventType parameters in the end points):
+Account event objects are created when a Thing is claimed, and when the Provisioning Server receives a "new" <isfriend>, <canRead> or <canControl> request from the Thing. There are 6 different account event types that can be raised (see AccountEventType parameters in the end points):
 
 - **FriendshipRequest** = 0, raised after "new" ``<isFriend>`` request
 - **ThingClaimed** = 1, raised after a new Thing has been claimed
 - **NewNodeToRead** = 2, raised  after "new" ``<canRead>`` request
-- **CertificateInvalidInCanRead** = 3, raised if invalid certificate is used in a ``<canRead>`` request 
+- **CertificateInvalidInCanRead** = 3, raised if an invalid certificate is used in a ``<canRead>`` request 
 - **NewNodeToControl** = 4, raised  after "new" ``<canRead>`` request
-- **CertificateInvalidInCanControl** = 5, raised if invalid certificate is used in a ``<canControl>`` request 
+- **CertificateInvalidInCanControl** = 5, raised if an invalid certificate is used in a ``<canControl>`` request 
 
 Resource URI|Description
 :---|:---
