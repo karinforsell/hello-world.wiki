@@ -1,6 +1,10 @@
 ## Introduction
 
-## Authentication
+## Login and Authentication
+
+There are possible login methods in order to access the REST API:
+- [Login using email and password](#login-using-email-and-password)
+- [Login using TeliaEID](#login-using-teliaeid)
 
 ### Login using email and password
 
@@ -54,7 +58,14 @@ Resource URI|Description
 
 ### Account Events
 
-Account event objects are created when a Thing is claimed, and when the Provisioning Server receives a "new" <isfriend>, <canRead> or <canControl> request from the Thing. There are 6 different account event types that can be raised (see AccountEventType parameters in the end points):
+Account event objects are created in the server when a Thing is claimed, and when the server receives a "new" 
+- ``<isfriend>``, 
+- ``<canRead>`` or 
+- ``<canControl>`` 
+
+request from the Thing. 
+
+There are 6 different account event types that can be raised (see AccountEventType parameters in the end points):
 
 - **FriendshipRequest** = 0, raised after "new" ``<isFriend>`` request
 - **ThingClaimed** = 1, raised after a new Thing has been claimed
