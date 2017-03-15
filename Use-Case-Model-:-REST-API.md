@@ -1023,25 +1023,26 @@ Pin|number|Required|The PIN code to verify the device with.
 |[ReadRules](#readrules)||
 |[ReadRuleStub](#readrulestub)||
 |[TagStub](#tagstub)||
+|[Thing](#thing)||
+|[ThingDetails](#thingdetails)||
 |[ThingStub](#thingstub)||
 |[TokenRequests](#tokenrequests)||
 |[UserInfoStub](#userinfostub)|Data about a single registration units registered for an account.|
 
 ### AccountEvent 
 
-Field|Type|
-:---|:---|
-objectId|number|
-eventType|[AccountEventTypeValue](#accounteventtypevalue)|
-eventTypeString|[AccountEventType](#accounteventtype)|
-thingId|number
-thing|[Thing](#thing)
-accountId|number
-referenceId|number
-referenceId2|number
-reference|any
-reference2|any
-}
+|Field|Type| Description|
+|:---|:---|:--|
+objectId|number|DB Object ID for the account event.
+eventType|[AccountEventTypeValue](#accounteventtypevalue)| The account event type
+eventTypeString|[AccountEventType](#accounteventtype)|The account event type
+thingId|number|DB Object ID for the Thing connected to the event.
+thing|[Thing](#thing)|Thing connected to the event.
+accountId|number|DB Object ID for the account.
+referenceId|number|DB Object ID for a reference object. The reference object is of type [NewNodeToRead](#newNodeToRead)
+referenceId2|number|DB Object ID for a reference object. The reference object is of type [NewNodeToControl](#newNodeToControl)
+reference|any|The reference object is of type [NewNodeToRead](#newNodeToRead)
+reference2|any|The reference object is of type [NewNodeToControl](#newNodeToControl)
 
 ### AccountEvents
 
@@ -1135,6 +1136,42 @@ Field|Type
 Name|string
 Value|string
 TagType|TagStubType(#tagstubtype)
+
+### Thing
+|Field|Type|
+|:---|:---| 
+|objectId|number
+|jid|string
+|displayName|string
+|nodeId|string
+|sourceId|string
+|cacheType|string
+|ownerJid|string
+|name|string
+|nrRegister|number
+|nrUpdate|number
+|public|boolean
+|canRead|boolean
+|canConfig|boolean
+|hasGeoPosition|boolean
+|friends|IsFriend[]
+|tags|Tag[]
+|created|Date
+|latitude|number
+|longitude|number
+|label|string
+|isOnline|boolean
+|behindConcentrator|boolean
+|hasChildNodes|boolean (= false)
+|expanded|boolean
+
+### ThingDetail 
+Field|Type
+:---|:---
+thing|[Thing](#thing)
+canRead|[CanRead](#canread)
+canControl|[CanControl](#cancontrol)
+allowNewFriends|boolean
 
 ### ThingStub
 Field|Type
