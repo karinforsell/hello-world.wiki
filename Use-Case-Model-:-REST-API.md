@@ -58,14 +58,14 @@ request from the Thing.
 
 There are 6 different account event types that can be raised (see AccountEventType parameters in the end points):
 
-|Event Type| Event Type String | Description|
-|---|:---|:---|
-|0| "friendshipRequest" | Raised after "new" ``<isFriend>`` request
-|1| "thingClaimed" | Raised after a new Thing has been claimed
-|2| "newNodeToRead" | Raised  after "new" ``<canRead>`` request
-|3| "certificateInvalidRead" | Raised if an invalid certificate is used in a ``<canRead>`` request 
-|4| "newNodeToControl" | Raised  after "new" ``<canRead>`` request
-|5| "certificateInvalidatedControl" | Raised if an invalid certificate is used in a ``<canControl>`` request 
+|Event Type | Description|
+|:---|:---|
+|0 =  "friendshipRequest" | Raised after "new" ``<isFriend>`` request
+|1 =  "thingClaimed" | Raised after a new Thing has been claimed
+|2 =  "newNodeToRead" | Raised  after "new" ``<canRead>`` request
+|3 =  "certificateInvalidRead" | Raised if an invalid certificate is used in a ``<canRead>`` request 
+|4 =  "newNodeToControl" | Raised  after "new" ``<canRead>`` request
+|5 =  "certificateInvalidatedControl" | Raised if an invalid certificate is used in a ``<canControl>`` request 
 
 Resource URI|Description
 :---|:---
@@ -1030,10 +1030,10 @@ Pin|number|Required|The PIN code to verify the device with.
 ### AccountEvent 
 
 Field|Type|
-:---|:---|:---|
+:---|:---|
 objectId|number|
-eventType|number|
-eventTypeString|string|
+eventType|[AccountEventTypeValue](#accounteventtypevalue)|
+eventTypeString|[AccountEventType](#accounteventtype)|
 thingId|number
 thing|Thing
 accountId|number
@@ -1161,22 +1161,35 @@ Name|string
 
 ## Enumerations
 
+### AccountEventTypeValue
+|Enum Value|Description
+|:---|:---|
+|0| Raised after "new" ``<isFriend>`` request
+|1| Raised after a new Thing has been claimed
+|2| Raised  after "new" ``<canRead>`` request
+|3| Raised if an invalid certificate is used in a ``<canRead>`` request 
+|4| Raised  after "new" ``<canRead>`` request
+|5| Raised if an invalid certificate is used in a ``<canControl>`` request 
+
 ### AccountEventType
 |Enum Value|Description
 |:---|:---|
-|0|Raised after "new" <isFriend> request|
-|1|Raised after a new Thing has been claimed|
-|2||
-|3||
-|4||
-|5||
+|friendshipRequest|Raised after "new" <isFriend> request
+|thingClaimed|Raised after a new Thing has been claimed
+|newNodeToRead|Raised after "new" <canRead> request
+|certificateInvalidRead|Raised if an invalid certificate is used in a <canRead> request
+|newNodeToControl|Raised after "new" <canRead> request
+|certificateInvalidatedControl|Raised if an invalid certificate is used in a <canControl> request
 
-0	"friendshipRequest"	Raised after "new" <isFriend> request
-1	"thingClaimed"	Raised after a new Thing has been claimed
-2	"newNodeToRead"	Raised after "new" <canRead> request
-3	"certificateInvalidRead"	Raised if an invalid certificate is used in a <canRead> request
-4	"newNodeToControl"	Raised after "new" <canRead> request
-5	"certificateInvalidatedControl"	Raised if an invalid certificate is used in a <canControl> request
+### AccountEventTypeValue
+|Enum Value|Description
+|:---|:---|
+|0| Raised after "new" ``<isFriend>`` request
+|1| Raised after a new Thing has been claimed
+|2| Raised  after "new" ``<canRead>`` request
+|3| Raised if an invalid certificate is used in a ``<canRead>`` request 
+|4| Raised  after "new" ``<canRead>`` request
+|5| Raised if an invalid certificate is used in a ``<canControl>`` request 
 
 ### TagStubType
 |Enum Value|Description
