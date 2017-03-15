@@ -1,16 +1,14 @@
-## Introduction
-
-## Login and Authentication
+## Authentication
 
 There are possible login methods in order to access the REST API:
-- [Login using email and password](#login-using-email-and-password)
-- [Login using TeliaEID](#login-using-teliaeid)
+- [Using Email and Password](#using-email-and-password)
+- [Using TeliaEID](#using-teliaeid)
 
-### Login using email and password
+### Login using Email and password
 
 #### Step 1 - Client gets a JSON Web Token
 
-To login, the client requests a JSON Web Token at using Basic Authentication. When using Basic Authentication, the credentials are suppmitted as a base64 encoded version of a string created as ``<email>:<password>``.
+To login, the client first requests a JSON Web Token at using Basic Authentication. When using Basic Authentication, the credentials are suppmitted as a base64 encoded version of a string created as ``<email>:<password>``.
 
 |Request|Authorization Header|
 |:---|:---|
@@ -37,7 +35,75 @@ The client uses the token is subsequent requests by using Bearer Authentication 
 
 // TODO
 
+
+## Accounts
+
+The Accounts resource provides an API to register a new Thing Owner account, to get read and update the information about the current account. 
+
+Resource URI|Description
+:---|:---
+[GET accounts](#get-accounts)|Get an account.
+[POST accounts](#post-accounts)|Add a new account.
+[PUT accounts](#put-accounts)|Update an existing account.
+[POST accounts/{UserId}/passwordresetmail](#post-accountsuseridpasswordresetmail)|Send a mail containing a link to reset the password for an account.
+
+## Account Events
+
+Account event objects are created in the server when a Thing is claimed, and when the server receives a "new" 
+- ``<isfriend>``, 
+- ``<canRead>`` or 
+- ``<canControl>`` 
+
+request from the Thing. 
+
+There are 6 different account event types that can be raised (see AccountEventType parameters in the end points):
+
+- **FriendshipRequest** = 0, raised after "new" ``<isFriend>`` request
+- **ThingClaimed** = 1, raised after a new Thing has been claimed
+- **NewNodeToRead** = 2, raised  after "new" ``<canRead>`` request
+- **CertificateInvalidInCanRead** = 3, raised if an invalid certificate is used in a ``<canRead>`` request 
+- **NewNodeToControl** = 4, raised  after "new" ``<canRead>`` request
+- **CertificateInvalidInCanControl** = 5, raised if an invalid certificate is used in a ``<canControl>`` request 
+
+Resource URI|Description
+:---|:---
+[GET accountevents](#get-accountevents)|Gets all account events for the account
+[PUT accountevents/{EventId}/friendships/{Action}](#put-accounteventseventidfriendshipsaction)|Allow or deny new connections.
+[PUT accountevents/{EventId}/invalidcertificates/{Accept}](#put-accounteventseventidinvalidcertificatesaccept)|Perform an action for a control request from a client.
+[GET accountevents/{EventId}/newnodetoread](#get-accounteventseventidnewnodetoread)|Get new node to read info
+[PUT accountevents/acknowledge](#put-accounteventsacknowledge)|Acknowledge an array of AccountEvent without any action.
+[PUT accountevents/devicerules/{TokenId}/{Action}](#put-accounteventsdevicerulestokenidaction)|Perform an action for a device request.
+[GET accountevents/old](#get-accounteventsold)|Gets all account events.
+[PUT accountevents/readerrules/{Jid}/{Action}](#put-accounteventsreaderrulesjidaction)|Perform an action for a reader request.
+[PUT accountevents/servicerules/{TokenId}/{Action}](#put-accounteventsservicerulestokenidaction)|Perform an action for a service request.
+
 ## Resources
+
+### Gets all account events
+
+```
+GET /accountevents
+```
+
+#### Description
+
+Gets all account events.
+aas
+s
+d
+df
+
+#### Request Parameters
+No URL Parameters
+
+#### Responses
+
+|Status|Description|Headers|Body|
+|:---|:---|:---|:---|
+|200|xxxsss|Header 1<br/>Header 2|Account[]|
+|400|xxxx|-|No Content|
+
+## Resource Summary
 
 ### Accounts
 
@@ -55,6 +121,8 @@ Resource URI|Description
 [POST accounts](#post-accounts)|Add a new account.
 [PUT accounts](#put-accounts)|Update an existing account.
 [POST accounts/{UserId}/passwordresetmail](#post-accountsuseridpasswordresetmail)|Send a mail containing a link to reset the password for an account.
+
+***
 
 ### Account Events
 
@@ -213,36 +281,7 @@ Resource URI|Description
 [POST token](#post-token)|Update a token for an account.
 
 
-
-## List of Resources
-
-- [Resources](#resources)
- - [Accounts](#accounts)
- - [Account Events](#account-events)
- - [Things](#things)
- - [Thing Details](#thing-details)
- - [Thing Readout](#thing-readout)
- - [Token](#token)
- - [User Infos](#user-infos)
- - [Readers](#readers)
- - [Devices](#devices)
- - [Services](#services)
-- [Data Structures](#data-structures)
- - [AccountStub](#accountstub)
- - [TagStub](#tagstub)
- - [ThingStub](#thingstub)
- - [UserInfoStub](#userinfostub)
- - [ControlRules](#controlrules)
- - [ReadRules](#readrules)
- - [CertificateExceptionStub](#certificateexceptionstub)
- - [ControlRuleStub](#controlrulestub)
- - [ReadRuleStub](#readrulestub)
-- [Enumerations](#enumerations)
- - [TagStubType](#tagstubtype)
- - [ControlRuleType](#controlruletype)
- - [ReadRuleType](#readruletype)
-
-***
+## Resources
 
 ### `GET accountevents`
 Gets all account events.
@@ -979,7 +1018,7 @@ Pin|number|Required|The PIN code to verify the device with.
 
 ## Data Structures
 
-###AccountStub
+### AccountStub
 Field|Type
 :---|:---
 Id|string|
@@ -1002,14 +1041,14 @@ Language|string|
 NewEvents|boolean|
 LoggedIn|boolean|
 
-###TagStub
+### TagStub
 Field|Type
 :---|:---
 Name|string
 Value|string
 TagType|TagStubType(#tagstubtype)
 
-###ThingStub
+### ThingStub
 Field|Type
 :---|:---
 Name|string|
@@ -1018,13 +1057,13 @@ CanConfig|boolean
 Public|boolean
 AllowNewFriends|boolean
 
-###UserInfoStub
+### UserInfoStub
 Field|Type
 :---|:---
 Jid|string
 Name|string
 
-###ControlRules
+### ControlRules
 Field|Type
 :---|:---
 ByService|[ControlRuleStub[]](#controlrulestub)
@@ -1034,7 +1073,7 @@ ByUser|[ControlRuleStub[]](#controlrulestub)
 ByParameter|[ControlRuleStub[]](#controlrulestub)
 CertificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)
 
-###ReadRules
+### ReadRules
 Field|Type
 :---|:---
 ByService|[ReadRuleStub[]](#readrulestub)|
@@ -1045,13 +1084,13 @@ ByType|[ReadRuleStub[]](#readrulestub)|
 ByField|[ReadRuleStub[]](#readrulestub)|
 CertificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)|
 
-###CertificateExceptionStub
+### CertificateExceptionStub
 Field|Type
 :---|:---
 Thumbprint|string
 Allow|boolean
 
-###ControlRuleStub
+### ControlRuleStub
 Field|Type
 :---|:---
 Value|string
@@ -1061,7 +1100,7 @@ Allow|boolean
 SubRules|[ControlRules](#controlrules)
 RuleType|[ControlRuleType](#controlruletype)
 
-###ReadRuleStub
+### ReadRuleStub
 Field|Type
 :---|:---
 Value|string
@@ -1073,13 +1112,13 @@ RuleType|[ReadRuleType](#readruletype)
 
 ## Enumerations
 
-###TagStubType
+### TagStubType
 |Enum Value|Description
 |:---|:---|
 |String|The Tag represents a string value.
 |Numerical|The Tag represents a numerical value.
 
-###ControlRuleType
+### ControlRuleType
 |Enum Value|Description
 |:---|:---|
 |Service|This rule applies to a Service with ServiceToken given by the [ControlRuleStub](#controlrulestub) `Value` field.
@@ -1088,7 +1127,7 @@ RuleType|[ReadRuleType](#readruletype)
 |Controller|This rule applies to a Controller with a JID given by the [ControlRuleStub](#controlrulestub) `Value` field.
 |Parameter|This rule applies to a control parameter with Parameter Name given by the [ControlRuleStub](#controlrulestub) `Value` field.
 
-###ReadRuleType
+### ReadRuleType
 
 |Enum Value|Description
 |:---|:---|
