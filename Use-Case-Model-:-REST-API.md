@@ -6,7 +6,7 @@ There are possible login methods in order to access the REST API:
 
 ### Using Email and password
 
-#### Step 1 - Client gets a JSON Web Token
+#### Request an access token
 
 The client first requests a JSON Web Token at using Basic Authentication. When using Basic Authentication, the credentials are submitted as a base64 encoded version of a string created as ``<email>:<password>``.
 
@@ -22,7 +22,7 @@ The server validates the credentials, and if the credentials are valid the serve
 
 The client then saved the token in local storage, to use is subsequent requests (as long as the token is not expired).
 
-#### Step 2 - Client uses token in subsequent requests
+#### Make API calls using the access token is subsequent request
 
 The client uses the token is subsequent requests by using Bearer Authentication scheme, e.g.
 
@@ -58,12 +58,14 @@ request from the Thing.
 
 There are 6 different account event types that can be raised (see AccountEventType parameters in the end points):
 
-- **FriendshipRequest** = 0, raised after "new" ``<isFriend>`` request
-- **ThingClaimed** = 1, raised after a new Thing has been claimed
-- **NewNodeToRead** = 2, raised  after "new" ``<canRead>`` request
-- **CertificateInvalidInCanRead** = 3, raised if an invalid certificate is used in a ``<canRead>`` request 
-- **NewNodeToControl** = 4, raised  after "new" ``<canRead>`` request
-- **CertificateInvalidInCanControl** = 5, raised if an invalid certificate is used in a ``<canControl>`` request 
+|Event Type| Event Type String | Description|
+|---|:---|:---|
+|0| "friendshipRequest" | Raised after "new" ``<isFriend>`` request
+|1| "thingClaimed" | Raised after a new Thing has been claimed
+|2| "newNodeToRead" | Raised  after "new" ``<canRead>`` request
+|3| "certificateInvalidRead" | Raised if an invalid certificate is used in a ``<canRead>`` request 
+|4| "newNodeToControl" | Raised  after "new" ``<canRead>`` request
+|5| "certificateInvalidatedControl" | Raised if an invalid certificate is used in a ``<canControl>`` request 
 
 Resource URI|Description
 :---|:---
@@ -1027,11 +1029,11 @@ Pin|number|Required|The PIN code to verify the device with.
 
 ### AccountEvent 
 
-Field|Type
-:---|:---
-objectId|number
-eventType|number
-eventTypeString|string
+Field|Type|
+:---|:---|:---|
+objectId|number|
+eventType|number|
+eventTypeString|string|
 thingId|number
 thing|Thing
 accountId|number
@@ -1158,6 +1160,23 @@ Name|string
 
 
 ## Enumerations
+
+### AccountEventType
+|Enum Value|Description
+|:---|:---|
+|0|Raised after "new" <isFriend> request|
+|1|Raised after a new Thing has been claimed|
+|2||
+|3||
+|4||
+|5||
+
+0	"friendshipRequest"	Raised after "new" <isFriend> request
+1	"thingClaimed"	Raised after a new Thing has been claimed
+2	"newNodeToRead"	Raised after "new" <canRead> request
+3	"certificateInvalidRead"	Raised if an invalid certificate is used in a <canRead> request
+4	"newNodeToControl"	Raised after "new" <canRead> request
+5	"certificateInvalidatedControl"	Raised if an invalid certificate is used in a <canControl> request
 
 ### TagStubType
 |Enum Value|Description
