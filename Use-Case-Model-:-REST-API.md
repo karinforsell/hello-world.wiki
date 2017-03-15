@@ -1138,32 +1138,32 @@ Value|string
 TagType|TagStubType(#tagstubtype)
 
 ### Thing
-|Field|Type|
-|:---|:---| 
-|objectId|number
-|jid|string
-|displayName|string
-|nodeId|string
-|sourceId|string
-|cacheType|string
-|ownerJid|string
-|name|string
-|nrRegister|number
-|nrUpdate|number
-|public|boolean
-|canRead|boolean
-|canConfig|boolean
-|hasGeoPosition|boolean
+|Field|Type|Description
+|:---|:---|:--| 
+|objectId|number|DB Object ID for the Thing
+|jid|string|The JID for the Thing or JID for the Concentrator if the Thing resides behind a Concentrator.
+|displayName|string|The display name for the Thing
+|nodeId|string|The Node Id for the Thing, if the Thing resides behind a Concentrator
+|sourceId|string|The Source Id for the Thing, if the Thing resides behind a Concentrator
+|cacheType|string|The CacheType for the Thing, if the Thing resides behind a Concentrator
+|ownerJid|string| The JID for the Owner
+|name|string| The name of the Thing
+|nrRegister|number| Number of times the Thing has been registered
+|nrUpdate|number|Number of times the Thing has been updated
+|public|boolean|If the Thing is public
+|canRead|boolean|If the Thing supports readout
+|canConfig|boolean| If the Thing supports control
+|hasGeoPosition|boolean| If the Thing has a geo position
 |friends|IsFriend[]
-|tags|Tag[]
-|created|Date
-|latitude|number
-|longitude|number
-|label|string
-|isOnline|boolean
-|behindConcentrator|boolean
-|hasChildNodes|boolean (= false)
-|expanded|boolean
+|tags|Tag[]| Tags for the Thing
+|created|Date | Date when the Thing DB Object was created
+|latitude|number |Latitude of the Thing
+|longitude|number |Longitude of the Thing
+|label|string| Label of the Thing
+|isOnline|boolean|  If the Thing is online
+|behindConcentrator|boolean| If the Thing resides behind a Concentrator
+|hasChildNodes|boolean (= false)| If the Thing has child nodes
+|expanded|boolean| 
 
 ### ThingDetail 
 Field|Type
