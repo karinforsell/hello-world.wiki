@@ -1035,7 +1035,7 @@ objectId|number|
 eventType|[AccountEventTypeValue](#accounteventtypevalue)|
 eventTypeString|[AccountEventType](#accounteventtype)|
 thingId|number
-thing|Thing
+thing|[Thing](#thing)
 accountId|number
 referenceId|number
 referenceId2|number
@@ -1050,12 +1050,12 @@ Field|Type
 accountId|number
 count|number
 hasEvents|boolean
-friendRequests|AccountEvent[]
-claimedThings|AccountEvent[]
-serviceRequests|TokenRequests
-deviceRequests|TokenRequests
-userRequests|TokenRequests
-jidRequests|JidRequests
+friendRequests|[AccountEvent](#accountevent)[]
+claimedThings|[AccountEvent](#accountevent)[]
+serviceRequests|[TokenRequests](#tokenrequests)
+deviceRequests|[TokenRequests](#tokenrequests)
+userRequests|[TokenRequests](#tokenrequests)
+jidRequests|[JidRequests](#jidrequests)
 
 ### AccountStub
 Field|Type
@@ -1104,8 +1104,8 @@ RuleType|[ControlRuleType](#controlruletype)
 Field|Type 
 :---|:---
 jid|string
-readRequests|AccountEvent[]
-controlRequests|AccountEvent[]
+readRequests|[AccountEvent](#accountevent)[]
+controlRequests|[AccountEvent](#accountevent)[]
 
 ### ReadRules
 Field|Type
@@ -1148,9 +1148,9 @@ AllowNewFriends|boolean
 ### TokenRequests
 Field|Type 
 :---|:---
-token|Token
-readRequests|AccountEvent[]
-controlRequests|AccountEvent[]
+token|[Token](#token)
+readRequests|[AccountEvent](#accountevent)[]
+controlRequests|[AccountEvent](#accountevent)[]
 
 ### UserInfoStub
 Field|Type
@@ -1161,15 +1161,7 @@ Name|string
 
 ## Enumerations
 
-### AccountEventTypeValue
-|Enum Value|Description
-|:---|:---|
-|0| Raised after "new" ``<isFriend>`` request
-|1| Raised after a new Thing has been claimed
-|2| Raised  after "new" ``<canRead>`` request
-|3| Raised if an invalid certificate is used in a ``<canRead>`` request 
-|4| Raised  after "new" ``<canRead>`` request
-|5| Raised if an invalid certificate is used in a ``<canControl>`` request 
+ >TODO AccountEventTupe enumeration in code
 
 ### AccountEventType
 |Enum Value|Description
@@ -1216,15 +1208,6 @@ Name|string
 |Reader|This rule applies to a Reader with JID given by the [ControlRuleStub](#controlrulestub) `Value` field.
 |Type|This rule applies to fields that have a Field Type given by the [ControlRuleStub](#controlrulestub) `Value` field.
 |Field|This rule applies to fields that have a Field Name given by the [ControlRuleStub](#controlrulestub) `Value` field.
-
-
-## Actor Definitions
-
-In the following section all the Actors within the XMPP Thing Registry [Use Case Model](#use-case-list) are listed. An Actor is anything that exchanges data with the system, such as a user, external hardware or another system. 
-
-### Owner
- 
-In the context of this use case model, an owner represents a user that can own one or more Things that can log in via the Clayster Exchange Portal to claim Things and to configure provisioning rules for its own claimed Things.
 
 
 [//]: # ( )
