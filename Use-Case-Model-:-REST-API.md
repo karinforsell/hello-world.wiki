@@ -79,25 +79,6 @@ Resource URI|Description
 
 ## Resources
 
-### Gets all account events
-
-```
-GET /accountevents
-```
-
-#### Description
-
-Gets an [AccountEvents](#) object for the account, containg information about all new account events.
-
-#### Request Parameters
-No URL Parameters
-
-#### Responses
-
-|Status|Description|Headers|Body|
-|:---|:---|:---|:---|
-|200|Success|-|[AccountEvents](#accountevents)|
-|400|xxxx|-|No Content|
 
 ## Resource Summary
 
@@ -273,12 +254,32 @@ Resource URI|Description
 
 ## Resources
 
-### `GET accountevents`
-Gets all account events.
+### Gets all account events
 
-#### URL Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
+```
+GET /accountevents
+```
+
+#### Description
+
+Gets an [AccountEvents](#) object for the account, containg information about all new account events.
+
+#### Request Parameters
+No URL Parameters
+
+#### Responses
+
+|Status|Description|Body|
+|:---|:---|:---|
+|200|Success|[AccountEvents](#accountevents)|
+|400|xxxx|No Content|
+
+#### Example Response - 200 OK
+```
+{
+
+}
+```
 
 
 ***
