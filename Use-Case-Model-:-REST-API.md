@@ -4,11 +4,11 @@ There are possible login methods in order to access the REST API:
 - [Using Email and Password](#using-email-and-password)
 - [Using TeliaEID](#using-teliaeid)
 
-### Login using Email and password
+### Using Email and password
 
 #### Step 1 - Client gets a JSON Web Token
 
-To login, the client first requests a JSON Web Token at using Basic Authentication. When using Basic Authentication, the credentials are suppmitted as a base64 encoded version of a string created as ``<email>:<password>``.
+The client first requests a JSON Web Token at using Basic Authentication. When using Basic Authentication, the credentials are submitted as a base64 encoded version of a string created as ``<email>:<password>``.
 
 |Request|Authorization Header|
 |:---|:---|
@@ -38,20 +38,20 @@ The client uses the token is subsequent requests by using Bearer Authentication 
 
 ## Accounts
 
-The Accounts resource provides an API to register a new Thing Owner account, to get read and update the information about the current account. 
+The Accounts resource provides an API to access Thing Owner accounts. 
 
 Resource URI|Description
 :---|:---
-[GET accounts](#get-accounts)|Get an account.
+[GET accounts](#get-accounts)|Get the current account.
 [POST accounts](#post-accounts)|Add a new account.
 [PUT accounts](#put-accounts)|Update an existing account.
 [POST accounts/{UserId}/passwordresetmail](#post-accountsuseridpasswordresetmail)|Send a mail containing a link to reset the password for an account.
 
 ## Account Events
 
-Account event objects are created in the server when a Thing is claimed, and when the server receives a "new" 
-- ``<isfriend>``, 
-- ``<canRead>`` or 
+Account event objects are created in the server when a Thing is claimed, and when the server receives a "new"
+- ``<isfriend>``
+- ``<canRead>`` or
 - ``<canControl>`` 
 
 request from the Thing. 
@@ -87,11 +87,7 @@ GET /accountevents
 
 #### Description
 
-Gets all account events.
-aas
-s
-d
-df
+Gets an [AccountEvents](#) object for the account, containg information about all new account events.
 
 #### Request Parameters
 No URL Parameters
@@ -100,24 +96,18 @@ No URL Parameters
 
 |Status|Description|Headers|Body|
 |:---|:---|:---|:---|
-|200|xxxsss|Header 1<br/>Header 2|Account[]|
+|200|Success|-|[AccountEvents](#accountevents)|
 |400|xxxx|-|No Content|
 
 ## Resource Summary
 
 ### Accounts
 
-The Accounts resource provide an API to register a new Thing Owner account, to get read and update the information about the current account. The infromation saved for each account are:
-
-- Email (used as the user name)
-- Password
-- First Name
-- Last Name
-- Language
+The Accounts resource provide an API to register a new Thing Owner account, to get read and update the information about the current account. 
 
 Resource URI|Description
 :---|:---
-[GET accounts](#get-accounts)|Get an account.
+[GET accounts](#get-accounts)|Get information about the current account.
 [POST accounts](#post-accounts)|Add a new account.
 [PUT accounts](#put-accounts)|Update an existing account.
 [POST accounts/{UserId}/passwordresetmail](#post-accountsuseridpasswordresetmail)|Send a mail containing a link to reset the password for an account.
@@ -1018,6 +1008,52 @@ Pin|number|Required|The PIN code to verify the device with.
 
 ## Data Structures
 
+| Name | Description |
+|:---|:---|
+|AccontEvent|Data about an single account event|
+|AccontEvents|Data about an multiple account events|
+|AccontStub|Data about a user account|
+|CertificateExceptionStub|Data about a certificate exception |
+|ControlRules|Data about the control rule hierarchy|
+|ControlRuleStub|Data about a single control rule|
+|JidRequests||
+|ReadRules||
+|ReadRuleStub||
+|TagStub||
+|ThingStub|Data about a Thing|
+|TokenRequests||
+|UserInfoStub|Data about a single registration units registered for an account.|
+
+### AccountEvent 
+
+Field|Type
+:---|:---
+objectId|number
+eventType|number
+eventTypeString|string
+thingId|number
+thing|Thing
+accountId|number
+referenceId|number
+referenceId2|number
+reference|any
+reference2|any
+}
+
+### AccountEvents
+
+Field|Type
+:---|:---
+accountId|number
+count|number
+hasEvents|boolean
+friendRequests|AccountEvent[]
+claimedThings|AccountEvent[]
+serviceRequests|TokenRequests
+deviceRequests|TokenRequests
+userRequests|TokenRequests
+jidRequests|JidRequests
+
 ### AccountStub
 Field|Type
 :---|:---
@@ -1041,6 +1077,55 @@ Language|string|
 NewEvents|boolean|
 LoggedIn|boolean|
 
+### ControlRules
+Field|Type
+:---|:---
+ByService|[ControlRuleStub[]](#controlrulestub)
+ByDevice|[ControlRuleStub[]](#controlrulestub)
+ByController|[ControlRuleStub[]](#controlrulestub)
+ByUser|[ControlRuleStub[]](#controlrulestub)
+ByParameter|[ControlRuleStub[]](#controlrulestub)
+CertificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)
+
+### ControlRuleStub
+Field|Type
+:---|:---
+Value|string
+DisplayName|string
+IsToken|boolean
+Allow|boolean
+SubRules|[ControlRules](#controlrules)
+RuleType|[ControlRuleType](#controlruletype)
+
+### JidRequests
+Field|Type 
+:---|:---
+jid|string
+readRequests|AccountEvent[]
+controlRequests|AccountEvent[]
+
+### ReadRules
+Field|Type
+:---|:---
+ByService|[ReadRuleStub[]](#readrulestub)|
+ByDevice|[ReadRuleStub[]](#readrulestub)|
+ByReader|[ReadRuleStub[]](#readrulestub)|
+ByUser|[ReadRuleStub[]](#readrulestub)|
+ByType|[ReadRuleStub[]](#readrulestub)|
+ByField|[ReadRuleStub[]](#readrulestub)|
+CertificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)|
+
+### ReadRuleStub
+Field|Type
+:---|:---
+Value|string
+DisplayName|string
+IsToken|boolean
+Allow|boolean
+SubRules|[ReadRules](#readrules)
+RuleType|[ReadRuleType](#readruletype)
+
+
 ### TagStub
 Field|Type
 :---|:---
@@ -1057,58 +1142,19 @@ CanConfig|boolean
 Public|boolean
 AllowNewFriends|boolean
 
+### TokenRequests
+Field|Type 
+:---|:---
+token|Token
+readRequests|AccountEvent[]
+controlRequests|AccountEvent[]
+
 ### UserInfoStub
 Field|Type
 :---|:---
 Jid|string
 Name|string
 
-### ControlRules
-Field|Type
-:---|:---
-ByService|[ControlRuleStub[]](#controlrulestub)
-ByDevice|[ControlRuleStub[]](#controlrulestub)
-ByController|[ControlRuleStub[]](#controlrulestub)
-ByUser|[ControlRuleStub[]](#controlrulestub)
-ByParameter|[ControlRuleStub[]](#controlrulestub)
-CertificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)
-
-### ReadRules
-Field|Type
-:---|:---
-ByService|[ReadRuleStub[]](#readrulestub)|
-ByDevice|[ReadRuleStub[]](#readrulestub)|
-ByReader|[ReadRuleStub[]](#readrulestub)|
-ByUser|[ReadRuleStub[]](#readrulestub)|
-ByType|[ReadRuleStub[]](#readrulestub)|
-ByField|[ReadRuleStub[]](#readrulestub)|
-CertificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)|
-
-### CertificateExceptionStub
-Field|Type
-:---|:---
-Thumbprint|string
-Allow|boolean
-
-### ControlRuleStub
-Field|Type
-:---|:---
-Value|string
-DisplayName|string
-IsToken|boolean
-Allow|boolean
-SubRules|[ControlRules](#controlrules)
-RuleType|[ControlRuleType](#controlruletype)
-
-### ReadRuleStub
-Field|Type
-:---|:---
-Value|string
-DisplayName|string
-IsToken|boolean
-Allow|boolean
-SubRules|[ReadRules](#readrules)
-RuleType|[ReadRuleType](#readruletype)
 
 ## Enumerations
 
