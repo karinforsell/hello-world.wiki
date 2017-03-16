@@ -1009,25 +1009,25 @@ Pin|number|Required|The PIN code to verify the device with.
 [Back to Use Case List](#use-case-list)
 
 
-## Data Structures
+## Object Definitions
 
 | Name | Description |
 |:---|:---|
-|[AccontEvent](#accountevent)|Data about a single account event|
-|[AccontEvents](#accountevents)|Data about an multiple account events|
-|[AccontStub](#accountstub)|Data about a user account|
-|[CertificateExceptionStub](#certificateexceptionstub)|Data about a certificate exception |
-|[ControlRules](#controlrules)|Data about the control rule hierarchy|
-|[ControlRuleStub](#controlrulestub)|Data about a single control rule|
-|[JidRequests](#jidrequests)||
+|[AccontEvent](#accountevent)|This object represents a single account event|
+|[AccontEvents](#accountevents)|This object represents about an multiple account events|
+|[AccontStub](#accountstub)|This object represents  about a user account|
+|[CertificateExceptionStub](#certificateexceptionstub)|This object represents about a certificate exception |
+|[ControlRules](#controlrules)|This object represents the tree of control rules|
+|[ControlRuleStub](#controlrulestub)|This object represents a single control rule|
+|[JidRequests](#jidrequests)|This object represents|
 |[ReadRules](#readrules)||
 |[ReadRuleStub](#readrulestub)||
 |[TagStub](#tagstub)||
 |[Thing](#thing)||
 |[ThingDetails](#thingdetails)||
-|[ThingStub](#thingstub)||
-|[TokenRequests](#tokenrequests)||
-|[UserInfoStub](#userinfostub)|Data about a single registration units registered for an account.|
+|[ThingStub](#thingstub)|This objects holds information about ``newNodeToRead`` and ``newNodeToControl`` account events with a specified token |
+|[TokenRequests](#tokenrequests)|This objects holds information about ``newNodeToRead`` and ``newNodeToControl`` account events with a specified token |
+|[UserInfoStub](#userinfostub)|This objects represents a single registration units registered for an account.|
 
 ### AccountEvent 
 
@@ -1174,6 +1174,9 @@ canControl|[CanControl](#cancontrol)| The control rules for the Thing
 allowNewFriends|boolean | If the Thing supports new friends
 
 ### ThingStub
+
+This data structure holds readout and control account events for a token.
+
 Field|Type
 :---|:---
 Name|string| Name of the Thing
@@ -1183,6 +1186,9 @@ Public|boolean | If the Thing is publically available
 AllowNewFriends|boolean | If the Thing supports new friends.
 
 ### TokenRequests
+
+This data structure holds readout and control account events for a token.
+
 Field|Type 
 :---|:---
 token|[Token](#token)
@@ -1191,12 +1197,12 @@ controlRequests|[AccountEvent](#accountevent)[]
 
 ### UserInfoStub
 
-ssssssssssssssss eäwfwfwefwefesad sdfsdf asdfsd afsdfs a
+This data structure holds information for a registration unit. A registration unit has a JID (XMPP Address) and a Name selected by the user. 
 
 Field|Type|Description
 :---|:---|:--
-Jid|string|
-Name|string
+jid|string|
+name|string
 
 
 ## Enumerations
