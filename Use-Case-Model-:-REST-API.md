@@ -1190,9 +1190,12 @@ readRequests|[AccountEvent](#accountevent)[]
 controlRequests|[AccountEvent](#accountevent)[]
 
 ### UserInfoStub
-Field|Type
-:---|:---
-Jid|string
+
+ssssssssssssssss eäwfwfwefwefesad sdfsdf asdfsd afsdfs a
+
+Field|Type|Description
+:---|:---|:--
+Jid|string|
 Name|string
 
 
@@ -1201,16 +1204,22 @@ Name|string
  >TODO AccountEventTupe enumeration in code
 
 ### AccountEventType
+
+This enumeration is used in the [AccountEvent](#accountevent) data structure to describe the type of account event.
+
 |Enum Value|Description
 |:---|:---|
-|friendshipRequest|Raised after "new" <isFriend> request
+|friendshipRequest|Raised after "new" ``<isFriend>`` request
 |thingClaimed|Raised after a new Thing has been claimed
-|newNodeToRead|Raised after "new" <canRead> request
-|certificateInvalidRead|Raised if an invalid certificate is used in a <canRead> request
-|newNodeToControl|Raised after "new" <canRead> request
-|certificateInvalidatedControl|Raised if an invalid certificate is used in a <canControl> request
+|newNodeToRead|Raised after "new" ``<canRead>`` request
+|certificateInvalidRead|Raised if an invalid certificate is used in a ``<canRead>`` request
+|newNodeToControl|Raised after "new" ``<canRead>`` request
+|certificateInvalidatedControl|Raised if an invalid certificate is used in a ``<canControl>`` request
 
 ### AccountEventTypeValue
+
+This enumeration is used in the [AccountEvent](#accountevent) data structure to describe the type of account event.
+
 |Enum Value|Description
 |:---|:---|
 |0| Raised after "new" ``<isFriend>`` request
@@ -1221,12 +1230,18 @@ Name|string
 |5| Raised if an invalid certificate is used in a ``<canControl>`` request 
 
 ### TagStubType
+
+This enumeration is used in the [TagStub](#tagstub) data structure to describe the type of tag that is represented in the [TagStub](#tagstub) `Value` field.
+
 |Enum Value|Description
 |:---|:---|
 |String|The Tag represents a string value.
 |Numerical|The Tag represents a numerical value.
 
 ### ControlRuleType
+
+This enumeration is used in the [ControlRuleStub](#controlrulestub) data structure to describe the type of information that is represented in the [ControlRuleStub](#controlrulestub) `Value` field.
+
 |Enum Value|Description
 |:---|:---|
 |Service|This rule applies to a Service with ServiceToken given by the [ControlRuleStub](#controlrulestub) `Value` field.
@@ -1236,6 +1251,8 @@ Name|string
 |Parameter|This rule applies to a control parameter with Parameter Name given by the [ControlRuleStub](#controlrulestub) `Value` field.
 
 ### ReadRuleType
+
+This enumeration is used in the [ReadRuleStub](#readrulestub) data structure to describe the type of information that is represented in the [ReadRuleStub](#readrulestub) `Value` field.
 
 |Enum Value|Description
 |:---|:---|
