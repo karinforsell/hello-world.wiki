@@ -1014,19 +1014,19 @@ Pin|number|Required|The PIN code to verify the device with.
 | Name | Description |
 |:---|:---|
 |[AccontEvent](#accountevent)|This object represents a single account event|
-|[AccontEvents](#accountevents)|This object represents about an multiple account events|
-|[AccontStub](#accountstub)|This object represents  about a user account|
-|[CertificateExceptionStub](#certificateexceptionstub)|This object represents about a certificate exception |
+|[AccontEvents](#accountevents)|This object holds information about multiple account events|
+|[AccontStub](#accountstub)|This object represents about a user account|
+|[CertificateExceptionStub](#certificateexceptionstub)|This object represents about a certificate exception. |
 |[ControlRules](#controlrules)|This object represents the tree of control rules|
 |[ControlRuleStub](#controlrulestub)|This object represents a single control rule|
-|[JidRequests](#jidrequests)|This object represents|
+|[JidRequests](#jidrequests)|This objects holds information about ``newNodeToRead`` and ``newNodeToControl`` account events raised after Thing receives "new" read and control requests from party with a specified JID.
 |[ReadRules](#readrules)||
 |[ReadRuleStub](#readrulestub)||
 |[TagStub](#tagstub)||
 |[Thing](#thing)||
 |[ThingDetails](#thingdetails)||
-|[ThingStub](#thingstub)|This objects holds information about ``newNodeToRead`` and ``newNodeToControl`` account events with a specified token |
-|[TokenRequests](#tokenrequests)|This objects holds information about ``newNodeToRead`` and ``newNodeToControl`` account events with a specified token |
+|[ThingStub](#thingstub)| |
+|[TokenRequests](#tokenrequests)|This objects holds information about ``newNodeToRead`` and ``newNodeToControl`` account events raised after Thing receives "new" read and control requests from party with a specified token.
 |[UserInfoStub](#userinfostub)|This objects represents a single registration units registered for an account.|
 
 ### AccountEvent 
@@ -1253,7 +1253,7 @@ This enumeration is used in the [ControlRuleStub](#controlrulestub) data structu
 |Service|This rule applies to a Service with ServiceToken given by the [ControlRuleStub](#controlrulestub) `Value` field.
 |Device|This rule applies to a Device with DeviceToken given by the [ControlRuleStub](#controlrulestub) `Value` field.
 |User|This rule applies to a User with UserToken given by the [ControlRuleStub](#controlrulestub) `Value` field.
-|Controller|This rule applies to a Controller with a JID given by the [ControlRuleStub](#controlrulestub) `Value` field.
+|Controller|This rule applies to a controller with a JID given by the [ControlRuleStub](#controlrulestub) `Value` field.
 |Parameter|This rule applies to a control parameter with Parameter Name given by the [ControlRuleStub](#controlrulestub) `Value` field.
 
 ### ReadRuleType
