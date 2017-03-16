@@ -1166,21 +1166,21 @@ TagType|TagStubType(#tagstubtype)
 |expanded|boolean| 
 
 ### ThingDetail 
-Field|Type
-:---|:---
-thing|[Thing](#thing)
-canRead|[CanRead](#canread)
-canControl|[CanControl](#cancontrol)
-allowNewFriends|boolean
+Field|Type|Description
+:---|:---|:--
+thing|[Thing](#thing)| The Thing object
+canRead|[CanRead](#canread)| The read rules for the Thing
+canControl|[CanControl](#cancontrol)| The control rules for the Thing
+allowNewFriends|boolean | If the Thing supports new friends
 
 ### ThingStub
 Field|Type
 :---|:---
-Name|string|
-CanRead|boolean
-CanConfig|boolean
-Public|boolean
-AllowNewFriends|boolean
+Name|string| Name of the Thing
+CanRead|boolean | If the Thing supports readout
+CanConfig|boolean | If the Thing supports control
+Public|boolean | If the Thing is publically available 
+AllowNewFriends|boolean | If the Thing supports new friends.
 
 ### TokenRequests
 Field|Type 
