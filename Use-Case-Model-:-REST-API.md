@@ -1,3 +1,5 @@
+[toc]
+
 ## Authentication
 
 There are possible login methods in order to access the REST API:
@@ -36,7 +38,11 @@ The client uses the token is subsequent requests by using Bearer Authentication 
 // TODO
 
 
-## Accounts
+
+## Resource Summary
+
+
+### Accounts
 
 The Accounts resource provides an API to access Thing Owner accounts. 
 
@@ -47,80 +53,29 @@ Resource URI|Description
 [PUT accounts](#put-accounts)|Update an existing account.
 [POST accounts/{UserId}/passwordresetmail](#post-accountsuseridpasswordresetmail)|Send a mail containing a link to reset the password for an account.
 
-## Account Events
+### Account Events
 
-Account event objects are created in the server when a Thing is claimed, and when the server receives a "new"
-- ``<isfriend>``
-- ``<canRead>`` or
-- ``<canControl>`` 
+Account event objects are created in the server when a Thing is claimed, and when the server receives a "new" ``<isfriend>``, ``<canRead>`` or ``<canControl>`` request from the Thing, intitiated by a requesting party that can be identified by its :
 
-request from the Thing. 
+- **JID** (in this case the requster is called a **Reader**), and (optionally) a 
+- **Token** (if the requsting party is a **Service**, **Device** and/or **User**).
 
-There are 6 different account event types that can be raised (see AccountEventType parameters in the end points):
+There are 6 different account event types that can be raised (see ``eventType`` field in the [AccountEvent](#accountevent) object):
 
 |Event Type | Description|
 |:---|:---|
-|0 =  "friendshipRequest" | Raised after "new" ``<isFriend>`` request
-|1 =  "thingClaimed" | Raised after a new Thing has been claimed
-|2 =  "newNodeToRead" | Raised  after "new" ``<canRead>`` request
-|3 =  "certificateInvalidRead" | Raised if an invalid certificate is used in a ``<canRead>`` request 
-|4 =  "newNodeToControl" | Raised  after "new" ``<canRead>`` request
-|5 =  "certificateInvalidatedControl" | Raised if an invalid certificate is used in a ``<canControl>`` request 
+|0 = ``"friendshipRequest"`` | Raised after "new" ``<isFriend>`` request
+|1 = ``"thingClaimed"`` | Raised after a new Thing has been claimed
+|2 = ``"newNodeToRead"`` | Raised  after "new" ``<canRead>`` request
+|3 = ``"certificateInvalidRead"`` | Raised if an invalid certificate is used in a ``<canRead>`` request 
+|4 = ``"newNodeToControl"`` | Raised  after "new" ``<canRead>`` request
+|5 = ``"certificateInvalidatedControl"`` | Raised if an invalid certificate is used in a ``<canControl>`` request 
 
 Resource URI|Description
 :---|:---
-[GET accountevents](#get-accountevents)|Gets all account events for the account
+[GET accountevents](#gets-account-events)|Gets all account events for the account
 [PUT accountevents/{EventId}/friendships/{Action}](#put-accounteventseventidfriendshipsaction)|Allow or deny new connections.
 [PUT accountevents/{EventId}/invalidcertificates/{Accept}](#put-accounteventseventidinvalidcertificatesaccept)|Perform an action for a control request from a client.
-[GET accountevents/{EventId}/newnodetoread](#get-accounteventseventidnewnodetoread)|Get new node to read info
-[PUT accountevents/acknowledge](#put-accounteventsacknowledge)|Acknowledge an array of AccountEvent without any action.
-[PUT accountevents/devicerules/{TokenId}/{Action}](#put-accounteventsdevicerulestokenidaction)|Perform an action for a device request.
-[GET accountevents/old](#get-accounteventsold)|Gets all account events.
-[PUT accountevents/readerrules/{Jid}/{Action}](#put-accounteventsreaderrulesjidaction)|Perform an action for a reader request.
-[PUT accountevents/servicerules/{TokenId}/{Action}](#put-accounteventsservicerulestokenidaction)|Perform an action for a service request.
-
-## Resources
-
-
-## Resource Summary
-
-### Accounts
-
-The Accounts resource provide an API to register a new Thing Owner account, to get read and update the information about the current account. 
-
-Resource URI|Description
-:---|:---
-[GET accounts](#get-accounts)|Get information about the current account.
-[POST accounts](#post-accounts)|Add a new account.
-[PUT accounts](#put-accounts)|Update an existing account.
-[POST accounts/{UserId}/passwordresetmail](#post-accountsuseridpasswordresetmail)|Send a mail containing a link to reset the password for an account.
-
-***
-
-### Account Events
-
-Account event objects are created in the server when a Thing is claimed, and when the server receives a "new" 
-- ``<isfriend>``, 
-- ``<canRead>`` or 
-- ``<canControl>`` 
-
-request from the Thing. 
-
-There are 6 different account event types that can be raised (see AccountEventType parameters in the end points):
-
-- **FriendshipRequest** = 0, raised after "new" ``<isFriend>`` request
-- **ThingClaimed** = 1, raised after a new Thing has been claimed
-- **NewNodeToRead** = 2, raised  after "new" ``<canRead>`` request
-- **CertificateInvalidInCanRead** = 3, raised if an invalid certificate is used in a ``<canRead>`` request 
-- **NewNodeToControl** = 4, raised  after "new" ``<canRead>`` request
-- **CertificateInvalidInCanControl** = 5, raised if an invalid certificate is used in a ``<canControl>`` request 
-
-Resource URI|Description
-:---|:---
-[GET accountevents](#get-accountevents)|Gets all account events for the account
-[PUT accountevents/{EventId}/friendships/{Action}](#put-accounteventseventidfriendshipsaction)|Allow or deny new connections.
-[PUT accountevents/{EventId}/invalidcertificates/{Accept}](#put-accounteventseventidinvalidcertificatesaccept)|Perform an action for a control request from a client.
-[GET accountevents/{EventId}/newnodetoread](#get-accounteventseventidnewnodetoread)|Get new node to read info
 [PUT accountevents/acknowledge](#put-accounteventsacknowledge)|Acknowledge an array of AccountEvent without any action.
 [PUT accountevents/devicerules/{TokenId}/{Action}](#put-accounteventsdevicerulestokenidaction)|Perform an action for a device request.
 [GET accountevents/old](#get-accounteventsold)|Gets all account events.
@@ -135,25 +90,16 @@ Resource URI|Description
 [DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#delete-thingsjidnodeidsourceidcachetype)|Disown a thing.
 
 ### Registration Unit
-A registration unit is like a Thing Owner XMPP representative (identified by its JID) and will allow the owner to access and control access rights for all Things that are claimed by this JID. There is a two-request process for a user to add a device as a registration unit: the user must first send a [register registration unit request](#post-registrationdevices) by specifing 
-
-- JID
-- Name 
-
-for the registration unit. When the system recives this request, it sends an XMPP message containing a pin code to the registration unit. In the last step, the user sends a [validate registration unit request](#post-registrationdevicesjidpin) with the correct 
-
-- PIN code 
-
-to the system If the pin code is valid, the registration unit is added to the account.
+A registration unit is like a Thing Owner XMPP representative (identified by its JID) and will allow the owner to access and control access rights for all Things that are claimed by this JID. There is a two-request process for a user to add a device as a registration unit: the user must first send a [register registration unit request](#post-registrationdevices) by specifing JID and Name for the registration unit. When the system recives this request, it sends an XMPP message containing a pin code to the registration unit. In the last step, the user sends a [validate registration unit request](#post-registrationdevicesjidpin) with the correct PIN code to the system If the pin code is valid, the registration unit is added to the account.
 
 
 Resource URI|Description
 :---|:---
-[GET registrationdevice](#get-registrationdevices)|Get a list of registration devices for an account.
-[POST registrationdevice](#post-registrationdevices)|Register new registration device to an account.
-[DELETE registrationdevice/{Jid}](#delete-registrationdevicesjid)|Delete a registration device.
-[PUT registrationdevice/{Jid}](#put-registrationdevicesjid)|Update a registration device.
-[POST registrationdevice/{Jid}/pin](#post-registrationdevicesjidpin)|Validate the registered registration device with a PIN code. If the pin code is valid, the registration device is added to the account.
+[GET userinfos](#get-registration_units)|Get a list of registration devices for an account.
+[POST userinfos](#register-new-registration-unit)|Register new registration device to an account.
+[DELETE userinfos/{Jid}](#delete-registration-unit)|Delete a registration device.
+[PUT userinfos/{Jid}](#update-registration-unit)|Update a registration device.
+[POST userinfos/{Jid}/pin](#validate-registration-unit)|Validate the registered registration device with a PIN code. If the pin code is valid, the registration device is added to the account.
 
 
 ### Devices
@@ -162,7 +108,7 @@ This group of endpoints can be used to manage access rules for devices (identifi
 
 Resource URI|Description
 :---|:---
-[GET devices](#get-devices)|Get all devices that belong to the account.
+[GET devices](#get-all-devices)|Get all devices that belong to the account.
 [DELETE devices/{DeviceId}](#delete-devicesdeviceid)|Delete a device that belong to the account.
 [GET devices/{DeviceId}](#get-devicesdeviceid)|Get a device that belong to the account.
 [PUT devices/{DeviceId}/blocked/{Blocked}](#put-devicesdeviceidblockedblocked)|Set if a device should be blocked or not.
@@ -264,118 +210,196 @@ GET /accountevents
 
 #### Description
 
-Gets an [AccountEvents](#) object for the account, containg information about all new account events.
+Gets an [AccountEvents](#accountevents) object for the account, containg information about all new account events.
 
 #### Request Parameters
 No URL Parameters
 
 #### Responses
 
-|Status|Description|Body|
-|:---|:---|:---|
-|200|Success|[AccountEvents](#accountevents)|
-|400|xxxx|No Content|
-
-#### Example Response - 200 OK
-```
-{
-
-}
-```
+|Code|Status|Description|Body
+|:---|:---|:---|:---|
+|200|OK|Success|[AccountEvents](#accountevents)|
 
 
 ***
 
-### `PUT accountevents/{EventId}/friendships/{Action}`
+### Update rule for friendship
+
+```
+PUT accountevents/{EventId}/friendships/{Action}
+```
+
+#### Description
+
 Allow or deny new connections.
 
 #### URL Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
-EventId|number|Required|The AccountEvent id.
-Action|string|Required|Action to perform on the friendship request event.
+``EventId``|number|Required|The AccountEvent id.
+``Action``|string|Required|Action to perform on the friendship request event. **Valid values**: ``"`` 
+
+> TODO Action string to Enumeration?
+
+
+#### Responses
+
+|Code|Status|Description|Body
+|:---|:---|:---|
+|202| Accepted|Success|No-Content|
+
 
 ***
 
-### `PUT accountevents/{EventId}/invalidcertificates/{Accept}`
+### Update rule for invalid certificates
+
+```
+PUT accountevents/{EventId}/invalidcertificates/{Accept}
+```
 Perform an action for a control request from a client.
 
 #### URL Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
-EventId|number|Required|The AccountEvent id.
-Accept|boolean|Required|If invalid certificates should be accepted or not
+``EventId``|number|Required|The AccountEvent id.
+``Accept``|boolean|Required|If invalid certificates should be accepted or not.**Valid values**: ``"`` 
+
+> TODO Action string to Enumeration?
+
+#### Responses
+
+|Code|Status|Description|Body
+|:---|:---|:---|
+|202| Accepted|Success|No-Content|
 
 ***
 
-### `GET accountevents/{EventId}/newnodetoread`
-Get new node to read info
+### Acknowledge account events
+
+```
+PUT accountevents/acknowledge
+```
+
+#### Description
+Acknowledge an array of [AccountEvent](#accountevent) without any action.
+
 
 #### URL Parameters
+
 Name|Type|Required|Description
 :---|:---|:---|:---
-EventId|number|Required|The AccountEvent id.
+``EventIds``|number[]|Required|The DB Object ID:s for the AccountEvent to acknowledge.
+
+#### Responses
+
+|Code|Status|Description|Body
+|:---|:---|:---|
+|202| Accepted|Success|No Content|
 
 ***
+### Update device rules
 
-### `PUT accountevents/acknowledge`
-Acknowledge an array of AccountEvent without any action.
+```
+PUT accountevents/devicerules/{TokenId}/{Action}
+```
+#### Description
 
-#### URL Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
-EventIds|number[]|Required|The AccountEvent ids.
-
-***
-
-### `PUT accountevents/devicerules/{TokenId}/{Action}`
 Perform an action for a device request.
 
 #### URL Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
-Action|string|Required|The device rules action to take.
-TokenId|number|Required|TokenId for certificate based actions.
+``Action``|string|Required|The device rules action to take.
+``TokenId``|number|Required|TokenId for certificate based actions.
+
+
+#### Responses
+
+|Code|Status|Description|Body
+|:---|:---|:---|
+|202| Accepted|Success|No Content|
 
 ***
 
-### `GET accountevents/old`
-Gets all account events.
+### Get ungrouped account events
+
+```
+GET accountevents/old`
+```
+#### Description
+Gets and array of [AccountEvent](#accountevent) containing all account events for the account.
 
 #### URL Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
+No URL Parameters.
+
+#### Responses
+
+|Code|Status|Description|Body
+|:---|:---|:---|:---|
+|200| OK|Success|[AccountEvent](#accountevent)[]|
 
 ***
 
-### `PUT accountevents/readerrules/{Jid}/{Action}`
+### Update reader (JID) rules
+
+```
+PUT accountevents/readerrules/{Jid}/{Action}
+```
+
+#### Description
 Perform an action for a reader request.
 
 #### URL Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
-Action|string|Required|The service rules action to take.
-Jid|string|Required|Reader Jid.
+``Action``|string|Required|The service rules action to take.
+``Jid``|string|Required|Reader Jid.
+
+#### Responses
+
+|Code|Status|Description|Body
+|:---|:---|:---|
+|202| Accepted|Success|No Content|
 
 ***
 
-### `PUT accountevents/servicerules/{TokenId}/{Action}`
+### Update service rules
+
+```
+PUT accountevents/servicerules/{TokenId}/{Action}
+```
+
+#### Description
 Perform an action for a service request.
 
 #### URL Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
-Action|string|Required|The service rules action to take.
-TokenId|number|Required|TokenId for certificate based actions.
+``Action``|string|Required|The service rules action to take.
+``TokenId``|number|Required|TokenId for certificate based actions.
+
+#### Responses
+
+|Code|Status|Description|Body
+|:---|:---|:---|
+|202| Accepted|Success|No Content|
 
 ***
 
+### Get Account information
+
 ### `GET accounts`
-Get an account.
+Gets the current account.
 
 #### URL Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
+
+#### Responses
+Status|Type|Required|Description
+:---|:---|:---|:---
+200 OK |||
 
 ***
 
@@ -1004,24 +1028,21 @@ Name|Type|Required|Description
 Jid|string|Required|The Jid of the registration device.
 Pin|number|Required|The PIN code to verify the device with.
 
-## Owner removes registration unit
-
-[Back to Use Case List](#use-case-list)
 
 
 ## Object Definitions
 
 | Name | Description |
 |:---|:---|
-|[AccontEvent](#accountevent)|This object represents a single account event|
-|[AccontEvents](#accountevents)|This object holds information about multiple account events|
-|[AccontStub](#accountstub)|This object represents about a user account|
-|[CertificateExceptionStub](#certificateexceptionstub)|This object represents about a certificate exception. |
-|[ControlRules](#controlrules)|This object represents the tree of control rules|
-|[ControlRuleStub](#controlrulestub)|This object represents a single control rule|
+|[AccontEvent](#accountevent)|This object represents a single account event that is raised for any of the Things owned by the current Account.|
+|[AccontEvents](#accountevents)|This object holds information about multiple account events that has occurred for Things owned by the current Account. Events caused by `friendRequests` and `claim` events are each grouped in separate arrays. Events caused by "new" read or control requests are grouped by the requesting party ``jidRequests``, ``serviceRequests``, ``deviceRequests`` and ``userRequests``.
+|[AccontStub](#accountstub)|This object represents a user account.|
+|[CertificateExceptionStub](#certificateexceptionstub)|This object represents a certificate exception. |
+|[ControlRules](#controlrules)|This object represents the tree of control rules.|
+|[ControlRuleStub](#controlrulestub)|This object represents a single control rule.|
 |[JidRequests](#jidrequests)|This objects holds information about ``newNodeToRead`` and ``newNodeToControl`` account events raised after Thing receives "new" read and control requests from party with a specified JID. This object is used in the [AccountEvents](#accountevents) object.
-|[ReadRules](#readrules)||
-|[ReadRuleStub](#readrulestub)||
+|[ReadRules](#readrules)|This object represents the tree of control rules.|
+|[ReadRuleStub](#readrulestub)|This object represents a single read rule.|
 |[TagStub](#tagstub)||
 |[Thing](#thing)||
 |[ThingDetails](#thingdetails)||
@@ -1031,20 +1052,24 @@ Pin|number|Required|The PIN code to verify the device with.
 
 ### AccountEvent 
 
-|Field|Type| Description|
-|:---|:---|:--|
-objectId|number|DB Object ID for the account event.
-eventType|[AccountEventTypeValue](#accounteventtypevalue)| The account event type
-eventTypeString|[AccountEventType](#accounteventtype)|The account event type
-thingId|number|DB Object ID for the Thing connected to the event.
-thing|[Thing](#thing)|Thing connected to the event.
-accountId|number|DB Object ID for the account.
-referenceId|number|DB Object ID for a reference object. The reference object is of type [NewNodeToRead](#newNodeToRead)
-referenceId2|number|DB Object ID for a reference object. The reference object is of type [NewNodeToControl](#newNodeToControl)
-reference|any|The reference object is of type [NewNodeToRead](#newNodeToRead)
-reference2|any|The reference object is of type [NewNodeToControl](#newNodeToControl)
+This object represents a single account event that is raised for any of the Things owned by the current Account.
+
+|Field | Type | Description |
+|:---|:---|:---|
+|objectId |number|DB Object ID for the account event.|
+|eventType |[AccountEventTypeValue](#accounteventtypevalue)| The account event type.|
+|eventTypeString |[AccountEventType](#accounteventtype)|The account event type string.|
+|thingId |number|DB Object ID for the Thing connected to the event.|
+|thing |[Thing](#thing)|Thing connected to the event.|
+|accountId|number|DB Object ID for the account.|
+|referenceId |number|DB Object ID for a reference object. The reference object is of type [NewNodeToRead](#newNodeToRead)|
+|referenceId2 |number|DB Object ID for a reference object. The reference object is of type [NewNodeToControl](#newNodeToControl)|
+|reference |any|The reference object is of type [NewNodeToRead](#newNodeToRead)|
+|reference2 |any|The reference object is of type [NewNodeToControl](#newNodeToControl)|
 
 ### AccountEvents
+
+This object holds information about multiple account events that has occurred for Things owned by the current Account. Events caused by `friendRequests` and `claim` events are grouped together. Events caused by "new" read or control requests are grouped by the requesting party  ``jidRequests``, ``serviceRequests``, ``deviceRequests`` and ``userRequests``.
 
 Field|Type
 :---|:---
@@ -1059,49 +1084,61 @@ userRequests|[TokenRequests](#tokenrequests)
 jidRequests|[JidRequests](#jidrequests)
 
 ### AccountStub
+
+This object represents a user account.
+
 Field|Type
 :---|:---
-Id|string|
-Password|string|
-OldPassword|string|
-FirstName|string|
-MiddleName|string|
-LastName|string|
-Address|string|
-Zip|string|
-City|string|
-Country|string|
-Company|string|
-Department|string|
-EmailAddress|string|
-CellularPhone|string|
-Description|string|
-PredefinedOwnerId|string|
-Language|string|
-NewEvents|boolean|
-LoggedIn|boolean|
+id|string|
+password|string|
+oldPassword|string|
+firstName|string|
+middleName|string|
+lastName|string|
+address|string|
+zip|string|
+city|string|
+country|string|
+company|string|
+department|string|
+emailAddress|string|
+cellularPhone|string|
+description|string|
+predefinedOwnerId|string|
+language|string|
+newEvents|boolean|
+loggedIn|boolean|
 
 ### ControlRules
+
+This object represents the tree of control rules.
+
 Field|Type
 :---|:---
-ByService|[ControlRuleStub[]](#controlrulestub)
-ByDevice|[ControlRuleStub[]](#controlrulestub)
-ByController|[ControlRuleStub[]](#controlrulestub)
-ByUser|[ControlRuleStub[]](#controlrulestub)
-ByParameter|[ControlRuleStub[]](#controlrulestub)
-CertificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)
+byService|[ControlRuleStub[]](#controlrulestub)
+byDevice|[ControlRuleStub[]](#controlrulestub)
+byController|[ControlRuleStub[]](#controlrulestub)
+byUser|[ControlRuleStub[]](#controlrulestub)
+byParameter|[ControlRuleStub[]](#controlrulestub)
+certificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)
 
 ### ControlRuleStub
+
+This object represents a single control rule.
+
 Field|Type
 :---|:---
-Value|string
-DisplayName|string
-IsToken|boolean
-Allow|boolean
-SubRules|[ControlRules](#controlrules)
-RuleType|[ControlRuleType](#controlruletype)
+value|string
+displayName|string
+isToken|boolean
+allow|boolean
+subRules|[ControlRules](#controlrules)
+ruleType|[ControlRuleType](#controlruletype)
 
 ### JidRequests
+
+This objects holds information about ``newNodeToRead`` and ``newNodeToControl`` account events raised after Thing receives "new" read and control requests from party with a specified JID. This object is used in the [AccountEvents](#accountevents) object.
+
 Field|Type 
 :---|:---
 jid|string
@@ -1109,38 +1146,50 @@ readRequests|[AccountEvent](#accountevent)[]
 controlRequests|[AccountEvent](#accountevent)[]
 
 ### ReadRules
+
+This object represents the tree of read rules.
+
 Field|Type
 :---|:---
-ByService|[ReadRuleStub[]](#readrulestub)|
-ByDevice|[ReadRuleStub[]](#readrulestub)|
-ByReader|[ReadRuleStub[]](#readrulestub)|
-ByUser|[ReadRuleStub[]](#readrulestub)|
-ByType|[ReadRuleStub[]](#readrulestub)|
-ByField|[ReadRuleStub[]](#readrulestub)|
-CertificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)|
+byService|[ReadRuleStub[]](#readrulestub)|
+byDevice|[ReadRuleStub[]](#readrulestub)|
+byReader|[ReadRuleStub[]](#readrulestub)|
+byUser|[ReadRuleStub[]](#readrulestub)|
+byType|[ReadRuleStub[]](#readrulestub)|
+byField|[ReadRuleStub[]](#readrulestub)|
+certificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)|
 
 ### ReadRuleStub
+
+This object represents a single read rule.
+
 Field|Type
 :---|:---
-Value|string
-DisplayName|string
-IsToken|boolean
-Allow|boolean
-SubRules|[ReadRules](#readrules)
-RuleType|[ReadRuleType](#readruletype)
+value|string
+displayName|string
+isToken|boolean
+allow|boolean
+subRules|[ReadRules](#readrules)
+ruleType|[ReadRuleType](#readruletype)
 
 
 ### TagStub
-Field|Type
-:---|:---
-Name|string
-Value|string
-TagType|TagStubType(#tagstubtype)
+
+This object represent a single tag and is used when storing a set of tags for a Thing in the registry.  Each tag has a name and a value, and can be either of type string or a numerical tag, see also the [TagStubType](#tagstubtype) enumeration.
+
+Field|Type| Description
+:---|:--- |: ---
+name|string | The name of the tag, e.g. ``"Class"``, ``"SerialNumber"``.
+value|string | The value of the tag, e.g. ``"Temperature"``.
+tagType|[TagStubType](#tagstubtype)| The type of the tag: ``Numerical`` or ``String``.
 
 ### Thing
+
+This object holds readout and control account events for a token.
+
 |Field|Type|Description
 |:---|:---|:--| 
-|objectId|number|DB Object ID for the Thing
+|objectId|number|The DB Object ID for the Thing
 |jid|string|The JID for the Thing or JID for the Concentrator if the Thing resides behind a Concentrator.
 |displayName|string|The display name for the Thing
 |nodeId|string|The Node Id for the Thing, if the Thing resides behind a Concentrator
@@ -1155,17 +1204,20 @@ TagType|TagStubType(#tagstubtype)
 |canConfig|boolean| If the Thing supports control
 |hasGeoPosition|boolean| If the Thing has a geo position
 |friends|IsFriend[]
-|tags|Tag[]| Tags for the Thing
-|created|Date | Date when the Thing DB Object was created
-|latitude|number |Latitude of the Thing
-|longitude|number |Longitude of the Thing
-|label|string| Label of the Thing
-|isOnline|boolean|  If the Thing is online
+|tags|Tag[]| A list of tags for the Thing
+|created|Date | The Date when the Thing DB Object was created
+|latitude|number |The Latitude of the Thing
+|longitude|number |The Longitude of the Thing
+|label|string| The Label of the Thing
+|isOnline|boolean| If the Thing is online
 |behindConcentrator|boolean| If the Thing resides behind a Concentrator
 |hasChildNodes|boolean (= false)| If the Thing has child nodes
 |expanded|boolean| 
 
 ### ThingDetail 
+
+This object holds readout and control account events for a token.
+
 Field|Type|Description
 :---|:---|:--
 thing|[Thing](#thing)| The Thing object
@@ -1175,10 +1227,10 @@ allowNewFriends|boolean | If the Thing supports new friends
 
 ### ThingStub
 
-This data structure holds readout and control account events for a token.
+This object holds readout and control account events for a token.
 
-Field|Type
-:---|:---
+Field|Type | Description
+:---|:---|:---
 Name|string| Name of the Thing
 CanRead|boolean | If the Thing supports readout
 CanConfig|boolean | If the Thing supports control
@@ -1187,7 +1239,7 @@ AllowNewFriends|boolean | If the Thing supports new friends.
 
 ### TokenRequests
 
-This data structure holds readout and control account events for a token.
+This objects holds information about ``newNodeToRead`` and ``newNodeToControl`` account events raised after Thing receives "new" read and control requests from party with a specified token. This object is used in the [AccountEvents](#accountevents) object to group account events by ``serviceRequests``, ``deviceRequests`` and ``userRequests``.
 
 Field|Type 
 :---|:---
@@ -1197,12 +1249,12 @@ controlRequests|[AccountEvent](#accountevent)[]
 
 ### UserInfoStub
 
-This data structure holds information for a registration unit. A registration unit has a JID (XMPP Address) and a Name selected by the user. 
+This object holds information for a [registration unit](#registration-units). A registration unit is like a Thing Owner XMPP representative (identified by its JID) and will allow the owner to access and control access rights for all Things that are claimed by this JID. 
 
 Field|Type|Description
 :---|:---|:--
-jid|string|
-name|string
+jid|string|The JID of the registration unit.
+name|string|The Name of the registration unit, given by the user, to be displayed in user interfaces.
 
 
 ## Enumerations
@@ -1262,12 +1314,12 @@ This enumeration is used in the [ReadRuleStub](#readrulestub) data structure to 
 
 |Enum Value|Description
 |:---|:---|
-|Service|This rule applies to a Service with ServiceToken given by the [ControlRuleStub](#controlrulestub) `Value` field.
-|Device|This rule applies to a Device with DeviceToken given by the [ControlRuleStub](#controlrulestub) `Value` field.
-|User|This rule applies to a User with UserToken given by the [ControlRuleStub](#controlrulestub) `Value` field.
-|Reader|This rule applies to a Reader with JID given by the [ControlRuleStub](#controlrulestub) `Value` field.
-|Type|This rule applies to fields that have a Field Type given by the [ControlRuleStub](#controlrulestub) `Value` field.
-|Field|This rule applies to fields that have a Field Name given by the [ControlRuleStub](#controlrulestub) `Value` field.
+|Service|This rule applies to a Service with ServiceToken given by the [ReadRuleStub](#readrulestub) `Value` field.
+|Device|This rule applies to a Device with DeviceToken given by the [ReadRuleStub](#readrulestub) `Value` field.
+|User|This rule applies to a User with UserToken given by the [ReadRuleStub](#readrulestub) `Value` field.
+|Reader|This rule applies to a Reader with JID given by the [ReadRuleStub](#readrulestub) `Value` field.
+|Type|This rule applies to fields that have a Field Type given by the [ReadRuleStub](#readrulestub) `Value` field.
+|Field|This rule applies to fields that have a Field Name given by the [ReadRuleStub](#readrulestub) `Value` field.
 
 
 [//]: # ( )
