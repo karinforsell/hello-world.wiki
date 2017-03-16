@@ -1019,14 +1019,14 @@ Pin|number|Required|The PIN code to verify the device with.
 |[CertificateExceptionStub](#certificateexceptionstub)|This object represents about a certificate exception. |
 |[ControlRules](#controlrules)|This object represents the tree of control rules|
 |[ControlRuleStub](#controlrulestub)|This object represents a single control rule|
-|[JidRequests](#jidrequests)|This objects holds information about ``newNodeToRead`` and ``newNodeToControl`` account events raised after Thing receives "new" read and control requests from party with a specified JID.
+|[JidRequests](#jidrequests)|This objects holds information about ``newNodeToRead`` and ``newNodeToControl`` account events raised after Thing receives "new" read and control requests from party with a specified JID. This object is used in the [AccountEvents](#accountevents) object.
 |[ReadRules](#readrules)||
 |[ReadRuleStub](#readrulestub)||
 |[TagStub](#tagstub)||
 |[Thing](#thing)||
 |[ThingDetails](#thingdetails)||
 |[ThingStub](#thingstub)| |
-|[TokenRequests](#tokenrequests)|This objects holds information about ``newNodeToRead`` and ``newNodeToControl`` account events raised after Thing receives "new" read and control requests from party with a specified token.
+|[TokenRequests](#tokenrequests)|This objects holds information about ``newNodeToRead`` and ``newNodeToControl`` account events raised after Thing receives "new" read and control requests from party with a specified token. This object is used in the [AccountEvents](#accountevents) object to group account events by ``serviceRequests``, ``deviceRequests`` and ``userRequests``.
 |[UserInfoStub](#userinfostub)|This objects represents a single registration units registered for an account.|
 
 ### AccountEvent 
