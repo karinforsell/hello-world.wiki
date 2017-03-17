@@ -1,5 +1,7 @@
 [toc]
 
+# Device Owner REST API
+
 ## Authentication
 
 There are possible login methods in order to access the REST API:
@@ -24,7 +26,7 @@ The server validates the credentials, and if the credentials are valid the serve
 
 The client then saved the token in local storage, to use is subsequent requests (as long as the token is not expired).
 
-#### Make API calls using the access token is subsequent request
+#### Make API calls using the access token
 
 The client uses the token is subsequent requests by using Bearer Authentication scheme, e.g.
 
@@ -39,19 +41,19 @@ The client uses the token is subsequent requests by using Bearer Authentication 
 
 
 
-## Resource Summary
+## Summary of Resources
 
 
 ### Accounts
 
 The Accounts resource provides an API to access Thing Owner accounts. 
 
-Resource URI|Description
+Resource URI|Resource Name
 :---|:---
-[GET accounts](#get-accounts)|Get the current account.
-[POST accounts](#post-accounts)|Add a new account.
-[PUT accounts](#put-accounts)|Update an existing account.
-[POST accounts/{UserId}/passwordresetmail](#post-accountsuseridpasswordresetmail)|Send a mail containing a link to reset the password for an account.
+[GET accounts](#get-current-account)|Get current account
+[POST accounts](#add-new-account)|Add new account
+[PUT accounts](#update-current-account)|Update current account.
+[POST accounts/{UserId}/passwordresetmail](#send-password-reset-mail)|Send password reset mail
 
 ### Account Events
 
@@ -71,16 +73,16 @@ There are 6 different account event types that can be raised (see ``eventType`` 
 |4 = ``"newNodeToControl"`` | Raised  after "new" ``<canRead>`` request
 |5 = ``"certificateInvalidatedControl"`` | Raised if an invalid certificate is used in a ``<canControl>`` request 
 
-Resource URI|Description
+Resource URI|Resource Name
 :---|:---
-[GET accountevents](#gets-account-events)|Gets all account events for the account
-[PUT accountevents/{EventId}/friendships/{Action}](#put-accounteventseventidfriendshipsaction)|Allow or deny new connections.
-[PUT accountevents/{EventId}/invalidcertificates/{Accept}](#put-accounteventseventidinvalidcertificatesaccept)|Perform an action for a control request from a client.
-[PUT accountevents/acknowledge](#put-accounteventsacknowledge)|Acknowledge an array of AccountEvent without any action.
-[PUT accountevents/devicerules/{TokenId}/{Action}](#put-accounteventsdevicerulestokenidaction)|Perform an action for a device request.
-[GET accountevents/old](#get-accounteventsold)|Gets all account events.
-[PUT accountevents/readerrules/{Jid}/{Action}](#put-accounteventsreaderrulesjidaction)|Perform an action for a reader request.
-[PUT accountevents/servicerules/{TokenId}/{Action}](#put-accounteventsservicerulestokenidaction)|Perform an action for a service request.
+[GET accountevents](#get-all-account-events)|Gets all account events
+[GET accountevents/old](#get-all-account-events-ungrouped)|Gets all account events ungrouped
+[PUT accountevents/acknowledge](#put-acknowlede-account-events)|Acknowledge account events
+[PUT accountevents/{EventId}/friendships/{Action}](#put-accounteventseventidfriendshipsaction)|Allow or deny friendships 
+[PUT accountevents/{EventId}/invalidcertificates/{Accept}](#put-accounteventseventidinvalidcertificatesaccept)|Allow or deny invalid certificates
+[PUT accountevents/devicerules/{TokenId}/{Action}](#perform-action-for-service-request)|Perform action for external device request
+[PUT accountevents/readerrules/{Jid}/{Action}](#perform-action-for-reader-request)|Perform action for external reader request|
+[PUT accountevents/servicerules/{TokenId}/{Action}](#perform-action-for-service-request)|Perform action for external service request|
 
 ### Ownership
 Resource URI|Description
@@ -102,9 +104,9 @@ Resource URI|Description
 [POST userinfos/{Jid}/pin](#validate-registration-unit)|Validate the registered registration device with a PIN code. If the pin code is valid, the registration device is added to the account.
 
 
-### Devices
+### External Devices
 
-This group of endpoints can be used to manage access rules for devices (identified by a public certificate) that have been trying to read or control any of your Things. This resources lets you apply the same specific device rule for multiple Things at once, e.g. always deny a specific device (identified with its certificate) to control any of you Things. 
+This group of endpoints can be used to manage access rules for external devices (identified by a public certificate) that have been trying to read or control any of your Things. This resources lets you apply the same specific device rule for multiple Things at once, e.g. always deny a specific device (identified with its certificate) to control any of you Things. 
 
 Resource URI|Description
 :---|:---
@@ -115,9 +117,9 @@ Resource URI|Description
 [PUT devices/{DeviceId}/controlrules/{Action}](#put-devicesdeviceidcontrolrulesaction)|Set control rules for things in a device.
 [PUT devices/{DeviceId}/readrules/{Action}](#put-devicesdeviceidreadrulesaction)|Set read rules for things in a device.
 
-### Readers
+### External Readers
 
-This group of endpoints can be used to manage access rules for clients (identified by a JID) that have been trying to  read or control any of your Things. This resources lets you apply the same rules for a specific device for multiple Things at once, e.g. always deny a specific device (identified with its certificate) to read any of you Things. 
+This group of endpoints can be used to manage access rules for external clients (identified by a JID) that have been trying to  read or control any of your Things. This resources lets you apply the same rules for a specific device for multiple Things at once, e.g. always deny a specific device (identified with its certificate) to read any of you Things. 
 
 Resource URI|Description
 :---|:---
@@ -128,13 +130,13 @@ Resource URI|Description
 [PUT readers/{Jid}/controlrules/{Action}](#put-controllersjidreadrulesaction)|Set control rules for things in a reader.
 [PUT readers/{Jid}/readrules/{Action}](#put-readersjidreadrulesaction)|Set read rules for things in a reader.
 
-### Services
+### External Services
 
-This group of endpoints can be used to manage access rules for services (identified by a public certificate) that have been trying to read or control any of your Things. This resources lets you apply the same rules for a specific service for multiple Things at once, e.g. always deny a specific service (identified with its certificate) to read any of you Things. 
+This group of endpoints can be used to manage access rules for external services (identified by a public certificate) that have been trying to read or control any of your Things. This resources lets you apply the same rules for a specific service for multiple Things at once, e.g. always deny a specific service (identified with its certificate) to read any of you Things. 
 
 Resource URI|Description
 :---|:---
-[GET services](#get-services)|Get all services that belong to the account.
+[GET services](#get-external-services)|Get External Services. 
 [DELETE services/{ServiceId}](#delete-servicesserviceid)|Delete a service that belong to the account.
 [GET services/{ServiceId}](#get-servicesserviceid)|Get a service that belong to the account.
 [PUT services/{ServiceId}/blocked/{Blocked}](#put-servicesserviceidblockedblocked)|Set if a service should be blocked or not.
@@ -147,7 +149,7 @@ These resources lets you get detailed information about a Thing.
 
 Resource URI|Description
 :---|:---
-[GET thingdetails/{Id}](#get-thingdetailsid)|Get a thing that belongs to the account.
+[GET thingdetails/{Id}](#get-get-thing-detail)|Get a thing that belongs to the account.
 [GET thingdetails/{Jid}/{NodeId}/{SourceId}/{CacheType}](#get-thingdetailsjidnodeidsourceidcachetype)|Get a thing that belongs to the account.
 
 ### Thing Readout
@@ -202,6 +204,89 @@ Resource URI|Description
 
 ## Resources
 
+### Get current account
+
+```
+GET accounts
+```
+
+#### Description
+Get an [AccountStub](#accountstub) object containing information about the current account.
+
+#### Request Parameters
+No Path or Query Parameters.
+
+#### Responses
+
+|Code|Status|Description|Body
+|:---|:---|:---|
+|200| OK|Success|[AccountStub](#accountstub)|
+
+***
+
+### Add new account
+
+```
+POST accounts
+```
+
+#### Description
+Add a new account by submitting an [AccountStub](#accountstub) query parameter with information about the account to add.
+
+#### Request Parameters
+Name|Schema|Type|Required|Description
+:---|:---|:---|:---|:---
+NewAccount|[AccountStub](#accountstub)|Query|Yes|The Account properties.
+
+#### Responses
+
+|Code|Status|Description|Body
+|:---|:---|:---|
+|202| Accepted|Success|No content|
+
+***
+
+### Update current account
+
+```
+PUT accounts
+```
+
+#### Description
+Update the current account by submitting an [AccountStub](#accountstub) Query parameter with information about the properties to update. 
+
+> **Note**
+>  The email address is used as the user name and will not be updated.
+
+#### Request Parameters
+Name|Schema|Type|Required|Description
+:---|:---|:---|:---|:---
+UpdatedAccount|[AccountStub](#AccountStub)|Query|Yes|New account properties.
+
+#### Responses
+
+|Code|Status|Description|Body
+|:---|:---|:---|
+|202| Accepted|Success|No content|
+
+***
+
+### Send password reset mail
+
+```
+POST accounts/{UserId}/passwordresetmail
+```
+
+#### Description
+Send a mail containing a link to reset the password for an account.
+
+#### Request Parameters
+Name|Schema|Type|Required|Description
+:---|:---|:---|:---|:---
+UserId|string|Path|Yes|User ID of the account
+
+***
+
 ### Gets all account events
 
 ```
@@ -213,14 +298,13 @@ GET /accountevents
 Gets an [AccountEvents](#accountevents) object for the account, containg information about all new account events.
 
 #### Request Parameters
-No URL Parameters
+No Path or Query Parameters.
 
 #### Responses
 
 |Code|Status|Description|Body
 |:---|:---|:---|:---|
 |200|OK|Success|[AccountEvents](#accountevents)|
-
 
 ***
 
@@ -234,11 +318,11 @@ PUT accountevents/{EventId}/friendships/{Action}
 
 Allow or deny new connections.
 
-#### URL Parameters
-Name|Type|Required|Description
+#### Request Parameters
+Name|Type|Schema|Required|Description
 :---|:---|:---|:---
-``EventId``|number|Required|The AccountEvent id.
-``Action``|string|Required|Action to perform on the friendship request event. **Valid values**: ``"`` 
+EventId|Path|number|Yes|The AccountEvent id.
+Action|Path|string|Yes|Action to perform on the friendship request event. **Valid values**: ``"`` 
 
 > TODO Action string to Enumeration?
 
@@ -257,13 +341,15 @@ Name|Type|Required|Description
 ```
 PUT accountevents/{EventId}/invalidcertificates/{Accept}
 ```
+
+#### Description
 Perform an action for a control request from a client.
 
-#### URL Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
-``EventId``|number|Required|The AccountEvent id.
-``Accept``|boolean|Required|If invalid certificates should be accepted or not.**Valid values**: ``"`` 
+#### Request Parameters
+Name|Type|Schema|Required|Description
+:---|:---|:---|:---|:---
+EventId|Path|number|Yes|The AccountEvent id.
+Accept|Path|boolean|Yes|If invalid certificates should be accepted or not.**Valid values**: ``"`` 
 
 > TODO Action string to Enumeration?
 
@@ -282,14 +368,13 @@ PUT accountevents/acknowledge
 ```
 
 #### Description
-Acknowledge an array of [AccountEvent](#accountevent) without any action.
+Acknowledge a number of account events without any action.
 
+#### Request Parameters
 
-#### URL Parameters
-
-Name|Type|Required|Description
-:---|:---|:---|:---
-``EventIds``|number[]|Required|The DB Object ID:s for the AccountEvent to acknowledge.
+Name|Schema|Type|Required|Description
+:---|:---|:---|:---|:---
+``EventIds``|number[]|Query|Yes|The DB Object ID:s for the [AccountEvent](AccountEvent) to acknowledge.
 
 #### Responses
 
@@ -307,12 +392,13 @@ PUT accountevents/devicerules/{TokenId}/{Action}
 
 Perform an action for a device request.
 
-#### URL Parameters
-Name|Type|Required|Description
+#### Request Parameters
+Name|Schema|Type|Required|Description
 :---|:---|:---|:---
-``Action``|string|Required|The device rules action to take.
-``TokenId``|number|Required|TokenId for certificate based actions.
+Action|string|Query|Yes|The device rules action to take.
+TokenId|number|Query|Yes|TokenId for certificate based actions.
 
+> TODO Action string to Enumeration?
 
 #### Responses
 
@@ -325,13 +411,16 @@ Name|Type|Required|Description
 ### Get ungrouped account events
 
 ```
-GET accountevents/old`
+GET accountevents/old
 ```
+
+> TODO Change name to ungrouped?
+> 
 #### Description
 Gets and array of [AccountEvent](#accountevent) containing all account events for the account.
 
-#### URL Parameters
-No URL Parameters.
+#### Request Parameters
+No Path or Query Parameters.
 
 #### Responses
 
@@ -350,11 +439,13 @@ PUT accountevents/readerrules/{Jid}/{Action}
 #### Description
 Perform an action for a reader request.
 
-#### URL Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
-``Action``|string|Required|The service rules action to take.
-``Jid``|string|Required|Reader Jid.
+#### Request Parameters
+Name|Schema|Type|Required|Description
+:---|:---|:---|:---|:---
+Action|string|Path|Yes|The service rules action to take.
+Jid|string|Path|Yes|Reader Jid.
+
+> TODO Action string to Enumeration?
 
 #### Responses
 
@@ -373,11 +464,13 @@ PUT accountevents/servicerules/{TokenId}/{Action}
 #### Description
 Perform an action for a service request.
 
-#### URL Parameters
-Name|Type|Required|Description
+#### Request Parameters
+Name|Schema|Type|Required|Description
 :---|:---|:---|:---
-``Action``|string|Required|The service rules action to take.
-``TokenId``|number|Required|TokenId for certificate based actions.
+Action|string|Path|Required|The service rules action to take.
+TokenId|number|Path|Required|TokenId for certificate based actions.
+
+> TODO Action string to Enumeration?
 
 #### Responses
 
@@ -387,96 +480,84 @@ Name|Type|Required|Description
 
 ***
 
-### Get Account information
+### Claim ownership of Thing
 
-### `GET accounts`
-Gets the current account.
+```
+POST claim/{AddUserInfo?}
+```
 
-#### URL Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
-
-#### Responses
-Status|Type|Required|Description
-:---|:---|:---|:---
-200 OK |||
-
-***
-
-### `POST accounts`
-Add a new account.
-
-#### URL Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
-NewAccount|AccountStub|Required|Account properties.
-
-***
-
-### `PUT accounts`
-Update an existing account.
-
-#### URL Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
-UpdatedAccount|[AccountStub](#AccountStub)|Required|New account properties.
-
-***
-
-### `POST accounts/{UserId}/passwordresetmail`
-Send a mail containing a link to reset the password for an account.
-
-#### URL Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
-UserId|string|Required|User ID of the account
-
-***
-
-### `POST claim/{AddUserInfo?}`
+#### Description
 Claim ownership of a thing.
 
-#### URL Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
-AddUserInfo|boolean|Optional|If a UserInfo object should be added to the account or not.
-Tags|TagStub[]|Required|The meta tags needed to claim the thing.
+#### Request Parameters
+Name|Schema|Type|Required|Description
+:---|:---|:---|:---|:---
+AddUserInfo|boolean|Path|No|If a UserInfo object should be added to the account or not.
+Tags|[TagStub](#tagstub)[]|Query|Yes|The meta tags needed to claim the thing.
 
 ***
 
-### `GET devices`
-Get all devices that belong to the account.
+### Get external devices
 
-#### URL Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
+```
+GET devices
+```
+
+#### Description
+Get all external devices that belong to the account.
+
+#### Request Parameters
+No parameters.
+
+#### Responses
+
+|Code|Status|Description|Body
+|:---|:---|:---|
+|200| Accepted|Success|[Device](#device)|
+
 
 ***
 
-### `DELETE devices/{DeviceId}`
+### Delete external device
+
+```
+DELETE devices/{DeviceId}
+```
+
+#### Description
 Delete a device that belong to the account.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 DeviceId|number|Required|The device jid.
 
+#### Responses
+
+|Code|Status|Description|Body
+|:---|:---|:---|
+|202| Accepted|Success|No content|
+
 ***
 
-### `GET devices/{DeviceId}`
-Get a device that belong to the account.
+### Get external device 
 
-#### URL Parameters
+```
+GET devices/{DeviceId}
+```
+
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 DeviceId|number|Required|The device Jid.
 
 ***
 
+````
 ### `PUT devices/{DeviceId}/blocked/{Blocked}`
 Set if a device should be blocked or not.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 DeviceId|number|Required|The device id.
@@ -487,33 +568,30 @@ Blocked|boolean|Required|If the device should be blocked or not.
 ### `PUT devices/{DeviceId}/controlrules/{Action}`
 Set control rules for things in a device.
 
-#### URL Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
-DeviceId|number|Required|The device id.
-Action|string|Required|The control rules action to take.
-ThingIds|number[]|Optional|The device can control these things.
+#### Request Parameters
+Name|Schema|Type|Required|Description
+:---|:---|:---|:---|:---
+DeviceId|number|Path|Yes|The device id.
+Action|string|Path|Yes|The control rules action to take.
+ThingIds|number[]|No|Query|The device can control these things.
 
 ***
 
-### `PUT devices/{DeviceId}/readrules/{Action}`
+### Update read rules for external device
+
+```
+PUT devices/{DeviceId}/readrules/{Action}
+```
+
+#### Description
 Set read rules for things in a device.
 
-#### URL Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
-DeviceId|number|Required|The Service id.
-Action|string|Required|The read rules action to take.
-ThingIds|number[]|Optional|The device can read these things.
-
-***
-
-### `GET languages`
-Gets a list of available languages.
-
-#### URL Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
+#### Request Parameters
+Name|Schema|Type|Required|Description
+:---|:---|:---|:---|:---
+DeviceId|number|Path|Yes|The Service id.
+Action|string|Path|Yes|The read rules action to take.
+ThingIds|number[]|Query|No|The device can read these things.
 
 ***
 
@@ -530,42 +608,60 @@ Model|string|Optional|The thing registred model.
 Version|number|Optional|The thing registred version.
 
 ***
+#### Get all external readers
+```
+GET readers
+```
+#### Description
+Get all external readers (identified by JID) that have read or control rules defined for any of your Things. 
 
-### `GET readers`
-Get all readers that belong to the account.
-
-#### URL Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
-
-***
-
-### `DELETE readers/{Jid}`
-Delete a reader that belong to the account.
-
-#### URL Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
-Jid|string|Required|The reader jid.
+#### Request Parameters
+No Path or Query Parameters.
 
 ***
 
-### `GET readers/{Jid}`
-Get a reader that belong to the account.
+#### Get external reader
 
-#### URL Parameters
-Name|Type|Required|Description
+```
+GET readers/{Jid}
+```
+#### Description
+Get all external readers (identified by JID) that have read or control rules defined for any of your Things. 
+
+#### Request Parameters
+Name|Schema|Type|Required|Description
 :---|:---|:---|:---
-Jid|string|Required|The reader Jid.
+Jid|string|Path|Yes|The reader Jid.
 
 ***
 
-### `PUT readers/{Jid}/blocked/{Blocked}`
+#### Delete external reader
+
+```
+DELETE readers/{Jid}
+```
+
+#### Description
+Delete an external reader that have read or control rules defined for any of your Things. This will also delete all rules that are defined for this externalreader.
+
+####Request Parameters
+Name|Schema|Type|Required|Description
+:---|:---|:---|:---|:---
+Jid|string|Path|Yes|The JID (XMPP Address) of the external reader.
+
+***
+### Update block rule for external reader
+
+```
+PUT readers/{Jid}/blocked/{Blocked}
+```
+
+#### Description
 Set if a reader should be blocked or not.
 
-#### URL Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
+#### Request Parameters
+Name|Schema|Type|Required|Description
+:---|:---|:---|:---|:---
 Jid|string|Required|The reader jid.
 Blocked|boolean|Required|If the reader should be blocked or not.
 
@@ -595,32 +691,53 @@ ThingIds|number[]|Optional|The reader can read these things.
 
 ***
 
-### `GET services`
-Get all services that belong to the account.
+### Get all external services
 
-#### URL Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
+```
+GET services
+```
 
-***
+#### Description
+Get all external services that have read or control rules defined for any of your Things. 
 
-### `DELETE services/{ServiceId}`
-Delete a service that belong to the account.
-
-#### URL Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
-ServiceId|number|Required|The Service id.
+#### Request Parameters
+No Path or Query Parameters.
 
 ***
 
-### `GET services/{ServiceId}`
-Get a service that belong to the account.
+### Get external service
+
+```
+GET services/{ServiceId}
+```
+
+#### Description
+Get an external service that has read or control rules defined for any of your Things. 
 
 #### URL Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
-ServiceId|number|Required|The Service id.
+ServiceId|number|Required|The DB Object Id for the external service.
+
+>The DB Object Id for the external service.
+
+***
+
+### Delete  external service
+
+```
+DELETE services/{ServiceId}
+```
+
+#### Description
+Delete an external service that have read or control rules defined for any of your Things. This will also delete all rules that are defined for this external service.
+
+#### Request Parameters
+Name|Schema|Type|Required|Description
+:---|:---|:---|:---|:---
+ServiceId|number|Path|Required|The DB Object Id for the external service.
+
+> TODO check Service Id description
 
 ***
 
@@ -648,16 +765,21 @@ ThingIds|number[]|Optional|The service can control these things.
 
 ***
 
-### `PUT services/{ServiceId}/readrules/{Action}/{UserId?}`
+### Update read rules for external service
+```
+PUT services/{ServiceId}/readrules/{Action}/{UserId?}
+```
+
+#### Description
 Set read rules for things in a service.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
-ServiceId|number|Required|The Service id.
-Action|string|Required|The read rules action to take.
-UserId|string|Optional|Set rule on  a specific user.
-ThingIds|number[]|Optional|The reader can read these things.
+ServiceId|number|Yes|The Service id.
+Action|string|Yes|The read rules action to take.
+UserId|string|No|Set rule on  a specific user.
+ThingIds|number[]|No|The reader can read these things.
 
 ***
 
@@ -716,16 +838,20 @@ Id|number|Required|Thing object Id.
 
 ***
 
+```
 ### `GET thingdetails/{Jid}/{NodeId}/{SourceId}/{CacheType}`
+```
+
+#### Description
 Get a thing that belongs to the account.
 
-#### URL Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
-Jid|string|Required|The thing Jid to get.
-NodeId|string|Optional|Thing Node Id..
-SourceId|string|Optional|Thing Source Id.
-CacheType|string|Optional|Thing CacheType.
+#### Request Parameters
+Name|Schema|Type|Required|Description
+:---|:---:---||:---|:---
+Jid|string|Path|Yes|The thing Jid to get.
+NodeId|string|Path|No|The Node ID of the Thing if the Thing is behind a concentrator.
+SourceId|string|Path|No|The Source Id of the Thing if the Thing is behind a concentrator.
+CacheType|string|Path|No|Thing CacheType.
 
 ***
 
@@ -756,27 +882,44 @@ HistoricalValuesOther|boolean|Optional|Historical values per other time base.
 
 ***
 
-### `GET things`
-Get all things that belong to the account.
+### Get all Things
 
-#### URL Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
+```
+GET things
+```
+
+#### Description
+Get all Things that belong to the account.
+
+#### Request Parameters
+No URL Parameters.
+
+#### Responses
+
+|Code|Status|Description|Body
+|:---|:---|:---|
+|200| Accepted|Success|[Thing](#thing)[]|
 
 ***
 
-### `POST things/{Jid}`
+### DEBUG - Register a Thing
+
+```
+POST things/{Jid}
+```
+
+#### Description
 Register a thing (debug).
 
-#### URL Parameters
-Name|Type|Required|Description
+#### Request Parameters
+Name|Schema|Type|Required|Description
 :---|:---|:---|:---
-Jid|string|Required|The thing Jid to register.
-SerialNumber|string|Required|The thing registred serial number.
-Key|string|Required|The thing registred key.
-Manufacturer|string|Optional|The thing registred manufacturer.
-Model|string|Optional|The thing registred model.
-Version|number|Optional|The thing registred version.
+Jid|string|Path|Yes|The thing Jid to register.
+SerialNumber|string|Query|Yes|The thing registred serial number.
+Key|string|Query|Yes|The thing registred key.
+Manufacturer|string|Query|No|The thing registred manufacturer.
+Model|string|Query|No|The thing registred model.
+Version|number|Query|No|The thing registred version.
 
 ***
 
@@ -784,17 +927,24 @@ Version|number|Optional|The thing registred version.
 Disown a thing.
 
 #### URL Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
-Jid|string|Required|The thing Jid to disown.
-NodeId|string|Optional|Thing Node Id.
-SourceId|string|Optional|Thing Source Id.
-CacheType|string|Optional|Thing CacheType.
-Force|boolean|Optional|Force disown even if the Thing is offline.
+Name|Schema|Type|Required|Description
+:---|:---|:---|:---|:---
+Jid|string|Path|Required|The thing Jid to disown.
+NodeId|string|Path|Optional|Thing Node Id.
+SourceId|string|Path|Optional|Thing Source Id.
+CacheType|string|Path|Optional|Thing CacheType.
+Force|boolean|Query|Optional|Force disown even if the Thing is offline.
 
 ***
 
-### `GET things/{Jid}/{NodeId}/{SourceId}/{CacheType}`
+### Get Thing
+
+```
+GET things/{Jid}/{NodeId}/{SourceId}/{CacheType}
+```
+
+#### Description
+
 Get a thing that belongs to the account.
 
 #### URL Parameters
@@ -807,8 +957,14 @@ CacheType|string|Optional|Thing CacheType.
 
 ***
 
-### `PUT things/{Jid}/{NodeId}/{SourceId}/{CacheType}`
-Update thing properties.
+### Update Thing
+
+```
+PUT things/{Jid}/{NodeId}/{SourceId}/{CacheType}`
+```
+
+#### Description
+Get a thing that belongs to the account.
 
 #### URL Parameters
 Name|Type|Required|Description
@@ -821,7 +977,12 @@ CacheType|string|Optional|Thing CacheType.
 
 ***
 
-### `DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}/cache`
+### Clear Cache
+
+```
+DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}/cache
+```
+
 Clear the cache in a Thing.
 
 #### URL Parameters
@@ -1067,6 +1228,7 @@ This object represents a single account event that is raised for any of the Thin
 |reference |any|The reference object is of type [NewNodeToRead](#newNodeToRead)|
 |reference2 |any|The reference object is of type [NewNodeToControl](#newNodeToControl)|
 
+
 ### AccountEvents
 
 This object holds information about multiple account events that has occurred for Things owned by the current Account. Events caused by `friendRequests` and `claim` events are grouped together. Events caused by "new" read or control requests are grouped by the requesting party  ``jidRequests``, ``serviceRequests``, ``deviceRequests`` and ``userRequests``.
@@ -1291,10 +1453,10 @@ This enumeration is used in the [AccountEvent](#accountevent) data structure to 
 
 This enumeration is used in the [TagStub](#tagstub) data structure to describe the type of tag that is represented in the [TagStub](#tagstub) `Value` field.
 
-|Enum Value|Description
+|Enum Value|Description|
 |:---|:---|
-|String|The Tag represents a string value.
-|Numerical|The Tag represents a numerical value.
+|String|The Tag represents a string value.|
+|Numerical|The Tag represents a numerical value.|
 
 ### ControlRuleType
 
@@ -1329,3 +1491,4 @@ This enumeration is used in the [ReadRuleStub](#readrulestub) data structure to 
 [XEP-0324 Internet of Things - Provisioning]: <https://xmpp.org/extensions/xep-0324.html>
 
 [XEP-0326 Internet of Things - Concentrators]: <https://xmpp.org/extensions/xep-0326.html>
+
