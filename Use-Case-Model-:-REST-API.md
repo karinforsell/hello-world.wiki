@@ -196,12 +196,6 @@ Resource URI|Description
 
 > Do we need the last resource "Add friend for Thing"? Isn't it enogh with "Add friend rule for Thing" 
 > 
-### Token
-
-Resource URI|Description
-:---|:---
-[POST token](#post-token)|Update token for account
-
 
 ## Resources
 
@@ -219,8 +213,8 @@ No Path or Query Parameters.
 
 #### Responses
 
-|Code|Status|Description|Body
-|:---|:---|:---|
+|Code|Status|Description|Body|
+|:---|:---|:---|:---|
 |200| OK|Success|[AccountStub](#accountstub)|
 
 ***
@@ -241,8 +235,8 @@ NewAccount|[AccountStub](#accountstub)|Query|Yes|The Account properties.
 
 #### Responses
 
-|Code|Status|Description|Body
-|:---|:---|:---|
+|Code|Status|Description|Body|
+|:---|:---|:---|:---|
 |202| Accepted|Success|No content|
 
 ***
@@ -266,8 +260,8 @@ UpdatedAccount|[AccountStub](#AccountStub)|Query|Yes|New account properties.
 
 #### Responses
 
-|Code|Status|Description|Body
-|:---|:---|:---|
+|Code|Status|Description|Body|
+|:---|:---|:---|:---|
 |202| Accepted|Success|No content|
 
 ***
@@ -330,8 +324,8 @@ Action|string|Path|Yes|Action to perform on the friendship request event. **Vali
 
 #### Responses
 
-|Code|Status|Description|Body
-|:---|:---|:---|
+|Code|Status|Description|Body|
+|:---|:---|:---|:---|
 |202| Accepted|Success|No-Content|
 
 
@@ -356,8 +350,8 @@ Accept|Path|boolean|Yes|If invalid certificates should be accepted or not.**Vali
 
 #### Responses
 
-|Code|Status|Description|Body
-|:---|:---|:---|
+|Code|Status|Description|Body|
+|:---|:---|:---|:---|
 |202| Accepted|Success|No-Content|
 
 ***
@@ -379,8 +373,8 @@ Name|Type|Style|Required|Description
 
 #### Responses
 
-|Code|Status|Description|Body
-|:---|:---|:---|
+|Code|Status|Description|Body|
+|:---|:---|:---|:---|
 |202| Accepted|Success|No Content|
 
 ***
@@ -403,8 +397,8 @@ TokenId|number|Query|Yes|TokenId for certificate based actions.
 
 #### Responses
 
-|Code|Status|Description|Body
-|:---|:---|:---|
+|Code|Status|Description|Body|
+|:---|:---|:---|:---|
 |202| Accepted|Success|No Content|
 
 ***
@@ -425,7 +419,7 @@ No Path or Query Parameters.
 
 #### Responses
 
-|Code|Status|Description|Body
+|Code|Status|Description|Body|
 |:---|:---|:---|:---|
 |200| OK|Success|[AccountEvent](#accountevent)[]|
 
@@ -450,8 +444,8 @@ Jid|string|Path|Yes|Reader Jid.
 
 #### Responses
 
-|Code|Status|Description|Body
-|:---|:---|:---|
+|Code|Status|Description|Body|
+|:---|:---|:---|:---|
 |202| Accepted|Success|No Content|
 
 ***
@@ -475,8 +469,8 @@ TokenId|number|Path|Required|TokenId for certificate based actions.
 
 #### Responses
 
-|Code|Status|Description|Body
-|:---|:---|:---|
+|Code|Status|Description|Body|
+|:---|:---|:---|:---|
 |202| Accepted|Success|No Content|
 
 ***
@@ -512,8 +506,8 @@ No parameters.
 
 #### Responses
 
-|Code|Status|Description|Body
-|:---|:---|:---|
+|Code|Status|Description|Body|
+|:---|:---|:---|:---|
 |200| Accepted|Success|[Device](#device)|
 
 
@@ -535,8 +529,8 @@ DeviceId|number|Path|Required|The device jid.
 
 #### Responses
 
-|Code|Status|Description|Body
-|:---|:---|:---|
+|Code|Status|Description|Body|
+|:---|:---|:---|:---|
 |202| Accepted|Success|No content|
 
 ***
@@ -571,8 +565,8 @@ Blocked|boolean|Path|Yes|If the device should be blocked or not.
 
 #### Responses
 
-|Code|Status|Result|Body
-|:---|:---|:---|
+|Code|Status|Description|Body|
+|:---|:---|:---|:---|
 |202| Accepted|Success|No content|
 |404| Not Found|Error| No content
 
@@ -596,8 +590,8 @@ ThingIds|number[]|Query|No|The device can control these things.
 
 #### Responses
 
-|Code|Status|Result|Body
-|:---|:---|:---|
+|Code|Status|Description|Body|
+|:---|:---|:---|:---|
 |202| Accepted|Success|No content|
 |404| Not Found|Error| No content
 
@@ -621,8 +615,8 @@ ThingIds|number[]|Query|No|The device can read these things.
 
 #### Responses
 
-|Code|Status|Result|Body
-|:---|:---|:---|
+|Code|Status|Description|Body|
+|:---|:---|:---|:---|
 |202| Accepted|Success|No content|
 |404| Not Found|Error| No content
 
@@ -931,8 +925,8 @@ No URL Parameters.
 
 #### Responses
 
-|Code|Status|Description|Body
-|:---|:---|:---|
+|Code|Status|Description|Body|
+|:---|:---|:---|:---|
 |200| Accepted|Success|[Thing](#thing)[]|
 
 ***
