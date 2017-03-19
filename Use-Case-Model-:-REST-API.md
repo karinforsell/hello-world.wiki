@@ -6,15 +6,16 @@ The Thing Owner REST API defines an API to perform actions on behalf of a Thing 
 
 ## Authentication
 
-IIn order to make API calls against the Thing Owner REST API one must specify a token in the HTTP ``Authorization`` header using the ``Bearer`` authentication scheme, e.g.
+In order to make API calls against the Thing Owner REST API one must specify a token in the HTTP ``Authorization`` header using the ``Bearer`` authentication scheme, e.g.
 
 |Request|Header|
 |:---|:---|
 |``GET <serverUrl>/api/v1.0/exchange/accounts`` | ``Authorization: Bearer <token>``|
 
-There is however two exceptions: when creating new accounts and when resetting the passowrd, one must not add
-
 There are two methods in order to access a token to be used in API calls: [email and password](#using-email-and-password) or [TeliaEID](#using-teliaeid).
+
+> **Note:**
+> When [adding new account](#add-account), and when [resetting the password](#send-password-request-mail), one must not specify the HTTP header ``Authorization: Bearer <token>``. 
 
 ### Request an access token using email and password
 
@@ -52,8 +53,6 @@ Resource URI|Resource Name
 [PUT accounts](#update-current-account)|Update current account.
 [POST accounts/{UserId}/passwordresetmail](#send-password-reset-mail)|Send password reset mail
 
-> **Note**:
-> When adding new account, and when resetting the password, one must not specify the HTTP header ``Authorization: Bearer <token>``. 
 
 ### Account Events
 
