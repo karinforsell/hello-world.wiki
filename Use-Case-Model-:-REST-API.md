@@ -77,11 +77,11 @@ Resource URI|Resource Name
 [GET accountevents](#get-all-account-events)|Gets all account events
 [GET accountevents/old](#get-all-account-events-ungrouped)|Gets all account events ungrouped
 [PUT accountevents/acknowledge](#put-acknowlede-account-events)|Acknowledge account events
-[PUT accountevents/{EventId}/friendships/{Action}](#put-accounteventseventidfriendshipsaction)|Allow or deny friendships 
-[PUT accountevents/{EventId}/invalidcertificates/{Accept}](#put-accounteventseventidinvalidcertificatesaccept)|Allow or deny invalid certificates
-[PUT accountevents/readerrules/{Jid}/{Action}](#perform-action-for-reader-request)|Perform action for external reader request|
-[PUT accountevents/devicerules/{TokenId}/{Action}](#perform-action-for-service-request)|Perform action for external device request
-[PUT accountevents/servicerules/{TokenId}/{Action}](#perform-action-for-service-request)|Perform action for external service request|
+[PUT accountevents/{EventId}/friendships/{Action}](#put-accounteventseventidfriendshipsaction)|Take action on account event with friendship 
+[PUT accountevents/{EventId}/invalidcertificates/{Accept}](#put-accounteventseventidinvalidcertificatesaccept)|Take action on account event with invalid certificates
+[PUT accountevents/readerrules/{Jid}/{Action}](#perform-action-for-reader-request)|Take action on  account events for external reader|
+[PUT accountevents/devicerules/{TokenId}/{Action}](#perform-action-for-service-request)|Take action on account events for external device
+[PUT accountevents/servicerules/{TokenId}/{Action}](#perform-action-for-service-request)|Take action on account events for external service
 
 ### Ownership
 Resource URI|Description
@@ -219,7 +219,7 @@ No Path or Query Parameters.
 
 ***
 
-### Add new account
+### Add account
 
 ```
 POST accounts
@@ -282,7 +282,7 @@ UserId|string|Path|Yes|User ID of the account
 
 ***
 
-### Gets all account events
+### Get all account events
 
 ```
 GET /accountevents
@@ -303,7 +303,52 @@ No Path or Query Parameters.
 
 ***
 
-### Update rule for friendship
+### Get all account events (ungrouped)
+
+```
+GET accountevents/old
+```
+
+> TODO Change name to ungrouped?
+> 
+#### Description
+Gets and array of [AccountEvent](#accountevent) containing all account events for the account.
+
+#### Request Parameters
+No Path or Query Parameters.
+
+#### Responses
+
+|Code|Status|Description|Body|
+|:---|:---|:---|:---|
+|200| OK|Success|[AccountEvent](#accountevent)[]|
+
+***
+
+### Acknowledge account events
+
+```
+PUT accountevents/acknowledge
+```
+
+#### Description
+Acknowledge a number of account events without any action.
+
+#### Request Parameters
+
+Name|Type|Style|Required|Description
+:---|:---|:---|:---|:---
+``EventIds``|number[]|Query|Yes|The DB Object ID:s for the [AccountEvent](AccountEvent) to acknowledge.
+
+#### Responses
+
+|Code|Status|Description|Body|
+|:---|:---|:---|:---|
+|202| Accepted|Success|No Content|
+
+***
+
+### Take action on account event for friendship
 
 ```
 PUT accountevents/{EventId}/friendships/{Action}
@@ -331,7 +376,7 @@ Action|string|Path|Yes|Action to perform on the friendship request event. **Vali
 
 ***
 
-### Update rule for invalid certificates
+### Take action on account event for invalid certificate
 
 ```
 PUT accountevents/{EventId}/invalidcertificates/{Accept}
@@ -356,29 +401,7 @@ Accept|Path|boolean|Yes|If invalid certificates should be accepted or not.**Vali
 
 ***
 
-### Acknowledge account events
-
-```
-PUT accountevents/acknowledge
-```
-
-#### Description
-Acknowledge a number of account events without any action.
-
-#### Request Parameters
-
-Name|Type|Style|Required|Description
-:---|:---|:---|:---|:---
-``EventIds``|number[]|Query|Yes|The DB Object ID:s for the [AccountEvent](AccountEvent) to acknowledge.
-
-#### Responses
-
-|Code|Status|Description|Body|
-|:---|:---|:---|:---|
-|202| Accepted|Success|No Content|
-
-***
-### Update device rules
+### Take action on account events for external device
 
 ```
 PUT accountevents/devicerules/{TokenId}/{Action}
@@ -403,29 +426,7 @@ TokenId|number|Query|Yes|TokenId for certificate based actions.
 
 ***
 
-### Get ungrouped account events
-
-```
-GET accountevents/old
-```
-
-> TODO Change name to ungrouped?
-> 
-#### Description
-Gets and array of [AccountEvent](#accountevent) containing all account events for the account.
-
-#### Request Parameters
-No Path or Query Parameters.
-
-#### Responses
-
-|Code|Status|Description|Body|
-|:---|:---|:---|:---|
-|200| OK|Success|[AccountEvent](#accountevent)[]|
-
-***
-
-### Update reader (JID) rules
+### Take action on account events for external reader
 
 ```
 PUT accountevents/readerrules/{Jid}/{Action}
@@ -450,7 +451,7 @@ Jid|string|Path|Yes|Reader Jid.
 
 ***
 
-### Update service rules
+### Take action on account events for external service
 
 ```
 PUT accountevents/servicerules/{TokenId}/{Action}
@@ -492,6 +493,94 @@ Tags|[TagStub](#tagstub)[]|Query|Yes|The meta tags needed to claim the thing.
 
 ***
 
+***
+### Get all external readers
+```
+GET readers
+```
+#### Description
+Get all external readers (identified by JID) that have read or control rules defined for any of your Things. 
+
+#### Request Parameters
+No Path or Query Parameters.
+
+***
+
+### Get external reader
+
+```
+GET readers/{Jid}
+```
+#### Description
+Get all external readers (identified by JID) that have read or control rules defined for any of your Things. 
+
+#### Request Parameters
+Name|Type|Style|Required|Description
+:---|:---|:---|:---
+Jid|string|Path|Yes|The reader Jid.
+
+***
+
+### Delete external reader
+
+```
+DELETE readers/{Jid}
+```
+
+#### Description
+Delete an external reader that have read or control rules defined for any of your Things. This will also delete all rules that are defined for this externalreader.
+
+####Request Parameters
+Name|Type|Style|Required|Description
+:---|:---|:---|:---|:---
+Jid|string|Path|Yes|The JID (XMPP Address) of the external reader.
+
+***
+###  Update block rules for external reader
+
+```
+PUT readers/{Jid}/blocked/{Blocked}
+```
+
+#### Description
+Set if a reader should be blocked or not.
+
+#### Request Parameters
+Name|Type|Style|Required|Description
+:---|:---|:---|:---|:---
+Jid|string|Required|The reader jid.
+Blocked|boolean|Required|If the reader should be blocked or not.
+
+***
+### Update control rules for external reader
+```
+PUT readers/{Jid}/controlrules/{Action}
+```
+Set control rules for things in a reader.
+
+#### Request Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Jid|string|Required|The reader jid.
+Action|string|Required|The control rules action to take.
+ThingIds|number[]|Optional|The reader can control these things.
+
+***
+### Update read rules for external reader
+```
+PUT readers/{Jid}/readrules/{Action}
+```
+Set read rules for things in a reader.
+
+#### Request Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+Jid|string|Required|The Service id.
+Action|string|Required|The read rules action to take.
+ThingIds|number[]|Optional|The reader can read these things.
+
+***
+
 ### Get external devices
 
 ```
@@ -510,6 +599,19 @@ No parameters.
 |:---|:---|:---|:---|
 |200| Accepted|Success|[Device](#device)|
 
+
+***
+
+### Get external device 
+
+```
+GET devices/{DeviceId}
+```
+
+#### Request Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+DeviceId|number|Required|The device Jid.
 
 ***
 
@@ -532,19 +634,6 @@ DeviceId|number|Path|Yes|The device jid.
 |Code|Status|Description|Body|
 |:---|:---|:---|:---|
 |202| Accepted|Success|No content|
-
-***
-
-### Get external device 
-
-```
-GET devices/{DeviceId}
-```
-
-#### Request Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
-DeviceId|number|Required|The device Jid.
 
 ***
 
@@ -620,91 +709,6 @@ ThingIds|number[]|Query|No|The device can read these things.
 |202| Accepted|Success|No content|
 |404| Not Found|Error| No content
 
-***
-#### Get all external readers
-```
-GET readers
-```
-#### Description
-Get all external readers (identified by JID) that have read or control rules defined for any of your Things. 
-
-#### Request Parameters
-No Path or Query Parameters.
-
-***
-
-#### Get external reader
-
-```
-GET readers/{Jid}
-```
-#### Description
-Get all external readers (identified by JID) that have read or control rules defined for any of your Things. 
-
-#### Request Parameters
-Name|Type|Style|Required|Description
-:---|:---|:---|:---
-Jid|string|Path|Yes|The reader Jid.
-
-***
-
-#### Delete external reader
-
-```
-DELETE readers/{Jid}
-```
-
-#### Description
-Delete an external reader that have read or control rules defined for any of your Things. This will also delete all rules that are defined for this externalreader.
-
-####Request Parameters
-Name|Type|Style|Required|Description
-:---|:---|:---|:---|:---
-Jid|string|Path|Yes|The JID (XMPP Address) of the external reader.
-
-***
-###  Update block rules for external reader
-
-```
-PUT readers/{Jid}/blocked/{Blocked}
-```
-
-#### Description
-Set if a reader should be blocked or not.
-
-#### Request Parameters
-Name|Type|Style|Required|Description
-:---|:---|:---|:---|:---
-Jid|string|Required|The reader jid.
-Blocked|boolean|Required|If the reader should be blocked or not.
-
-***
-### Update control rules for external reader
-```
-PUT readers/{Jid}/controlrules/{Action}
-```
-Set control rules for things in a reader.
-
-#### Request Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
-Jid|string|Required|The reader jid.
-Action|string|Required|The control rules action to take.
-ThingIds|number[]|Optional|The reader can control these things.
-
-***
-
-### `PUT readers/{Jid}/readrules/{Action}`
-Set read rules for things in a reader.
-
-#### Request Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
-Jid|string|Required|The Service id.
-Action|string|Required|The read rules action to take.
-ThingIds|number[]|Optional|The reader can read these things.
-
-***
 
 ### Get all external services
 
@@ -857,7 +861,13 @@ Model|string|Optional|The thing registred model.
 Version|number|Optional|The thing registred version.
 ****
 
-### `GET thingdetails/{Id}`
+### Get Thing details 2
+
+```
+GET thingdetails/{Id}
+```
+
+#### Description
 Get a thing that belongs to the account.
 
 #### Request Parameters
@@ -867,8 +877,10 @@ Id|number|Required|Thing object Id.
 
 ***
 
+#### Get Thing details 2
+
 ```
-### `GET thingdetails/{Jid}/{NodeId}/{SourceId}/{CacheType}`
+GET thingdetails/{Jid}/{NodeId}/{SourceId}/{CacheType}
 ```
 
 #### Description
@@ -884,7 +896,13 @@ CacheType|string|Path|No|Thing CacheType.
 
 ***
 
-### `GET thingreadout/{Jid}/{NodeId}/{SourceId}/{CacheType}`
+### Request Thing readout
+
+```
+GET thingreadout/{Jid}/{NodeId}/{SourceId}/{CacheType}
+```
+
+#### Description
 Read fields from a Thing.
 
 #### Request Parameters
@@ -1168,9 +1186,14 @@ Name|Type|Required|Description
 :---|:---|:---|:---
 
 ***
+### Get registration devices
 
-### `GET userinfos`
-Get a list of UserInfo for an account.
+```
+GET userinfos
+```
+
+#### Description
+Get a list of [UserInfo](#userinfostub) objects, representing all registration devices for the current account.
 
 #### Request Parameters
 Name|Type|Required|Description
@@ -1178,7 +1201,13 @@ Name|Type|Required|Description
 
 ***
 
-### `POST userinfos`
+### Add registration device
+
+```
+POST userinfos
+```
+
+#### Description
 Add a registration device to an account.
 
 #### Request Parameters
@@ -1186,19 +1215,27 @@ Name|Type|Required|Description
 :---|:---|:---|:---
 UserInfoStub|UserInfoStub|Required|User info to add.
 
-***
+### Validate registration device
+```
+POST userinfos/{Jid}/pin
+```
 
-### `DELETE userinfos/{Jid}`
-Update a registration device.
+#### Description
+Validate a registration device with a PIN code.
 
 #### Request Parameters
-Name|Type|Required|Description
+Name|Type|Style|Required|Description
 :---|:---|:---|:---
-Jid|string|Required|The Jid of the registration device.
+Jid|string|Path|Yes|The Jid of the registration device.
+Pin|number|Query|Yes|The PIN code to verify the device with.
 
 ***
 
-### `PUT userinfos/{Jid}`
+### Update registration device
+```
+PUT userinfos/{Jid}
+```
+#### Description
 Update a registration device.
 
 #### Request Parameters
@@ -1209,15 +1246,20 @@ Name|string|Required|The new name of the device.
 
 ***
 
-### `POST userinfos/{Jid}/pin`
-Validate a registration device with a PIN code.
+### Delete registration device
+
+```
+DELETE userinfos/{Jid}
+```
+#### Description
+Delete a registration device.
 
 #### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 Jid|string|Required|The Jid of the registration device.
-Pin|number|Required|The PIN code to verify the device with.
 
+***
 
 
 ## Object Definitions
@@ -1302,7 +1344,7 @@ loggedIn|boolean|If the account is currentky logged in
 
 ### ControlRules
 
-This object represents a set of control rules, which are grouped by [Extrenal Readers](#external-readers) (controllers), [External Services](#external-services), [External Devices](#external-devices), [Extrenal Readers](#external-readers) (controllers), External Users, Parameters and Certificate Exceptions.
+This object represents a set of control rules, which are grouped by [Extrenal Readers](#external-readers) (here controllers), [External Devices](#external-devices), [External Services](#external-services),  External Users, Parameters and Certificate Exceptions.
 
 Field|Type| Description
 :---|:---|:---
@@ -1344,18 +1386,25 @@ readRequests|[AccountEvent](#accountevent)[]| The read requests events that was 
 controlRequests|[AccountEvent](#accountevent)[]| The read requests events that was originated by the [Extrenal Reader](#external-readers) identified by the ``jid`` parameter.
 
 ### ReadRules
-
-This object represents the tree of read rules.
+This object represents a set of control rules, which are grouped by [Extrenal Readers](#external-readers), [External Devices](#external-devices), [External Services](#external-services),  External Users, Field Names, Field Types and Certificate Exceptions.
 
 Field|Type
 :---|:---
-byService|[ReadRuleStub[]](#readrulestub)|
-byDevice|[ReadRuleStub[]](#readrulestub)|
-byReader|[ReadRuleStub[]](#readrulestub)|
-byUser|[ReadRuleStub[]](#readrulestub)|
-byType|[ReadRuleStub[]](#readrulestub)|
-byField|[ReadRuleStub[]](#readrulestub)|
+byService|[ReadRuleStub[]](#readrulestub)|Read sub rules grouped by a specified [ExternalReaders](#extenal-readers)
+byDevice|[ReadRuleStub[]](#readrulestub)|Read sub rules grouped by a specified [External Device](#extenal-devices)
+byReader|[ReadRuleStub[]](#readrulestub)|Read sub rules grouped by a specified [External Service](#extenal-services)
+byUser|[ReadRuleStub[]](#readrulestub)|Read sub rules grouped by a specified [External User](#extenal-services)
+byType|[ReadRuleStub[]](#readrulestub)|Read sub rules grouped by a specified field name (#extenal-services)
+byField|[ReadRuleStub[]](#readrulestub)|Read sub rules grouped by a specified field type(#extenal-services)
 certificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)|
+Field|Type| Description
+:---|:---|:---
+byService|[ControlRuleStub[]](#controlrulestub)| Control sub rules grouped by a specified [External Service](#extenal-services)
+byDevice|[ControlRuleStub[]](#controlrulestub) |Control sub rules grouped by a specified [External Device](#extenal-devices)
+byController|[ControlRuleStub[]](#controlrulestub)|Control sub rules grouped by a specified [External Reader](#extenal-readers)
+byUser|[ControlRuleStub[]](#controlrulestub)|Control sub rules grouped by a specified [External User](#extenal-services)
+byParameter|[ControlRuleStub[]](#controlrulestub)|Control sub rules grouped by a specified control parameter.
+certificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)|Control sub rules grouped by a specified [External Reader](#extenal-readers)
 
 ### ReadRuleStub
 
@@ -1535,4 +1584,5 @@ This enumeration is used in the [ReadRuleStub](#readrulestub) data structure to 
 [XEP-0324 Internet of Things - Provisioning]: <https://xmpp.org/extensions/xep-0324.html>
 
 [XEP-0326 Internet of Things - Concentrators]: <https://xmpp.org/extensions/xep-0326.html>
+
 
