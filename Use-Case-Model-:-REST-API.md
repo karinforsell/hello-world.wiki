@@ -1174,16 +1174,7 @@ TagName|string|Required|
 TagValue|string|Required|
 NodeId|string|Optional|Thing Node Id..
 SourceId|string|Optional|Thing Source Id.
-CacheType|string|Optional|Thing CacheType.
-
-***
-
-### `POST token`
-Update a token for an account.
-
-#### Request Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
+CacheType|string|Optional|Thing CacheType
 
 ***
 ### Get registration devices
@@ -1260,6 +1251,14 @@ Name|Type|Required|Description
 Jid|string|Required|The Jid of the registration device.
 
 ***
+
+
+### `POST token`
+Update a token for an account.
+
+#### Request Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
 
 
 ## Object Definitions
@@ -1397,14 +1396,6 @@ byUser|[ReadRuleStub[]](#readrulestub)|Read sub rules grouped by a specified [Ex
 byType|[ReadRuleStub[]](#readrulestub)|Read sub rules grouped by a specified field name (#extenal-services)
 byField|[ReadRuleStub[]](#readrulestub)|Read sub rules grouped by a specified field type(#extenal-services)
 certificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)|
-Field|Type| Description
-:---|:---|:---
-byService|[ControlRuleStub[]](#controlrulestub)| Control sub rules grouped by a specified [External Service](#extenal-services)
-byDevice|[ControlRuleStub[]](#controlrulestub) |Control sub rules grouped by a specified [External Device](#extenal-devices)
-byController|[ControlRuleStub[]](#controlrulestub)|Control sub rules grouped by a specified [External Reader](#extenal-readers)
-byUser|[ControlRuleStub[]](#controlrulestub)|Control sub rules grouped by a specified [External User](#extenal-services)
-byParameter|[ControlRuleStub[]](#controlrulestub)|Control sub rules grouped by a specified control parameter.
-certificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)|Control sub rules grouped by a specified [External Reader](#extenal-readers)
 
 ### ReadRuleStub
 
@@ -1503,12 +1494,12 @@ readRequests|[AccountEvent](#accountevent)[]| Read request events from a exteral
 
 ### UserInfoStub
 
-This object holds information for a [registration unit](#registration-units). A registration unit is like a Thing Owner XMPP representative (identified by its JID) and will allow the owner to access and control access rights for all Things that are claimed by this JID. 
+This object holds information for a [registration device](#registration-devices). A registration device is like a Thing Owner XMPP representative (identified by its JID) and will allow the owner to access and control access rights for all Things that are claimed by this JID. 
 
 Field|Type|Description
 :---|:---|:--
-jid|string|The JID of the registration unit.
-name|string|The Name of the registration unit, given by the user, to be displayed in user interfaces.
+jid|string|The JID of the registration device.
+name|string|The Name of the registration device, given by the user, to be displayed in user interfaces.
 
 
 ## Enumerations
