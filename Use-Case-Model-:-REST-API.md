@@ -462,8 +462,8 @@ Perform an action for a service request.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---
-Action|string|Path|Required|The service rules action to take.
-TokenId|number|Path|Required|TokenId for certificate based actions.
+Action|string|Path|Yes|The service rules action to take.
+TokenId|number|Path|Yes|TokenId for certificate based actions.
 
 > TODO Action string to Enumeration?
 
@@ -525,7 +525,7 @@ Delete a device that belong to the account.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:--|:---|:---
-DeviceId|number|Path|Required|The device jid.
+DeviceId|number|Path|Yes|The device jid.
 
 #### Responses
 
@@ -582,7 +582,7 @@ PUT devices/{DeviceId}/controlrules/{Action}
 Set control rules for things in a device.
 
 #### Request Parameters
-Name|Schema|Type|Required|Description
+Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
 DeviceId|number|Path|Yes|The device id.
 Action|string|Path|Yes|The control rules action to take.
@@ -607,7 +607,7 @@ PUT devices/{DeviceId}/readrules/{Action}
 Set read rules for things in a device.
 
 #### Request Parameters
-Name|Schema|Type|Required|Description
+Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
 DeviceId|number|Path|Yes|The Service id.
 Action|string|Path|Yes|The read rules action to take.
@@ -642,7 +642,7 @@ GET readers/{Jid}
 Get all external readers (identified by JID) that have read or control rules defined for any of your Things. 
 
 #### Request Parameters
-Name|Schema|Type|Required|Description
+Name|Type|Style|Required|Description
 :---|:---|:---|:---
 Jid|string|Path|Yes|The reader Jid.
 
@@ -658,7 +658,7 @@ DELETE readers/{Jid}
 Delete an external reader that have read or control rules defined for any of your Things. This will also delete all rules that are defined for this externalreader.
 
 ####Request Parameters
-Name|Schema|Type|Required|Description
+Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
 Jid|string|Path|Yes|The JID (XMPP Address) of the external reader.
 
@@ -673,7 +673,7 @@ PUT readers/{Jid}/blocked/{Blocked}
 Set if a reader should be blocked or not.
 
 #### Request Parameters
-Name|Schema|Type|Required|Description
+Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
 Jid|string|Required|The reader jid.
 Blocked|boolean|Required|If the reader should be blocked or not.
@@ -685,7 +685,7 @@ PUT readers/{Jid}/controlrules/{Action}
 ```
 Set control rules for things in a reader.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 Jid|string|Required|The reader jid.
@@ -697,7 +697,7 @@ ThingIds|number[]|Optional|The reader can control these things.
 ### `PUT readers/{Jid}/readrules/{Action}`
 Set read rules for things in a reader.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 Jid|string|Required|The Service id.
@@ -729,7 +729,7 @@ GET services/{ServiceId}
 #### Description
 Get an external service that has read or control rules defined for any of your Things. 
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 ServiceId|number|Required|The DB Object Id for the external service.
@@ -748,9 +748,9 @@ DELETE services/{ServiceId}
 Delete an external service that have read or control rules defined for any of your Things. This will also delete all rules that are defined for this external service.
 
 #### Request Parameters
-Name|Schema|Type|Required|Description
+Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-ServiceId|number|Path|Required|The DB Object Id for the external service.
+ServiceId|number|Path|Yes|The DB Object Id for the external service.
 
 > TODO check Service Id description
 
@@ -759,7 +759,7 @@ ServiceId|number|Path|Required|The DB Object Id for the external service.
 ### `PUT services/{ServiceId}/blocked/{Blocked}`
 Set if a service should be blocked or not.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 ServiceId|number|Required|The Service id.
@@ -770,7 +770,7 @@ Blocked|boolean|Required|If the service should be blocked or not.
 ### `PUT services/{ServiceId}/controlrules/{Action}/{UserId?}`
 Set control rules for things in a service.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 ServiceId|number|Required|The Service id.
@@ -800,7 +800,7 @@ ThingIds|number[]|No|The reader can read these things.
 
 ### `GET TaskResults/{Key}`
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 Key|number|Required|
@@ -809,7 +809,7 @@ Key|number|Required|
 
 ### `DELETE Tasks/{Key}`
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 Key|number|Required|
@@ -818,7 +818,7 @@ Key|number|Required|
 
 ### `GET Tasks/{Key}`
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 Key|number|Required|
@@ -827,7 +827,7 @@ Key|number|Required|
 
 ### `POST test/accountevents`
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 
@@ -836,7 +836,7 @@ Name|Type|Required|Description
 ### `DELETE test/websocketmessage/{Message}`
 Remove a thing.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 Message|string|Required|
@@ -847,7 +847,7 @@ Message|string|Required|
 ### `POST mine`
 Claim ownership of a thing.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 SerialNumber|string|Optional|The thing registred serial number.
@@ -860,7 +860,7 @@ Version|number|Optional|The thing registred version.
 ### `GET thingdetails/{Id}`
 Get a thing that belongs to the account.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 Id|number|Required|Thing object Id.
@@ -875,7 +875,7 @@ Id|number|Required|Thing object Id.
 Get a thing that belongs to the account.
 
 #### Request Parameters
-Name|Schema|Type|Required|Description
+Name|Type|Style|Required|Description
 :---|:---:---||:---|:---
 Jid|string|Path|Yes|The thing Jid to get.
 NodeId|string|Path|No|The Node ID of the Thing if the Thing is behind a concentrator.
@@ -887,7 +887,7 @@ CacheType|string|Path|No|Thing CacheType.
 ### `GET thingreadout/{Jid}/{NodeId}/{SourceId}/{CacheType}`
 Read fields from a Thing.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 Jid|string|Required|The thing Jid to read fields from.
@@ -921,7 +921,7 @@ GET things
 Get all Things that belong to the account.
 
 #### Request Parameters
-No URL Parameters.
+No Request Parameters.
 
 #### Responses
 
@@ -941,7 +941,7 @@ POST things/{Jid}
 Register a thing (debug).
 
 #### Request Parameters
-Name|Schema|Type|Required|Description
+Name|Type|Style|Required|Description
 :---|:---|:---|:---
 Jid|string|Path|Yes|The thing Jid to register.
 SerialNumber|string|Query|Yes|The thing registred serial number.
@@ -955,14 +955,14 @@ Version|number|Query|No|The thing registred version.
 ### `DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}`
 Disown a thing.
 
-#### URL Parameters
-Name|Schema|Type|Required|Description
+#### Request Parameters
+Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Required|The thing Jid to disown.
-NodeId|string|Path|Optional|Thing Node Id.
-SourceId|string|Path|Optional|Thing Source Id.
-CacheType|string|Path|Optional|Thing CacheType.
-Force|boolean|Query|Optional|Force disown even if the Thing is offline.
+Jid|string|Path|Yes|The thing Jid to disown.
+NodeId|string|Path|No|Thing Node Id.
+SourceId|string|Path|No|Thing Source Id.
+CacheType|string|Path|No|Thing CacheType.
+Force|boolean|Query|No|Force disown even if the Thing is offline.
 
 ***
 
@@ -976,7 +976,7 @@ GET things/{Jid}/{NodeId}/{SourceId}/{CacheType}
 
 Get a thing that belongs to the account.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 Jid|string|Required|The thing Jid to get.
@@ -995,7 +995,7 @@ PUT things/{Jid}/{NodeId}/{SourceId}/{CacheType}`
 #### Description
 Get a thing that belongs to the account.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 Jid|string|Required|The thing Jid to update properties on.
@@ -1014,7 +1014,7 @@ DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}/cache
 
 Clear the cache in a Thing.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 Jid|string|Required|The thing Jid to get friends from.
@@ -1027,7 +1027,7 @@ CacheType|string|Optional|Thing CacheType.
 ### `DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}/rules`
 Reset all freindships, readout rules and config rules for a thing.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 Jid|string|Required|The thing Jid to get friends from.
@@ -1040,7 +1040,7 @@ CacheType|string|Optional|Thing CacheType.
 ### `DELETE things/{Jid}/debug`
 Remove a thing.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 Jid|string|Required|The thing Jid to unregister.
@@ -1050,7 +1050,7 @@ Jid|string|Required|The thing Jid to unregister.
 ### `GET things/{Jid}/friends`
 Get all friends that belongs to the thing.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 Jid|string|Required|The thing Jid to get friends from.
@@ -1060,7 +1060,7 @@ Jid|string|Required|The thing Jid to get friends from.
 ### `POST things/{Jid}/friends`
 Add a friend rule to a Thing.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 Jid|string|Required|The thing Jid to add a friend to.
@@ -1071,7 +1071,7 @@ ApplicantJid|string|Required|The applicant Jid to add.
 ### `DELETE things/{Jid}/friends/{ApplicantJid}`
 Delete a friend rule from a thing.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 Jid|string|Required|The thing Jid to remove.
@@ -1082,7 +1082,7 @@ ApplicantJid|string|Required|The applicant Jid to remove.
 ### `GET things/{Jid}/friends/{ApplicantJid}`
 Get a friend that belongs to the thing.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 Jid|string|Required|The thing Jid to get a friend from.
@@ -1093,7 +1093,7 @@ ApplicantJid|string|Required|The applicant Jid to add.
 ### `PUT things/{Jid}/friends/{ApplicantJid}`
 Set friend status.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 Jid|string|Required|The thing Jid to set status on.
@@ -1105,7 +1105,7 @@ Status|boolean|Required|If friend reguest should be allowed or denied.
 ### `GET things/{Jid}/online`
 Gets if a thing is online or not.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 Jid|string|Required|The thing Jid to check online status on.
@@ -1115,7 +1115,7 @@ Jid|string|Required|The thing Jid to check online status on.
 ### `POST things/{Jid}/unregister`
 Unregister a thing (debug).
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 Jid|string|Required|The thing Jid to unregister.
@@ -1125,7 +1125,7 @@ Jid|string|Required|The thing Jid to unregister.
 ### `PUT things/{ThingId}/controlrules`
 Set the thing read rules.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 ThingId|number|Required|The thing id.
@@ -1136,7 +1136,7 @@ ControlRules|ControlRules|Required|Thing Source Id.
 ### `PUT things/{ThingId}/readrules`
 Set the thing read rules.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 ThingId|number|Required|The thing id.
@@ -1147,7 +1147,7 @@ ReadRules|ReadRules|Required|Thing Source Id.
 ### `POST things/tags/{Jid}/{NodeId}/{SourceId}/{CacheType}/{TagType}/{TagName}/{TagValue}`
 Disown a thing.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 Jid|string|Required|The thing Jid to disown.
@@ -1163,7 +1163,7 @@ CacheType|string|Optional|Thing CacheType.
 ### `POST token`
 Update a token for an account.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 
@@ -1172,7 +1172,7 @@ Name|Type|Required|Description
 ### `GET userinfos`
 Get a list of UserInfo for an account.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 
@@ -1181,7 +1181,7 @@ Name|Type|Required|Description
 ### `POST userinfos`
 Add a registration device to an account.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 UserInfoStub|UserInfoStub|Required|User info to add.
@@ -1191,7 +1191,7 @@ UserInfoStub|UserInfoStub|Required|User info to add.
 ### `DELETE userinfos/{Jid}`
 Update a registration device.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 Jid|string|Required|The Jid of the registration device.
@@ -1201,7 +1201,7 @@ Jid|string|Required|The Jid of the registration device.
 ### `PUT userinfos/{Jid}`
 Update a registration device.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 Jid|string|Required|The Jid of the registration device.
@@ -1212,7 +1212,7 @@ Name|string|Required|The new name of the device.
 ### `POST userinfos/{Jid}/pin`
 Validate a registration device with a PIN code.
 
-#### URL Parameters
+#### Request Parameters
 Name|Type|Required|Description
 :---|:---|:---|:---
 Jid|string|Required|The Jid of the registration device.
