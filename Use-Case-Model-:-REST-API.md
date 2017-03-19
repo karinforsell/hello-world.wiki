@@ -1,16 +1,22 @@
 [toc]
 
-# Device Owner REST API
+# Thing Owner REST API
+
+The Thing Owner REST API defines an API to perform actions on behalf of a Thing owner account. Typical actions concern to take ownership of Things, take actions on how to handle "new" requests from external parties trying to communicate, read or control any of the owned Things, and configure rules on different levels, that determine which external party that can do what with the Things that belongs to the Thing Owner.
 
 ## Authentication
 
-There are possible login methods in order to access the REST API:
-- [Using Email and Password](#using-email-and-password)
-- [Using TeliaEID](#using-teliaeid)
+IIn order to make API calls against the Thing Owner REST API one must specify a token in the HTTP ``Authorization`` header using the ``Bearer`` authentication scheme, e.g.
 
-### Using Email and password
+|Request|Header|
+|:---|:---|
+|``GET <serverUrl>/api/v1.0/exchange/accounts`` | ``Authorization: Bearer <token>``|
 
-#### Request an access token
+There is however two exceptions: when creating new accounts and when resetting the passowrd, one must not add
+
+There are two methods in order to access a token to be used in API calls: [email and password](#using-email-and-password) or [TeliaEID](#using-teliaeid).
+
+### Request an access token using email and password
 
 The client first requests a JSON Web Token at using Basic Authentication. When using Basic Authentication, the credentials are submitted as a base64 encoded version of a string created as ``<email>:<password>``.
 
@@ -26,16 +32,8 @@ The server validates the credentials, and if the credentials are valid the serve
 
 The client then saved the token in local storage, to use is subsequent requests (as long as the token is not expired).
 
-#### Make API calls using the access token
 
-The client uses the token is subsequent requests by using Bearer Authentication scheme, e.g.
-
-|Request|Authorization Header|
-|:---|:---|
-|``GET <serverUrl>/api/v1.0/exchange/accounts`` | ``Bearer <token>``|
-
-
-### Login using TeliaEID
+### Request an access token using TeliaEID
 
 // TODO
 
@@ -43,10 +41,9 @@ The client uses the token is subsequent requests by using Bearer Authentication 
 
 ## Summary of Resources
 
-
 ### Accounts
 
-The Accounts resource provides an API to access Thing Owner accounts. 
+The Accounts resource provides an API to manage Thing owner Accounts. The Accounts resource lets you view and update the current account, and  to add a new account.
 
 Resource URI|Resource Name
 :---|:---
@@ -55,12 +52,15 @@ Resource URI|Resource Name
 [PUT accounts](#update-current-account)|Update current account.
 [POST accounts/{UserId}/passwordresetmail](#send-password-reset-mail)|Send password reset mail
 
+> **Note**:
+> When adding new account, and when resetting the password, one must not specify the HTTP header ``Authorization: Bearer <token>``. 
+
 ### Account Events
 
-Account event objects are created in the server when a Thing is claimed, and when the server receives a "new" ``<isfriend>``, ``<canRead>`` or ``<canControl>`` request from the Thing, intitiated by a requesting party that can be identified by its :
+Account event objects are created in the server when a Thing is claimed, and when the server receives a "new" ``<isfriend>``, ``<canRead>`` or ``<canControl>`` request from the Thing, intitiated by a requesting external party that can be identified by its :
 
-- **JID** (in this case the requster is called a **Reader**), and (optionally) a 
-- **Token** (if the requsting party is a **Service**, **Device** and/or **User**).
+- **JID** (in this case the requster is called a [External Reader](#external-readers), and (optionally) a 
+- **Token** (if the requsting party is a [Extrenal Devices](#external-devices), [Extrenal Services](#external-services) or [Extrenal Users](#external-services))
 
 There are 6 different account event types that can be raised (see ``eventType`` field in the [AccountEvent](#accountevent) object):
 
@@ -80,68 +80,68 @@ Resource URI|Resource Name
 [PUT accountevents/acknowledge](#put-acknowlede-account-events)|Acknowledge account events
 [PUT accountevents/{EventId}/friendships/{Action}](#put-accounteventseventidfriendshipsaction)|Allow or deny friendships 
 [PUT accountevents/{EventId}/invalidcertificates/{Accept}](#put-accounteventseventidinvalidcertificatesaccept)|Allow or deny invalid certificates
-[PUT accountevents/devicerules/{TokenId}/{Action}](#perform-action-for-service-request)|Perform action for external device request
 [PUT accountevents/readerrules/{Jid}/{Action}](#perform-action-for-reader-request)|Perform action for external reader request|
+[PUT accountevents/devicerules/{TokenId}/{Action}](#perform-action-for-service-request)|Perform action for external device request
 [PUT accountevents/servicerules/{TokenId}/{Action}](#perform-action-for-service-request)|Perform action for external service request|
 
 ### Ownership
 Resource URI|Description
 :---|:---
-[POST claim/{AddUserInfo?}](#post-claimadduserinfo)|Claim ownership of a thing.
-[POST mine](#post-mine)|Claim ownership of a thing.
-[DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#delete-thingsjidnodeidsourceidcachetype)|Disown a thing.
+[POST claim/{AddUserInfo?}](#post-claimadduserinfo)|Claim ownership of thing
+[POST mine](#post-mine)|Claim ownership of thing
+[DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#delete-thingsjidnodeidsourceidcachetype)|Disown thing
 
-### Registration Unit
-A registration unit is like a Thing Owner XMPP representative (identified by its JID) and will allow the owner to access and control access rights for all Things that are claimed by this JID. There is a two-request process for a user to add a device as a registration unit: the user must first send a [register registration unit request](#post-registrationdevices) by specifing JID and Name for the registration unit. When the system recives this request, it sends an XMPP message containing a pin code to the registration unit. In the last step, the user sends a [validate registration unit request](#post-registrationdevicesjidpin) with the correct PIN code to the system If the pin code is valid, the registration unit is added to the account.
+### Registration Device
+A registration device is like a Thing Owner XMPP representative (identified by its JID) and will allow the owner to access and control access rights for all Things that are claimed by this JID. There is a two-request process for a user to add a device as a registration device: the user must first send a [add registration device request](#add-userinfo) by specifing JID and Name for the registration unit. When the system recives this request, it sends an XMPP message containing a pin code to the registration unit. In the last step, the user sends a [validate registration unit request](#post-registrationdevicesjidpin) with the correct PIN code to the system. 
 
+
+Resource URI|Resource Name
+:---|:---
+[GET userinfos](#get-all-registration_devices)|Get all registration devices
+[POST userinfos](#register-add-registration-device)|Add registration device
+[POST userinfos/{Jid}/pin](#validate-registration-device)|Validate registration device
+[PUT userinfos/{Jid}](#update-registration-device)|Update registration device
+[DELETE userinfos/{Jid}](#delete-registration-device)|Delete registration device
+
+### External Readers
+
+This group of endpoints can be used to manage access rules for external clients (identified by a JID) that have been trying to  read or control any of your Things. This resources lets you apply the same rules for a specific device for multiple Things at once, e.g. always deny a specific extrenla reader (identified by JID) to read any of you Things. 
 
 Resource URI|Description
 :---|:---
-[GET userinfos](#get-registration_units)|Get a list of registration devices for an account.
-[POST userinfos](#register-new-registration-unit)|Register new registration device to an account.
-[DELETE userinfos/{Jid}](#delete-registration-unit)|Delete a registration device.
-[PUT userinfos/{Jid}](#update-registration-unit)|Update a registration device.
-[POST userinfos/{Jid}/pin](#validate-registration-unit)|Validate the registered registration device with a PIN code. If the pin code is valid, the registration device is added to the account.
+[GET readers](#get-all-external-readers)|Get all external readers
+[GET readers/{Jid}](#get-external-reader)|Get external reader
+[DELETE readers/{Jid}](#delete-readersjid)|Delete external reader
+[PUT readers/{Jid}/blocked/{Blocked}](#put-readersjidblockedblocked)|Update block rule for external reader
+[PUT readers/{Jid}/controlrules/{Action}](#put-controllersjidreadrulesaction)|Update control rule for external reader
+[PUT readers/{Jid}/readrules/{Action}](#put-readersjidreadrulesaction)|Update read rule for external reader
 
 
 ### External Devices
 
-This group of endpoints can be used to manage access rules for external devices (identified by a public certificate) that have been trying to read or control any of your Things. This resources lets you apply the same specific device rule for multiple Things at once, e.g. always deny a specific device (identified with its certificate) to control any of you Things. 
+This group of endpoints can be used to manage access rules for external devices (identified by certificate) that have been trying to read or control any of your Things. This resources lets you apply the same specific device rule for multiple Things at once, e.g. always deny a specific device (identified with its certificate) to control any of you Things. 
 
 Resource URI|Description
 :---|:---
-[GET devices](#get-all-devices)|Get all devices that belong to the account.
-[DELETE devices/{DeviceId}](#delete-devicesdeviceid)|Delete a device that belong to the account.
-[GET devices/{DeviceId}](#get-devicesdeviceid)|Get a device that belong to the account.
-[PUT devices/{DeviceId}/blocked/{Blocked}](#put-devicesdeviceidblockedblocked)|Set if a device should be blocked or not.
-[PUT devices/{DeviceId}/controlrules/{Action}](#put-devicesdeviceidcontrolrulesaction)|Set control rules for things in a device.
-[PUT devices/{DeviceId}/readrules/{Action}](#put-devicesdeviceidreadrulesaction)|Set read rules for things in a device.
-
-### External Readers
-
-This group of endpoints can be used to manage access rules for external clients (identified by a JID) that have been trying to  read or control any of your Things. This resources lets you apply the same rules for a specific device for multiple Things at once, e.g. always deny a specific device (identified with its certificate) to read any of you Things. 
-
-Resource URI|Description
-:---|:---
-[GET readers](#get-readers)|Get all readers that belong to the account.
-[DELETE readers/{Jid}](#delete-readersjid)|Delete a reader that belong to the account.
-[GET readers/{Jid}](#get-readersjid)|Get a reader that belong to the account.
-[PUT readers/{Jid}/blocked/{Blocked}](#put-readersjidblockedblocked)|Set if a reader should be blocked or not.
-[PUT readers/{Jid}/controlrules/{Action}](#put-controllersjidreadrulesaction)|Set control rules for things in a reader.
-[PUT readers/{Jid}/readrules/{Action}](#put-readersjidreadrulesaction)|Set read rules for things in a reader.
+[GET devices](#get-all-devices)|Get all external devices
+[GET devices/{DeviceId}](#get-devicesdeviceid)|Get external device
+[DELETE devices/{DeviceId}](#delete-devicesdeviceid)|Delete external device
+[PUT devices/{DeviceId}/blocked/{Blocked}](#put-devicesdeviceidblockedblocked)|Update block rule for external device
+[PUT devices/{DeviceId}/controlrules/{Action}](#put-devicesdeviceidcontrolrulesaction)|Update control rule for external device
+[PUT devices/{DeviceId}/readrules/{Action}](#put-devicesdeviceidreadrulesaction)|Update read rule for external device
 
 ### External Services
 
-This group of endpoints can be used to manage access rules for external services (identified by a public certificate) that have been trying to read or control any of your Things. This resources lets you apply the same rules for a specific service for multiple Things at once, e.g. always deny a specific service (identified with its certificate) to read any of you Things. 
+This group of endpoints can be used to manage access rules for external services (identified by certificate) that have been trying to read or control any of your Things. This resources lets you apply the same rules for a specific service for multiple Things at once, e.g. always deny a specific service (identified with its certificate) to read any of you Things. 
 
-Resource URI|Description
+Resource URI|Resource Name
 :---|:---
-[GET services](#get-external-services)|Get External Services. 
-[DELETE services/{ServiceId}](#delete-servicesserviceid)|Delete a service that belong to the account.
-[GET services/{ServiceId}](#get-servicesserviceid)|Get a service that belong to the account.
-[PUT services/{ServiceId}/blocked/{Blocked}](#put-servicesserviceidblockedblocked)|Set if a service should be blocked or not.
-[PUT services/{ServiceId}/controlrules/{Action}/{UserId?}](#put-servicesserviceidcontrolrulesactionuserid?)|Set control rules for things in a service.
-[PUT services/{ServiceId}/readrules/{Action}/{UserId?}](#put-servicesserviceidreadrulesactionuserid?)|Set read rules for things in a service.
+[GET services](#get-all-external-services)|Get all external services 
+[GET services/{ServiceId}](#get-external-service)|Get external service
+[DELETE services/{ServiceId}](#delete-servicesserviceid)|Delete external service
+[PUT services/{ServiceId}/blocked/{Blocked}](#put-servicesserviceidblockedblocked)|Update block rule for external service
+[PUT services/{ServiceId}/controlrules/{Action}/{UserId?}](#put-servicesserviceidcontrolrulesactionuserid?)|Update control rule for external service
+[PUT services/{ServiceId}/readrules/{Action}/{UserId?}](#put-servicesserviceidreadrulesactionuserid?)|Update read rule for external service
 
 ### Thing Details
 
@@ -149,16 +149,16 @@ These resources lets you get detailed information about a Thing.
 
 Resource URI|Description
 :---|:---
-[GET thingdetails/{Id}](#get-get-thing-detail)|Get a thing that belongs to the account.
-[GET thingdetails/{Jid}/{NodeId}/{SourceId}/{CacheType}](#get-thingdetailsjidnodeidsourceidcachetype)|Get a thing that belongs to the account.
+[GET thingdetails/{Id}](#get-thing-details)|Get thing details
+[GET thingdetails/{Jid}/{NodeId}/{SourceId}/{CacheType}](#get-thing-details)|Get thing details
 
-### Thing Readout
+### Readout
 
 These resources lets you perform a momentary readout of any of your Things.
 
 Resource URI|Description
 :---|:---
-[GET thingreadout/{Jid}/{NodeId}/{SourceId}/{CacheType}](#get-thingreadoutjidnodeidsourceidcachetype)|Read fields from a Thing.
+[GET thingreadout/{Jid}/{NodeId}/{SourceId}/{CacheType}](#request-thing-readout)|Request readout for a Thing
 
 ### Things
 
@@ -166,14 +166,14 @@ These resource lets you manage all Things
 
 Resource URI|Description
 :---|:---
-[GET things](#get-things)|Get all things that belong to the account.
-[GET things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#get-thingsjidnodeidsourceidcachetype)|Get a thing that belongs to the account.
-[PUT things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#put-thingsjidnodeidsourceidcachetype)|Update thing properties.
-[DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}/cache](#delete-thingsjidnodeidsourceidcachetypecache)|Clear the cache in a Thing.
-[DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}/rules](#delete-thingsjidnodeidsourceidcachetyperules)|Reset all freindships, readout rules and config rules for a thing.
-[GET things/{Jid}/online](#get-thingsjidonline)|Gets if a thing is online or not.
-[PUT things/{ThingId}/controlrules](#put-thingsthingidcontrolrules)|Set the thing read rules.
-[PUT things/{ThingId}/readrules](#put-thingsthingidreadrules)|Set the thing read rules.
+[GET things](#get-things)|Get all Things
+[GET things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#get-thingsjidnodeidsourceidcachetype)|Get Thing
+[GET things/{Jid}/online](#get-thingsjidonline)|Get online status for Thing
+[DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}/cache](#delete-thingsjidnodeidsourceidcachetypecache)|Clear cache in Thing
+[DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}/rules](#delete-thingsjidnodeidsourceidcachetyperules)|Reset rules for thing
+[PUT things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#put-thingsjidnodeidsourceidcachetype)|Update Thing
+[PUT things/{ThingId}/controlrules](#put-thingsthingidcontrolrules)|Update control rules for Thing
+[PUT things/{ThingId}/readrules](#put-thingsthingidreadrules)|Update read rules for Thing
 
 ### Thing Debug commands
 
@@ -189,17 +189,19 @@ These resource lets you manage the friends for a Thing
 
 Resource URI|Description
 :---|:---
-[GET things/{Jid}/friends](#get-thingsjidfriends)|Get all friends that belongs to the thing.
-[POST things/{Jid}/friends](#post-thingsjidfriends)|Add a friend rule to a Thing.
-[DELETE things/{Jid}/friends/{ApplicantJid}](#delete-thingsjidfriendsapplicantjid)|Delete a friend rule from a thing.
-[GET things/{Jid}/friends/{ApplicantJid}](#get-thingsjidfriendsapplicantjid)|Get a friend that belongs to the thing.
-[PUT things/{Jid}/friends/{ApplicantJid}](#put-thingsjidfriendsapplicantjid)|Set friend status.
+[GET things/{Jid}/friends](#get-thingsjidfriends)|Get all friend rules for Thing
+[GET things/{Jid}/friends/{ApplicantJid}](#get-thingsjidfriendsapplicantjid)|Get friend rule for Thing
+[POST things/{Jid}/friends](#post-thingsjidfriends)|Add friend rule for Thing
+[DELETE things/{Jid}/friends/{ApplicantJid}](#delete-thingsjidfriendsapplicantjid)|Delete friend rule for Thing
+[PUT things/{Jid}/friends/{ApplicantJid}](#put-thingsjidfriendsapplicantjid)|Add friend for Thing
 
+> Do we need the last resource "Add friend for Thing"? Isn't it enogh with "Add friend rule for Thing" 
+> 
 ### Token
 
 Resource URI|Description
 :---|:---
-[POST token](#post-token)|Update a token for an account.
+[POST token](#post-token)|Update token for account
 
 
 ## Resources
@@ -234,7 +236,7 @@ POST accounts
 Add a new account by submitting an [AccountStub](#accountstub) query parameter with information about the account to add.
 
 #### Request Parameters
-Name|Schema|Type|Required|Description
+Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
 NewAccount|[AccountStub](#accountstub)|Query|Yes|The Account properties.
 
@@ -259,7 +261,7 @@ Update the current account by submitting an [AccountStub](#accountstub) Query pa
 >  The email address is used as the user name and will not be updated.
 
 #### Request Parameters
-Name|Schema|Type|Required|Description
+Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
 UpdatedAccount|[AccountStub](#AccountStub)|Query|Yes|New account properties.
 
@@ -281,7 +283,7 @@ POST accounts/{UserId}/passwordresetmail
 Send a mail containing a link to reset the password for an account.
 
 #### Request Parameters
-Name|Schema|Type|Required|Description
+Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
 UserId|string|Path|Yes|User ID of the account
 
@@ -319,10 +321,10 @@ PUT accountevents/{EventId}/friendships/{Action}
 Allow or deny new connections.
 
 #### Request Parameters
-Name|Type|Schema|Required|Description
+Name|Type|Style|Required|Description
 :---|:---|:---|:---
-EventId|Path|number|Yes|The AccountEvent id.
-Action|Path|string|Yes|Action to perform on the friendship request event. **Valid values**: ``"`` 
+EventId|number|Path|Yes|The AccountEvent id.
+Action|string|Path|Yes|Action to perform on the friendship request event. **Valid values**: ``"`` 
 
 > TODO Action string to Enumeration?
 
@@ -346,7 +348,7 @@ PUT accountevents/{EventId}/invalidcertificates/{Accept}
 Perform an action for a control request from a client.
 
 #### Request Parameters
-Name|Type|Schema|Required|Description
+Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
 EventId|Path|number|Yes|The AccountEvent id.
 Accept|Path|boolean|Yes|If invalid certificates should be accepted or not.**Valid values**: ``"`` 
@@ -372,7 +374,7 @@ Acknowledge a number of account events without any action.
 
 #### Request Parameters
 
-Name|Schema|Type|Required|Description
+Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
 ``EventIds``|number[]|Query|Yes|The DB Object ID:s for the [AccountEvent](AccountEvent) to acknowledge.
 
@@ -393,7 +395,7 @@ PUT accountevents/devicerules/{TokenId}/{Action}
 Perform an action for a device request.
 
 #### Request Parameters
-Name|Schema|Type|Required|Description
+Name|Type|Style|Required|Description
 :---|:---|:---|:---
 Action|string|Query|Yes|The device rules action to take.
 TokenId|number|Query|Yes|TokenId for certificate based actions.
@@ -440,7 +442,7 @@ PUT accountevents/readerrules/{Jid}/{Action}
 Perform an action for a reader request.
 
 #### Request Parameters
-Name|Schema|Type|Required|Description
+Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
 Action|string|Path|Yes|The service rules action to take.
 Jid|string|Path|Yes|Reader Jid.
@@ -465,7 +467,7 @@ PUT accountevents/servicerules/{TokenId}/{Action}
 Perform an action for a service request.
 
 #### Request Parameters
-Name|Schema|Type|Required|Description
+Name|Type|Style|Required|Description
 :---|:---|:---|:---
 Action|string|Path|Required|The service rules action to take.
 TokenId|number|Path|Required|TokenId for certificate based actions.
@@ -490,7 +492,7 @@ POST claim/{AddUserInfo?}
 Claim ownership of a thing.
 
 #### Request Parameters
-Name|Schema|Type|Required|Description
+Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
 AddUserInfo|boolean|Path|No|If a UserInfo object should be added to the account or not.
 Tags|[TagStub](#tagstub)[]|Query|Yes|The meta tags needed to claim the thing.
@@ -528,9 +530,9 @@ DELETE devices/{DeviceId}
 Delete a device that belong to the account.
 
 #### Request Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
-DeviceId|number|Required|The device jid.
+Name|Type|Style|Required|Description
+:---|:---|:--|:---|:---
+DeviceId|number|Path|Required|The device jid.
 
 #### Responses
 
@@ -553,19 +555,37 @@ DeviceId|number|Required|The device Jid.
 
 ***
 
-````
-### `PUT devices/{DeviceId}/blocked/{Blocked}`
+### Update block rules for external device
+
+```
+PUT devices/{DeviceId}/blocked/{Blocked}
+```
+
+#### Description
 Set if a device should be blocked or not.
 
 #### Request Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
-DeviceId|number|Required|The device id.
-Blocked|boolean|Required|If the device should be blocked or not.
+Name|Type|Style|Required|Description
+:---|:---|:--|:---|:---
+DeviceId|number|Path|Yes|The device id.
+Blocked|boolean|Path|Yes|If the device should be blocked or not.
+
+#### Responses
+
+|Code|Status|Result|Body
+|:---|:---|:---|
+|202| Accepted|Success|No content|
+|404| Not Found|Error| No content
 
 ***
 
-### `PUT devices/{DeviceId}/controlrules/{Action}`
+### Update control rules for external device
+
+```
+PUT devices/{DeviceId}/controlrules/{Action}
+```
+
+#### Description
 Set control rules for things in a device.
 
 #### Request Parameters
@@ -573,7 +593,14 @@ Name|Schema|Type|Required|Description
 :---|:---|:---|:---|:---
 DeviceId|number|Path|Yes|The device id.
 Action|string|Path|Yes|The control rules action to take.
-ThingIds|number[]|No|Query|The device can control these things.
+ThingIds|number[]|Query|No|The device can control these things.
+
+#### Responses
+
+|Code|Status|Result|Body
+|:---|:---|:---|
+|202| Accepted|Success|No content|
+|404| Not Found|Error| No content
 
 ***
 
@@ -593,19 +620,12 @@ DeviceId|number|Path|Yes|The Service id.
 Action|string|Path|Yes|The read rules action to take.
 ThingIds|number[]|Query|No|The device can read these things.
 
-***
+#### Responses
 
-### `POST mine`
-Claim ownership of a thing.
-
-#### URL Parameters
-Name|Type|Required|Description
-:---|:---|:---|:---
-SerialNumber|string|Optional|The thing registred serial number.
-Key|string|Optional|The thing registred key.
-Manufacturer|string|Optional|The thing registred manufacturer.
-Model|string|Optional|The thing registred model.
-Version|number|Optional|The thing registred version.
+|Code|Status|Result|Body
+|:---|:---|:---|
+|202| Accepted|Success|No content|
+|404| Not Found|Error| No content
 
 ***
 #### Get all external readers
@@ -650,7 +670,7 @@ Name|Schema|Type|Required|Description
 Jid|string|Path|Yes|The JID (XMPP Address) of the external reader.
 
 ***
-### Update block rule for external reader
+###  Update block rules for external reader
 
 ```
 PUT readers/{Jid}/blocked/{Blocked}
@@ -666,8 +686,10 @@ Jid|string|Required|The reader jid.
 Blocked|boolean|Required|If the reader should be blocked or not.
 
 ***
-
-### `PUT readers/{Jid}/controlrules/{Action}`
+### Update control rules for external reader
+```
+PUT readers/{Jid}/controlrules/{Action}
+```
 Set control rules for things in a reader.
 
 #### URL Parameters
@@ -827,6 +849,20 @@ Name|Type|Required|Description
 Message|string|Required|
 
 ***
+
+
+### `POST mine`
+Claim ownership of a thing.
+
+#### URL Parameters
+Name|Type|Required|Description
+:---|:---|:---|:---
+SerialNumber|string|Optional|The thing registred serial number.
+Key|string|Optional|The thing registred key.
+Manufacturer|string|Optional|The thing registred manufacturer.
+Model|string|Optional|The thing registred model.
+Version|number|Optional|The thing registred version.
+****
 
 ### `GET thingdetails/{Id}`
 Get a thing that belongs to the account.
@@ -1199,14 +1235,14 @@ Pin|number|Required|The PIN code to verify the device with.
 |[AccontEvents](#accountevents)|This object holds information about multiple account events that has occurred for Things owned by the current Account. Events caused by `friendRequests` and `claim` events are each grouped in separate arrays. Events caused by "new" read or control requests are grouped by the requesting party ``jidRequests``, ``serviceRequests``, ``deviceRequests`` and ``userRequests``.
 |[AccontStub](#accountstub)|This object represents a user account.|
 |[CertificateExceptionStub](#certificateexceptionstub)|This object represents a certificate exception. |
-|[ControlRules](#controlrules)|This object represents the tree of control rules.|
-|[ControlRuleStub](#controlrulestub)|This object represents a single control rule.|
+|[ControlRules](#controlrules)|This object |
+|[ControlRuleStub](#controlrulestub)|This object represents a control rule in the tree of control rules. 
 |[JidRequests](#jidrequests)|This objects holds information about ``newNodeToRead`` and ``newNodeToControl`` account events raised after Thing receives "new" read and control requests from party with a specified JID. This object is used in the [AccountEvents](#accountevents) object.
-|[ReadRules](#readrules)|This object represents the tree of control rules.|
+|[ReadRules](#readrules)|This object holds control rules grouped by external devices, external services and external readers
 |[ReadRuleStub](#readrulestub)|This object represents a single read rule.|
-|[TagStub](#tagstub)||
-|[Thing](#thing)||
-|[ThingDetails](#thingdetails)||
+|[TagStub](#tagstub)|This object represents a single tag |
+|[Thing](#thing)|This object represents a Thing owned by the account.|
+|[ThingDetails](#thingdetails)|This object hold details for a Thing.|
 |[ThingStub](#thingstub)| |
 |[TokenRequests](#tokenrequests)|This objects holds information about ``newNodeToRead`` and ``newNodeToControl`` account events raised after Thing receives "new" read and control requests from party with a specified token. This object is used in the [AccountEvents](#accountevents) object to group account events by ``serviceRequests``, ``deviceRequests`` and ``userRequests``.
 |[UserInfoStub](#userinfostub)|This objects represents a single registration units registered for an account.|
@@ -1233,79 +1269,86 @@ This object represents a single account event that is raised for any of the Thin
 
 This object holds information about multiple account events that has occurred for Things owned by the current Account. Events caused by `friendRequests` and `claim` events are grouped together. Events caused by "new" read or control requests are grouped by the requesting party  ``jidRequests``, ``serviceRequests``, ``deviceRequests`` and ``userRequests``.
 
-Field|Type
-:---|:---
-accountId|number
-count|number
-hasEvents|boolean
-friendRequests|[AccountEvent](#accountevent)[]
-claimedThings|[AccountEvent](#accountevent)[]
-serviceRequests|[TokenRequests](#tokenrequests)
-deviceRequests|[TokenRequests](#tokenrequests)
-userRequests|[TokenRequests](#tokenrequests)
-jidRequests|[JidRequests](#jidrequests)
+Field|Type|Description
+:---|:---|:---
+accountId|number|The DB Object ID of the account 
+count|number| The number of account events
+hasEvents|boolean | If the account has events
+friendRequests|[AccountEvent](#accountevent)[]|Account events raised to notfy new friend requests
+claimedThings|[AccountEvent](#accountevent)[]| Account events raised when Things are claimed
+serviceRequests|[TokenRequests](#tokenrequests)| Account events grouped by external services
+deviceRequests|[TokenRequests](#tokenrequests)| Account events grouped by external devices
+userRequests|[TokenRequests](#tokenrequests)| Account events grouped by external users
+jidRequests|[JidRequests](#jidrequests)| Account events grouped by external readers
 
 ### AccountStub
 
 This object represents a user account.
 
-Field|Type
-:---|:---
-id|string|
-password|string|
-oldPassword|string|
-firstName|string|
-middleName|string|
-lastName|string|
-address|string|
-zip|string|
-city|string|
-country|string|
-company|string|
-department|string|
-emailAddress|string|
-cellularPhone|string|
-description|string|
-predefinedOwnerId|string|
-language|string|
-newEvents|boolean|
-loggedIn|boolean|
+Field|Type|Description
+:---|:---|:---
+id|string| The unique DB object ID for the account
+password|string| The password for the account
+oldPassword|string| The old password for the account
+firstName|string| The first name for the account
+middleName|string| The middle name for the account
+lastName|string| The last name for the account
+address|string|The address for the account
+zip|string| The zip for the account
+city|string| The city for the account
+country|string| The country for the account
+company|string| The company for the account
+department|string| The department for the account
+emailAddress|string| The email adddress for the account
+cellularPhone|string| The cellular phone for the account
+description|string| The description for the account
+predefinedOwnerId|string| The predefined owner id for the account
+language|string| The language code for the language that the account uses
+newEvents|boolean| If the account has new events
+loggedIn|boolean|If the account is currentky logged in
 
 ### ControlRules
 
-This object represents the tree of control rules.
+This object represents a set of control rules, which are grouped by [Extrenal Readers](#external-readers) (controllers), [External Services](#external-services), [External Devices](#external-devices), [Extrenal Readers](#external-readers) (controllers), External Users, Parameters and Certificate Exceptions.
 
-Field|Type
-:---|:---
-byService|[ControlRuleStub[]](#controlrulestub)
-byDevice|[ControlRuleStub[]](#controlrulestub)
-byController|[ControlRuleStub[]](#controlrulestub)
-byUser|[ControlRuleStub[]](#controlrulestub)
-byParameter|[ControlRuleStub[]](#controlrulestub)
-certificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)
+Field|Type| Description
+:---|:---|:---
+byService|[ControlRuleStub[]](#controlrulestub)| Control sub rules grouped by a specified [External Service](#extenal-services)
+byDevice|[ControlRuleStub[]](#controlrulestub) |Control sub rules grouped by a specified [External Device](#extenal-devices)
+byController|[ControlRuleStub[]](#controlrulestub)|Control sub rules grouped by a specified [External Reader](#extenal-readers)
+byUser|[ControlRuleStub[]](#controlrulestub)|Control sub rules grouped by a specified [External User](#extenal-services)
+byParameter|[ControlRuleStub[]](#controlrulestub)|Control sub rules grouped by a specified control parameter.
+certificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)|Control sub rules grouped by a specified [External Reader](#extenal-readers)
 
 ### ControlRuleStub
 
-This object represents a single control rule.
+This object represents a control rule tree node in the tree of control rules, and each tree node has specific [rule type](#controlruletype), a value and have a set of [sub rules](#controlrules). Depending of the type of rule (#controlruletype), the ``value`` field can be wither a token, a JID or a control parameter name. If the rule type is:
 
-Field|Type
-:---|:---
-value|string
-displayName|string
-isToken|boolean
-allow|boolean
-subRules|[ControlRules](#controlrules)
-ruleType|[ControlRuleType](#controlruletype)
+- ``Controller``, the ``value`` field contains the JID for the [External Reader](#external-readers)
+-  ``Device``, the ``value`` field contains the JID for the [External Device](#external-devices)
+-  ``Service``, the ``value`` field contains the JID for the [External Service](#external-services)
+-  ``User``, the ``value`` field contains the JID for the [External User](#external-services)
+- ``Parameter``, the ``value`` field contains a control parameter name.
+
+Field|Type| Description
+:---|:---|:---
+value|string| The value for the rule
+displayName|string | The display name for the rule.
+isToken|boolean | Id the value represents a token or not
+allow|boolean  | If the current rule should be allowed or not
+subRules|[ControlRules](#controlrules)|The sub rules
+ruleType|[ControlRuleType](#controlruletype)| The rule type
+
 
 ### JidRequests
 
 This objects holds information about ``newNodeToRead`` and ``newNodeToControl`` account events raised after Thing receives "new" read and control requests from party with a specified JID. This object is used in the [AccountEvents](#accountevents) object.
 
-Field|Type 
-:---|:---
-jid|string
-readRequests|[AccountEvent](#accountevent)[]
-controlRequests|[AccountEvent](#accountevent)[]
+Field|Type| Description
+:---|:---|:---
+jid|string | The JID for the [External Reader](#external-readers) that was requesting to read or control data from any of the Things owned by the Account. 
+readRequests|[AccountEvent](#accountevent)[]| The read requests events that was originated by the [Extrenal Reader](#external-readers) identified by the ``jid`` parameter.
+controlRequests|[AccountEvent](#accountevent)[]| The read requests events that was originated by the [Extrenal Reader](#external-readers) identified by the ``jid`` parameter.
 
 ### ReadRules
 
@@ -1323,27 +1366,34 @@ certificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)|
 
 ### ReadRuleStub
 
-This object represents a single read rule.
+This object represents a control rule tree node in the tree of control rules, and each tree node has specific [rule type](#controlruletype), a value and have a set of [sub rules](#controlrules). Depending of the type of rule (#controlruletype), the ``value`` field can be wither a token, a JID or a control parameter name. If the rule type is:
 
-Field|Type
-:---|:---
-value|string
-displayName|string
-isToken|boolean
-allow|boolean
-subRules|[ReadRules](#readrules)
-ruleType|[ReadRuleType](#readruletype)
+- ``Reader``, the ``value`` field contains the JID for the [External Reader](#external-reader)
+-  ``Device``, the ``value`` field contains the JID for the [External Device](#external-device)
+-  ``Service``, the ``value`` field contains the JID for the [External Service](#external-service)
+-  ``User``, the ``value`` field contains the JID for the [External User](#external-user)
+- ``Field``, the ``value`` field contains a field name, e.g. ``"Temperature"``
+-  ``Type``, the ``value`` field contains a field type
+
+Field|Type| Description
+:---|:---|:---
+value|string| The value for the rule
+displayName|string | The display name for the rule.
+isToken|boolean | Id the value represents a token or not
+allow|boolean  | If the current rule should be allowed or not
+subRules|[ReadRules](#readrules) | The sub rules
+ruleType|[ReadRuleType](#readruletype) | The rule type
 
 
 ### TagStub
 
 This object represent a single tag and is used when storing a set of tags for a Thing in the registry.  Each tag has a name and a value, and can be either of type string or a numerical tag, see also the [TagStubType](#tagstubtype) enumeration.
 
-Field|Type| Description
-:---|:--- |: ---
-name|string | The name of the tag, e.g. ``"Class"``, ``"SerialNumber"``.
-value|string | The value of the tag, e.g. ``"Temperature"``.
-tagType|[TagStubType](#tagstubtype)| The type of the tag: ``Numerical`` or ``String``.
+|Field|Type| Description|
+|:---|:--- |:---|
+|name|string | The name of the tag, e.g. ``"Class"``, ``"SerialNumber"``.|
+|value|string | The value of the tag, e.g. ``"Temperature"``.|
+|tagType|[TagStubType](#tagstubtype)| The type of the tag: ``Numerical`` or ``String``.|
 
 ### Thing
 
@@ -1365,7 +1415,7 @@ This object holds readout and control account events for a token.
 |canRead|boolean|If the Thing supports readout
 |canConfig|boolean| If the Thing supports control
 |hasGeoPosition|boolean| If the Thing has a geo position
-|friends|IsFriend[]
+|friends|[IsFriend](#isfriend)[]| If the Thing
 |tags|Tag[]| A list of tags for the Thing
 |created|Date | The Date when the Thing DB Object was created
 |latitude|number |The Latitude of the Thing
@@ -1403,11 +1453,11 @@ AllowNewFriends|boolean | If the Thing supports new friends.
 
 This objects holds information about ``newNodeToRead`` and ``newNodeToControl`` account events raised after Thing receives "new" read and control requests from party with a specified token. This object is used in the [AccountEvents](#accountevents) object to group account events by ``serviceRequests``, ``deviceRequests`` and ``userRequests``.
 
-Field|Type 
-:---|:---
-token|[Token](#token)
-readRequests|[AccountEvent](#accountevent)[]
-controlRequests|[AccountEvent](#accountevent)[]
+Field|Type|Description| 
+:---|:---|:---
+token|[Token](#token)| The token
+controlRequests|[AccountEvent](#accountevent)[]|Control request events from a exteral party identified by the token
+readRequests|[AccountEvent](#accountevent)[]| Read request events from a exteral party identified by the token
 
 ### UserInfoStub
 
@@ -1436,6 +1486,7 @@ This enumeration is used in the [AccountEvent](#accountevent) data structure to 
 |newNodeToControl|Raised after "new" ``<canRead>`` request
 |certificateInvalidatedControl|Raised if an invalid certificate is used in a ``<canControl>`` request
 
+
 ### AccountEventTypeValue
 
 This enumeration is used in the [AccountEvent](#accountevent) data structure to describe the type of account event.
@@ -1447,16 +1498,7 @@ This enumeration is used in the [AccountEvent](#accountevent) data structure to 
 |2| Raised  after "new" ``<canRead>`` request
 |3| Raised if an invalid certificate is used in a ``<canRead>`` request 
 |4| Raised  after "new" ``<canRead>`` request
-|5| Raised if an invalid certificate is used in a ``<canControl>`` request 
-
-### TagStubType
-
-This enumeration is used in the [TagStub](#tagstub) data structure to describe the type of tag that is represented in the [TagStub](#tagstub) `Value` field.
-
-|Enum Value|Description|
-|:---|:---|
-|String|The Tag represents a string value.|
-|Numerical|The Tag represents a numerical value.|
+|5| Raised if an invalid certificate is used in a ``<canControl>`` request
 
 ### ControlRuleType
 
@@ -1468,7 +1510,16 @@ This enumeration is used in the [ControlRuleStub](#controlrulestub) data structu
 |Device|This rule applies to a Device with DeviceToken given by the [ControlRuleStub](#controlrulestub) `Value` field.
 |User|This rule applies to a User with UserToken given by the [ControlRuleStub](#controlrulestub) `Value` field.
 |Controller|This rule applies to a controller with a JID given by the [ControlRuleStub](#controlrulestub) `Value` field.
-|Parameter|This rule applies to a control parameter with Parameter Name given by the [ControlRuleStub](#controlrulestub) `Value` field.
+|Parameter|This rule applies to a control parameter with Parameter Name given by the [ControlRuleStub](#controlrulestub) `Value` field. 
+
+### TagStubType
+
+This enumeration is used in the [TagStub](#tagstub) data structure to describe the type of tag that is represented in the [TagStub](#tagstub) `Value` field.
+
+| Enum Value | Description |
+|:---|:---|
+| String | The Tag represents a string value |
+| Numerical |The Tag represents a numerical value |
 
 ### ReadRuleType
 
