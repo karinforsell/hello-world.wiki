@@ -822,67 +822,6 @@ Action|string|Path|Yes|The read rules action to take.
 UserId|string|Path|No|Set rule on  a specific user.
 ThingIds|number[]|Query|No|The reader can read these things.
 
-***
-
-### `GET TaskResults/{Key}`
-
-#### Request Parameters
-Name|Type|Style|Required|Description
-:---|:---|:---|:---|:---
-Key|number|Path|Yes|
-
-***
-
-### `DELETE Tasks/{Key}`
-
-#### Request Parameters
-Name|Type|Style|Required|Description
-:---|:---|:---|:---|:---
-Key|number|Path|Yes|
-
-***
-
-### `GET Tasks/{Key}`
-
-#### Request Parameters
-Name|Type|Style|Required|Description
-:---|:---|:---|:---|:---
-Key|number|Path|Yes|
-
-***
-
-### `POST test/accountevents`
-
-#### Request Parameters
-Name|Type|Style|Required|Description
-:---|:---|:---|:---|:---
-
-> TODO ?
-
-***
-
-### `DELETE test/websocketmessage/{Message}`
-Remove a thing.
-
-#### Request Parameters
-Name|Type|Style|Required|Description
-:---|:---|:---|:---|:---
-Message|string|Required|
-
-***
-
-
-### `POST mine`
-Claim ownership of a thing.
-
-#### Request Parameters
-Name|Type|Style|Required|Description
-:---|:---|:---|:---|:---
-SerialNumber|string|Optional|The thing registred serial number.
-Key|string|Optional|The thing registred key.
-Manufacturer|string|Optional|The thing registred manufacturer.
-Model|string|Optional|The thing registred model.
-Version|number|Optional|The thing registred version.
 ****
 
 ### Thing Details - Get Thing details
@@ -936,7 +875,7 @@ Jid|string|Path|Yes|The thing Jid to read fields from.
 NodeId|string|Path|No|Thing Node Id.
 SourceId|string|Path|No|Thing Source Id.
 CacheType|string|Path|No|Thing CacheType.
-MomentaryValues|Query|No|Momentary meter values.
+MomentaryValues|boolean|Query|No|Momentary meter values.
 PeakValues|boolean|Query|No|Peak values.
 StatusValues|boolean|Query|No|Status information.
 Computed|boolean|Query|No|Computed values.
@@ -1343,6 +1282,68 @@ Key|string|Query|Yes|The thing registred key.
 Manufacturer|string|Query|No|The thing registred manufacturer.
 Model|string|Query|No|The thing registred model.
 Version|number|Query|No|The thing registred version.
+
+***
+
+### `GET TaskResults/{Key}`
+
+#### Request Parameters
+Name|Type|Style|Required|Description
+:---|:---|:---|:---|:---
+Key|number|Path|Yes|
+
+***
+
+### `DELETE Tasks/{Key}`
+
+#### Request Parameters
+Name|Type|Style|Required|Description
+:---|:---|:---|:---|:---
+Key|number|Path|Yes|
+
+***
+
+### `GET Tasks/{Key}`
+
+#### Request Parameters
+Name|Type|Style|Required|Description
+:---|:---|:---|:---|:---
+Key|number|Path|Yes|
+
+***
+
+### `POST test/accountevents`
+
+#### Request Parameters
+Name|Type|Style|Required|Description
+:---|:---|:---|:---|:---
+
+> TODO ?
+
+***
+
+### `DELETE test/websocketmessage/{Message}`
+Remove a thing.
+
+#### Request Parameters
+Name|Type|Style|Required|Description
+:---|:---|:---|:---|:---
+Message|string|Required|
+
+***
+
+
+### `POST mine`
+Claim ownership of a thing.
+
+#### Request Parameters
+Name|Type|Style|Required|Description
+:---|:---|:---|:---|:---
+SerialNumber|string|Optional|The thing registred serial number.
+Key|string|Optional|The thing registred key.
+Manufacturer|string|Optional|The thing registred manufacturer.
+Model|string|Optional|The thing registred model.
+Version|number|Optional|The thing registred version.
 
 ***
 
