@@ -538,6 +538,7 @@ Name|Type|Style|Required|Description
 Jid|string|Path|Yes|The JID (XMPP Address) of the external reader.
 
 ***
+
 ###  External Readers - Update block rules for external reader
 
 ```
@@ -554,10 +555,14 @@ Jid|string|Required|The reader jid.
 Blocked|boolean|Required|If the reader should be blocked or not.
 
 ***
+
 ### External Readers - Update control rules for external reader
+
 ```
 PUT readers/{Jid}/controlrules/{Action}
 ```
+
+### Description
 Set control rules for things in a reader.
 
 #### Request Parameters
@@ -568,7 +573,9 @@ Action|string|Path|Yes|The control rules action to take.
 ThingIds|number[]|Query|No|The reader can control these things.
 
 ***
+
 ### External Readers - Update read rules for external reader
+
 ```
 PUT readers/{Jid}/readrules/{Action}
 ```
@@ -732,6 +739,7 @@ Get all external services that have read or control rules defined for any of you
 No Path or Query Parameters.
 
 ***
+
 ### External Services - Get external service
 
 ```
@@ -769,6 +777,7 @@ Name|Type|Style|Required|Description
 ServiceId|number|Path|Yes|The DB Object Id for the external service.
 
 > TODO check Service Id description
+
 ***
 
 ###  External Services - Update block rules for external service
@@ -789,6 +798,7 @@ Blocked|boolean|Path|Yes|If the service should be blocked or not.
 ***
 
 ### External Services - Update control rules for external service
+
 ```
 PUT services/{ServiceId}/controlrules/{Action}/{UserId?}
 ```
@@ -807,6 +817,7 @@ ThingIds|number[]|Query|No|The service can control these things.
 ***
 
 ### External Services - Update read rules for external service
+
 ```
 PUT services/{ServiceId}/readrules/{Action}/{UserId?}
 ```
@@ -905,7 +916,6 @@ Get all Things that belong to the account.
 No Request Parameters.
 
 #### Responses
-
 |Code|Status|Description|Body|
 |:---|:---|:---|:---|
 |200| Accepted|Success|[Thing](#thing)[]|
@@ -919,7 +929,6 @@ GET things/{Jid}/{NodeId}/{SourceId}/{CacheType}
 ```
 
 #### Description
-
 Get a thing that belongs to the account.
 
 #### Request Parameters
@@ -1129,6 +1138,7 @@ Name|Type|Style|Required|Description
 Jid|string|Path|Yes|The thing Jid to get friends from.
 
 ***
+
 ### Thing Friend Rules - Add Thing friend rule
 
 ```
@@ -1180,8 +1190,11 @@ ApplicantJid|string|Required|The applicant Jid to add.
 
 ***
 
-### `PUT things/{Jid}/friends/{ApplicantJid}`
+### Thing Friend rules - Update friend rule
 
+```
+PUT things/{Jid}/friends/{ApplicantJid}
+```
 
 #### Description
 Set friend status.
@@ -1223,7 +1236,10 @@ Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
 UserInfoStub|UserInfoStub|Query|Yes|User info to add.
 
+***
+
 ### Registration Devices - Validate registration device
+
 ```
 POST userinfos/{Jid}/pin
 ```
@@ -1240,9 +1256,11 @@ Pin|number|Query|Yes|The PIN code to verify the device with.
 ***
 
 ### Registration Devices - Update registration device
+
 ```
 PUT userinfos/{Jid}
 ```
+
 #### Description
 Update a registration device.
 
@@ -1269,7 +1287,6 @@ Jid|string|Path|Yes|The Jid of the registration device.
 
 ***
 
-
 ### `POST token`
 Update a token for an account.
 
@@ -1277,6 +1294,8 @@ Update a token for an account.
 No Parameters
 
 > TODO ?
+
+***
 
 ### DEBUG - Register a Thing
 
@@ -1299,7 +1318,11 @@ Version|number|Query|No|The thing registred version.
 
 ***
 
-### `GET TaskResults/{Key}`
+### Task Results - Get task result
+
+```
+GET TaskResults/{Key}`
+```
 
 #### Request Parameters
 Name|Type|Style|Required|Description
@@ -1308,7 +1331,11 @@ Key|number|Path|Yes|
 
 ***
 
-### `DELETE Tasks/{Key}`
+### Tasks - Delete task
+
+```
+DELETE Tasks/{Key}
+```
 
 #### Request Parameters
 Name|Type|Style|Required|Description
@@ -1317,7 +1344,11 @@ Key|number|Path|Yes|
 
 ***
 
-### `GET Tasks/{Key}`
+### Tasks - Get task
+
+```
+GET Tasks/{Key}
+```
 
 #### Request Parameters
 Name|Type|Style|Required|Description
@@ -1326,7 +1357,11 @@ Key|number|Path|Yes|
 
 ***
 
-### `POST test/accountevents`
+### Test
+
+```
+POST test/accountevents
+```
 
 #### Request Parameters
 Name|Type|Style|Required|Description
@@ -1336,8 +1371,11 @@ Name|Type|Style|Required|Description
 
 ***
 
-### `DELETE test/websocketmessage/{Message}`
-Remove a thing.
+### Test
+
+```
+DELETE test/websocketmessage/{Message}
+```
 
 #### Request Parameters
 Name|Type|Style|Required|Description
