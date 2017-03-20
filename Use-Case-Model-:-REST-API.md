@@ -48,10 +48,10 @@ The Accounts resource provides an API to manage Thing owner Accounts. The Accoun
 
 Resource URI|Resource Name
 :---|:---
-[GET accounts](#accounts-get-current-account)|Get current account
-[POST accounts](#accounts-add-account)|Add account
-[PUT accounts](#accounts-update-current-account)|Update current account
-[POST accounts/{UserId}/passwordresetmail](#accounts-send-password-reset-mail)|Send password reset mail
+[GET accounts](#accounts---get-current-account)|Get current account
+[POST accounts](#accounts---add-account)|Add account
+[PUT accounts](#accounts---update-current-account)|Update current account
+[POST accounts/{UserId}/passwordresetmail](#accounts---send-password-reset-mail)|Send password reset mail
 
 
 ### Account Events
