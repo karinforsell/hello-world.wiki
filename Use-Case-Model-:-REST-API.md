@@ -72,14 +72,14 @@ There are 6 different account event types that can be raised (see ``eventType`` 
 
 Resource URI|Resource Name
 :---|:---
-[GET accountevents](#account-events-get-all-account-events)|Gets all account events
-[GET accountevents/old](#account-events-get-all-account-events-ungrouped)|Gets all account events ungrouped
-[PUT accountevents/acknowledge](#account-events-acknowledge-account-events)|Acknowledge account events
-[PUT accountevents/{EventId}/friendships/{Action}](#account-events-take-action-on-account-event-for-friendship)|Take action on account event for friendship 
-[PUT accountevents/{EventId}/invalidcertificates/{Accept}](#account-events-take-action-on-account-event-for-invalid-certificate)|Take action on account event for invalid certificate
-[PUT accountevents/devicerules/{TokenId}/{Action}](#account-events-take-action-on-account-events-for-external-device)|Take action on account events for external device
-[PUT accountevents/readerrules/{Jid}/{Action}](#account-events-take-action-on-account-events-for-external-reader)|Take action on  account events for external reader|
-[PUT accountevents/servicerules/{TokenId}/{Action}](#account-events-take-action-on-account-events-for-external-service)|Take action on account events for external service
+[GET accountevents](#account-events---get-all-account-events)|Gets all account events
+[GET accountevents/old](#aaccount-events---get-all-account-events-ungrouped)|Gets all account events ungrouped
+[PUT accountevents/acknowledge](#account-events---acknowledge-account-events)|Acknowledge account events
+[PUT accountevents/{EventId}/friendships/{Action}](#account-events---take-action-on-account-event-for-friendship)|Take action on account event for friendship 
+[PUT accountevents/{EventId}/invalidcertificates/{Accept}](#account-events---take-action-on-account-event-for-invalid-certificate)|Take action on account event for invalid certificate
+[PUT accountevents/devicerules/{TokenId}/{Action}](#account-events---take-action-on-account-events-for-external-device)|Take action on account events for external device
+[PUT accountevents/readerrules/{Jid}/{Action}](#account-events---take-action-on-account-events-for-external-reader)|Take action on  account events for external reader|
+[PUT accountevents/servicerules/{TokenId}/{Action}](#account-events---take-action-on-account-events-for-external-service)|Take action on account events for external service
 
 ### Ownership
 Resource URI|Description
@@ -94,11 +94,11 @@ A registration device is like a Thing Owner XMPP representative (identified by i
 
 Resource URI|Resource Name
 :---|:---
-[GET userinfos](#registration-devices-get-all-registration-devices)|Get all registration devices
-[POST userinfos](#registration-devices-add-registration-device)|Add registration device
-[POST userinfos/{Jid}/pin](#registration-devices-validate-registration-device)|Validate registration device
-[PUT userinfos/{Jid}](#registration-devices-update-registration-device)|Update registration device
-[DELETE userinfos/{Jid}](#registration-devices-delete-registration-device)|Delete registration device
+[GET userinfos](#registration-devices---get-all-registration-devices)|Get all registration devices
+[POST userinfos](#registration-devices---add-registration-device)|Add registration device
+[POST userinfos/{Jid}/pin](#registration---devices-validate-registration-device)|Validate registration device
+[PUT userinfos/{Jid}](#registration-devices---update-registration-device)|Update registration device
+[DELETE userinfos/{Jid}](#registration-devices---delete-registration-device)|Delete registration device
 
 ### External Readers
 
@@ -106,12 +106,12 @@ This group of endpoints can be used to manage access rules for external clients 
 
 Resource URI|Description
 :---|:---
-[GET readers](#external-readers-get-all-external-readers)|Get all external readers
-[GET readers/{Jid}](#external-readers-get-external-reader)|Get external reader
-[DELETE readers/{Jid}](#external-readers-delete-external-reader)|Delete external reader
-[PUT readers/{Jid}/blocked/{Blocked}](#external-readers-update-block-rules-for-external-reader)|Update block rules for external reader
-[PUT readers/{Jid}/controlrules/{Action}](#external-readers-update-control-rules-for-external-reader)|Update control rules for external reader
-[PUT readers/{Jid}/readrules/{Action}](#external-readers-update-read-rules-for-external-reader)|Update read rules for external reader
+[GET readers](#external-readers---get-all-external-readers)|Get all external readers
+[GET readers/{Jid}](#external-readers---get-external-reader)|Get external reader
+[DELETE readers/{Jid}](#external-readers---delete-external-reader)|Delete external reader
+[PUT readers/{Jid}/blocked/{Blocked}](#external-readers---update-block-rules-for-external-reader)|Update block rules for external reader
+[PUT readers/{Jid}/controlrules/{Action}](#external-readers---update-control-rules-for-external-reader)|Update control rules for external reader
+[PUT readers/{Jid}/readrules/{Action}](#external-readers---update-read-rules-for-external-reader)|Update read rules for external reader
 
 
 ### External Devices
@@ -120,12 +120,12 @@ This group of endpoints can be used to manage access rules for external devices 
 
 Resource URI|Description
 :---|:---
-[GET devices](#external-devices-get-all-external-devices)|Get all external devices
-[GET devices/{DeviceId}](#external-devices-get-external-device)|Get external device
-[DELETE devices/{DeviceId}](#external-devices-delete-external-device)|Delete external device
-[PUT devices/{DeviceId}/blocked/{Blocked}](#external-devices-update-block-rules-for-external-device)|Update block rules for external device
-[PUT devices/{DeviceId}/controlrules/{Action}](#external-devices-update-control-rules-for-external-device)|Update control rules for external device
-[PUT devices/{DeviceId}/readrules/{Action}](#external-devices-update-read-rules-for-external-device)|Update read rules for external device
+[GET devices](#external-devices---get-all-external-devices)|Get all external devices
+[GET devices/{DeviceId}](#external-devices---get-external-device)|Get external device
+[DELETE devices/{DeviceId}](#external-devices---delete-external-device)|Delete external device
+[PUT devices/{DeviceId}/blocked/{Blocked}](#external-devices---update-block-rules-for-external-device)|Update block rules for external device
+[PUT devices/{DeviceId}/controlrules/{Action}](#external-devices---update-control-rules-for-external-device)|Update control rules for external device
+[PUT devices/{DeviceId}/readrules/{Action}](#external-devices---update-read-rules-for-external-device)|Update read rules for external device
 
 ### External Services
 
@@ -133,12 +133,12 @@ This group of endpoints can be used to manage access rules for external services
 
 Resource URI|Resource Name
 :---|:---
-[GET services](#external-services-get-all-external-services)|Get all external services 
-[GET services/{ServiceId}](#external-services-get-external-service)|Get external service
-[DELETE services/{ServiceId}](#external-services-delete-external-service)|Delete external service
-[PUT services/{ServiceId}/blocked/{Blocked}](#external-services-update-block-rules-for-external-service)|Update block rules for external service
-[PUT services/{ServiceId}/controlrules/{Action}/{UserId?}](#external-services-update-control-rules-for-external-service)|Update control rules for external service
-[PUT services/{ServiceId}/readrules/{Action}/{UserId?}](#external-services-update-read-rules-for-external-service)|Update read rules for external service
+[GET services](#external-services---get-all-external-services)|Get all external services 
+[GET services/{ServiceId}](#external-services---get-external-service)|Get external service
+[DELETE services/{ServiceId}](#external-services---delete-external-service)|Delete external service
+[PUT services/{ServiceId}/blocked/{Blocked}](#external-services---update-block-rules-for-external-service)|Update block rules for external service
+[PUT services/{ServiceId}/controlrules/{Action}/{UserId?}](#external-services---update-control-rules-for-external-service)|Update control rules for external service
+[PUT services/{ServiceId}/readrules/{Action}/{UserId?}](#external-services---update-read-rules-for-external-service)|Update read rules for external service
 
 ### Things
 
@@ -146,14 +146,14 @@ These resource lets you manage all Things
 
 Resource URI|Description
 :---|:---
-[GET things](#things-get-all-things)|Get all Things
-[GET things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#things-get-thing)|Get Thing
-[GET things/{Jid}/online](#things-get-online-status-for-thing)|Get online status for Thing
-[DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}/cache](#things-clear-cache-in-thing)|Clear cache in Thing
-[DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}/rules](#things-reset-rules)|Reset ruless
-[PUT things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#things-update-thing)|Update Thing
-[PUT things/{ThingId}/controlrules](#things-update-control-rules-for-thing)|Update control rules for Thing
-[PUT things/{ThingId}/readrules](#things-update-read-rules-for-thing)|Update read rules for Thing
+[GET things](#things---get-all-things)|Get all Things
+[GET things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#things---get-thing)|Get Thing
+[GET things/{Jid}/online](#things---get-online-status-for-thing)|Get online status for Thing
+[DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}/cache](#things---clear-cache-in-thing)|Clear cache in Thing
+[DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}/rules](#things---reset-rules)|Reset ruless
+[PUT things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#things---update-thing)|Update Thing
+[PUT things/{ThingId}/controlrules](#things---update-control-rules-for-thing)|Update control rules for Thing
+[PUT things/{ThingId}/readrules](#things---update-read-rules-for-thing)|Update read rules for Thing
 
 
 ### Thing Details
@@ -162,8 +162,8 @@ These resources lets you get detailed information about a Thing.
 
 Resource URI|Description
 :---|:---
-[GET thingdetails/{Id}](#thing-details-get-thing-details)|Get thing details
-[GET thingdetails/{Jid}/{NodeId}/{SourceId}/{CacheType}](#thing-details-get-thing-details-2)|Get thing details 2
+[GET thingdetails/{Id}](#thing-details---get-thing-details)|Get thing details
+[GET thingdetails/{Jid}/{NodeId}/{SourceId}/{CacheType}](#thing-details---get-thing-details-2)|Get thing details 2
 
 
 ### Thing Friend Rules
@@ -172,11 +172,11 @@ These resource lets you manage the friends for a Thing
 
 Resource URI|Description
 :---|:---
-[GET things/{Jid}/friends](#thing-friend-rules-get-all-friend-rules-for-thing)|Get all friend rules for Thing
-[GET things/{Jid}/friends/{ApplicantJid}](#thing-friend-rules-get-friend-rule-for-thing)|Get friend rule for Thing
-[POST things/{Jid}/friends](#thing-friend-rules-add-friend-rule-for-thing)|Add friend rule for Thing
-[PUT things/{Jid}/friends/{ApplicantJid}](#thing-friend-rules-add-friend-for-thing)|Add friend for Thing
-[DELETE things/{Jid}/friends/{ApplicantJid}](#thing-friend-rules-delete-friend-rule-for-thing)|Delete friend rule for Thing
+[GET things/{Jid}/friends](#thing-friend-rules---get-all-friend-rules-for-thing)|Get all friend rules for Thing
+[GET things/{Jid}/friends/{ApplicantJid}](#thing-friend-rules---get-friend-rule-for-thing)|Get friend rule for Thing
+[POST things/{Jid}/friends](#thing-friend-rules---add-friend-rule-for-thing)|Add friend rule for Thing
+[PUT things/{Jid}/friends/{ApplicantJid}](#thing-friend-rules---add-friend-for-thing)|Add friend for Thing
+[DELETE things/{Jid}/friends/{ApplicantJid}](#thing-friend-rules---delete-friend-rule-for-thing)|Delete friend rule for Thing
 
 > Do we need the last resource "Add friend for Thing"? Isn't it enogh with "Add friend rule for Thing" 
 
@@ -186,7 +186,7 @@ These resources lets you perform a momentary readout of any of your Things.
 
 Resource URI|Description
 :---|:---
-[GET thingreadout/{Jid}/{NodeId}/{SourceId}/{CacheType}](#thing-readout-request-thing-readout)|Request Thing readout
+[GET thingreadout/{Jid}/{NodeId}/{SourceId}/{CacheType}](#thing-readout---request-thing-readout)|Request Thing readout
 
 ### Thing Test commands
 
