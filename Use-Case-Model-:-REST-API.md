@@ -1011,10 +1011,10 @@ Force|boolean|Query|No|Force disown even if the Thing is offline.
 ***
 
 ### Things - Delete Thing
+
 ```
 DELETE things/{Jid}/debug
 ```
-
 
 #### Description
 Remove a thing.
@@ -1023,6 +1023,94 @@ Remove a thing.
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
 Jid|string|Query|Yes|The thing Jid to unregister.
+
+***
+
+### Things - Get online status for Thing
+
+```
+GET things/{Jid}/online
+```
+
+#### Description
+Gets if a thing is online or not.
+
+#### Request Parameters
+Name|Type|Style|Required|Description
+:---|:---|:---|:---|:---
+Jid|string|Path|Yes|The thing JID to check online status on.
+
+***
+
+### Things - DEBUG Unregister Thing
+
+```
+POST things/{Jid}/unregister
+```
+
+#### Description
+Unregister a thing (debug).
+
+#### Request Parameters
+Name|Type|Style|Required|Description
+:---|:---|:---|:---|:---
+Jid|string|Path|Yes|The thing JID to unregister.
+
+***
+
+### Things - Update control rules for Thing
+
+```
+PUT things/{ThingId}/controlrules
+```
+
+#### Description
+Set the thing control rules.
+
+#### Request Parameters
+Name|Type|Style|Required|Description
+:---|:---|:---|:---|:---
+ThingId|number|Path|Yes|The thing id.
+ControlRules|ControlRules|Query|Yes|
+
+***
+
+### Things - Update read rules for Thing
+
+```
+PUT things/{ThingId}/readrules`
+```
+
+#### Description
+Set the thing read rules.
+
+#### Request Parameters
+Name|Type|Style|Required|Description
+:---|:---|:---|:---|:---
+ThingId|number|Path|Yes|The thing id.
+ReadRules|ReadRules|Query|Yes|
+
+***
+
+### Things - Disown Thing
+
+```
+POST things/tags/{Jid}/{NodeId}/{SourceId}/{CacheType}/{TagType}/{TagName}/{TagValue}
+```
+
+#### Description
+Disown a thing.
+
+#### Request Parameters
+Name|Type|Style|Required|Description
+:---|:---|:---|:---|:---
+Jid|string|Path|Yes|The thing Jid to disown.
+TagType|string|Path|Yes|
+TagName|string|Path|Yes|
+TagValue|string|Path|Yes|
+NodeId|string|Path|No|Thing Node Id.
+SourceId|string|Path|No|Thing Source Id.
+CacheType|string|Path|No|Thing CacheType
 
 ***
 
@@ -1107,80 +1195,6 @@ Status|boolean|Query|Yes|If friend reguest should be allowed or denied.
 
 ***
 
-### `GET things/{Jid}/online`
-
-
-#### Description
-Gets if a thing is online or not.
-
-#### Request Parameters
-Name|Type|Style|Required|Description
-:---|:---|:---|:---|:---
-Jid|string|Path|Yes|The thing JID to check online status on.
-
-***
-
-### `POST things/{Jid}/unregister`
-
-
-#### Description
-Unregister a thing (debug).
-
-#### Request Parameters
-Name|Type|Style|Required|Description
-:---|:---|:---|:---|:---
-Jid|string|Path|Yes|The thing JID to unregister.
-
-***
-
-### `PUT things/{ThingId}/controlrules`
-
-#### Description
-Set the thing control rules.
-
-#### Request Parameters
-Name|Type|Style|Required|Description
-:---|:---|:---|:---|:---
-ThingId|number|Path|Yes|The thing id.
-ControlRules|ControlRules|Query|Yes|
-
-***
-
-### `PUT things/{ThingId}/readrules`
-
-
-#### Description
-Set the thing read rules.
-
-#### Request Parameters
-Name|Type|Style|Required|Description
-:---|:---|:---|:---|:---
-ThingId|number|Path|Yes|The thing id.
-ReadRules|ReadRules|Query|Yes|
-
-***
-
-### Things - Disown Thing
-
-```
-POST things/tags/{Jid}/{NodeId}/{SourceId}/{CacheType}/{TagType}/{TagName}/{TagValue}
-```
-
-#### Description
-Disown a thing.
-
-#### Request Parameters
-Name|Type|Style|Required|Description
-:---|:---|:---|:---|:---
-Jid|string|Path|Yes|The thing Jid to disown.
-TagType|string|Path|Yes|
-TagName|string|Path|Yes|
-TagValue|string|Path|Yes|
-NodeId|string|Path|No|Thing Node Id.
-SourceId|string|Path|No|Thing Source Id.
-CacheType|string|Path|No|Thing CacheType
-
-***
 ### Registration Devices - Get registration devices
 
 ```
