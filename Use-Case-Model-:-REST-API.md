@@ -207,7 +207,7 @@ GET accounts
 Get an [AccountStub](#accountstub) object containing information about the current account.
 
 #### Request Parameters
-No Path or Query Parameters.
+No parameters.
 
 #### Responses
 
@@ -229,7 +229,7 @@ Add a new account by submitting an [AccountStub](#accountstub) query parameter w
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-NewAccount|[AccountStub](#accountstub)|Query|Yes|The Account properties.
+NewAccount|[AccountStub](#accountstub)|Query|Yes|The account properties.
 
 #### Responses
 
@@ -246,7 +246,7 @@ PUT accounts
 ```
 
 #### Description
-Update the current account by submitting an [AccountStub](#accountstub) Query parameter with information about the properties to update. 
+Update the current account by submitting an [AccountStub](#accountstub) query parameter with the properties to update. 
 
 > **Note**
 >  The email address is used as the user name and will not be updated.
@@ -291,7 +291,7 @@ GET /accountevents
 Gets an [AccountEvents](#accountevents) object for the account, containg information about all new account events.
 
 #### Request Parameters
-No Path or Query Parameters.
+No parameters.
 
 #### Responses
 
@@ -313,7 +313,7 @@ GET accountevents/old
 Gets and array of [AccountEvent](#accountevent) containing all account events for the account.
 
 #### Request Parameters
-No Path or Query Parameters.
+No parameters.
 
 #### Responses
 
@@ -525,7 +525,7 @@ Get all external readers (identified by JID) that have read or control rules def
 
 #### Request Parameters
 
-No Path or Query Parameters.
+No parameters.
 
 ***
 
@@ -757,7 +757,7 @@ Get all external services that have read or control rules defined for any of you
 
 #### Request Parameters
 
-No Path or Query Parameters.
+No parameters.
 
 ***
 
@@ -1220,7 +1220,7 @@ GET userinfos
 Get a list of [UserInfo](#userinfostub) objects, representing all registration devices for the current account.
 
 #### Request Parameters
-No Path or Query parameters
+No parameters.
 
 ***
 
