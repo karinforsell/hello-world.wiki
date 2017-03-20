@@ -1141,6 +1141,23 @@ Jid|string|Path|Yes|The thing Jid to get friends from.
 
 ***
 
+### Thing Friend Rules - Get friend rule
+
+```
+GET things/{Jid}/friends/{ApplicantJid}
+```
+
+#### Description
+Get a friend that belongs to the thing.
+
+#### Request Parameters
+Name|Type|Style|Required|Description
+:---|:---|:---|:---|:---
+Jid|string|Required|The thing Jid to get a friend from.
+ApplicantJid|string|Required|The applicant Jid to add.
+
+***
+
 ### Thing Friend Rules - Add Thing friend rule
 
 ```
@@ -1172,23 +1189,6 @@ Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
 Jid|string|Path|Yes|The thing Jid to remove.
 ApplicantJid|Path|string|Yes|The applicant Jid to remove.
-
-***
-
-### Thing Friend Rules - Get friend rule
-
-```
-GET things/{Jid}/friends/{ApplicantJid}
-```
-
-#### Description
-Get a friend that belongs to the thing.
-
-#### Request Parameters
-Name|Type|Style|Required|Description
-:---|:---|:---|:---|:---
-Jid|string|Required|The thing Jid to get a friend from.
-ApplicantJid|string|Required|The applicant Jid to add.
 
 ***
 
