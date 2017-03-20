@@ -63,14 +63,12 @@ Account event objects are created in the server when a Thing is claimed, and whe
 
 There are 6 different account event types that can be raised (see ``eventType`` field in the [AccountEvent](#accountevent) object):
 
-|Event Type | Description|
-|:---|:---|
-|0 = ``"friendshipRequest"`` | Raised after "new" ``<isFriend>`` request
-|1 = ``"thingClaimed"`` | Raised after a new Thing has been claimed
-|2 = ``"newNodeToRead"`` | Raised  after "new" ``<canRead>`` request
-|3 = ``"certificateInvalidRead"`` | Raised if an invalid certificate is used in a ``<canRead>`` request 
-|4 = ``"newNodeToControl"`` | Raised  after "new" ``<canRead>`` request
-|5 = ``"certificateInvalidatedControl"`` | Raised if an invalid certificate is used in a ``<canControl>`` request 
+- ``"friendshipRequest"`` - Raised after "new" ``<isFriend>`` request
+-  ``"thingClaimed"`` - Raised after a new Thing has been claimed
+-  ``"newNodeToRead"`` - Raised  after "new" ``<canRead>`` request
+- ``"certificateInvalidRead"`` - Raised if an invalid certificate is used in a ``<canRead>`` request 
+-  ``"newNodeToControl"`` - Raised  after "new" ``<canControl>`` request
+- ``"certificateInvalidatedControl"`` - Raised if an invalid certificate is used in a ``<canControl>`` request 
 
 Resource URI|Resource Name
 :---|:---
@@ -360,7 +358,7 @@ Allow or deny new connections.
 
 #### Request Parameters
 Name|Type|Style|Required|Description
-:---|:---|:---|:---
+:---|:---|:---|:---|:---
 EventId|number|Path|Yes|The AccountEvent id.
 Action|string|Path|Yes|Action to perform on the friendship request event. **Valid values**: ``"`` 
 
@@ -412,7 +410,7 @@ Perform an action for a device request.
 
 #### Request Parameters
 Name|Type|Style|Required|Description
-:---|:---|:---|:---
+:---|:---|:---|:---|:---
 Action|string|Query|Yes|The device rules action to take.
 TokenId|number|Query|Yes|TokenId for certificate based actions.
 
@@ -462,7 +460,7 @@ Perform an action for a service request.
 
 #### Request Parameters
 Name|Type|Style|Required|Description
-:---|:---|:---|:---
+:---|:---|:---|:---|:---
 Action|string|Path|Yes|The service rules action to take.
 TokenId|number|Path|Yes|TokenId for certificate based actions.
 
@@ -520,7 +518,7 @@ Get all external readers (identified by JID) that have read or control rules def
 
 #### Request Parameters
 Name|Type|Style|Required|Description
-:---|:---|:---|:---
+:---|:---|:---|:---|:---
 Jid|string|Path|Yes|The reader Jid.
 
 ***
@@ -630,7 +628,7 @@ Delete a device that belong to the account.
 
 #### Request Parameters
 Name|Type|Style|Required|Description
-:---|:---|:--|:---|:---
+:---|:---|:---|:---|:---
 DeviceId|number|Path|Yes|The device jid.
 
 #### Responses
@@ -652,7 +650,7 @@ Set if a device should be blocked or not.
 
 #### Request Parameters
 Name|Type|Style|Required|Description
-:---|:---|:--|:---|:---
+:---|:---|:---|:---|:---
 DeviceId|number|Path|Yes|The device id.
 Blocked|boolean|Path|Yes|If the device should be blocked or not.
 
