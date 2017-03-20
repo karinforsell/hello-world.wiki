@@ -532,7 +532,7 @@ DELETE readers/{Jid}
 #### Description
 Delete an external reader that have read or control rules defined for any of your Things. This will also delete all rules that are defined for this externalreader.
 
-####Request Parameters
+#### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
 Jid|string|Path|Yes|The JID (XMPP Address) of the external reader.
