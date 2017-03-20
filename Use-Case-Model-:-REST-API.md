@@ -75,10 +75,10 @@ Resource URI|Resource Name
 [GET accountevents](#get-all-account-events)|Gets all account events
 [GET accountevents/old](#get-all-account-events-ungrouped)|Gets all account events ungrouped
 [PUT accountevents/acknowledge](#put-acknowlede-account-events)|Acknowledge account events
-[PUT accountevents/{EventId}/friendships/{Action}](#put-accounteventseventidfriendshipsaction)|Take action on account event with friendship 
-[PUT accountevents/{EventId}/invalidcertificates/{Accept}](#put-accounteventseventidinvalidcertificatesaccept)|Take action on account event with invalid certificates
-[PUT accountevents/readerrules/{Jid}/{Action}](#perform-action-for-reader-request)|Take action on  account events for external reader|
+[PUT accountevents/{EventId}/friendships/{Action}](#put-accounteventseventidfriendshipsaction)|Take action on account event for friendship 
+[PUT accountevents/{EventId}/invalidcertificates/{Accept}](#put-accounteventseventidinvalidcertificatesaccept)|Take action on account event for invalid certificates
 [PUT accountevents/devicerules/{TokenId}/{Action}](#perform-action-for-service-request)|Take action on account events for external device
+[PUT accountevents/readerrules/{Jid}/{Action}](#perform-action-for-reader-request)|Take action on  account events for external reader|
 [PUT accountevents/servicerules/{TokenId}/{Action}](#perform-action-for-service-request)|Take action on account events for external service
 
 ### Ownership
@@ -109,9 +109,9 @@ Resource URI|Description
 [GET readers](#get-all-external-readers)|Get all external readers
 [GET readers/{Jid}](#get-external-reader)|Get external reader
 [DELETE readers/{Jid}](#delete-readersjid)|Delete external reader
-[PUT readers/{Jid}/blocked/{Blocked}](#put-readersjidblockedblocked)|Update block rule for external reader
-[PUT readers/{Jid}/controlrules/{Action}](#put-controllersjidreadrulesaction)|Update control rule for external reader
-[PUT readers/{Jid}/readrules/{Action}](#put-readersjidreadrulesaction)|Update read rule for external reader
+[PUT readers/{Jid}/blocked/{Blocked}](#put-readersjidblockedblocked)|Update block rules for external reader
+[PUT readers/{Jid}/controlrules/{Action}](#put-controllersjidreadrulesaction)|Update control rules for external reader
+[PUT readers/{Jid}/readrules/{Action}](#put-readersjidreadrulesaction)|Update read rules for external reader
 
 
 ### External Devices
@@ -123,9 +123,9 @@ Resource URI|Description
 [GET devices](#get-all-devices)|Get all external devices
 [GET devices/{DeviceId}](#get-devicesdeviceid)|Get external device
 [DELETE devices/{DeviceId}](#delete-devicesdeviceid)|Delete external device
-[PUT devices/{DeviceId}/blocked/{Blocked}](#put-devicesdeviceidblockedblocked)|Update block rule for external device
-[PUT devices/{DeviceId}/controlrules/{Action}](#put-devicesdeviceidcontrolrulesaction)|Update control rule for external device
-[PUT devices/{DeviceId}/readrules/{Action}](#put-devicesdeviceidreadrulesaction)|Update read rule for external device
+[PUT devices/{DeviceId}/blocked/{Blocked}](#put-devicesdeviceidblockedblocked)|Update block rules for external device
+[PUT devices/{DeviceId}/controlrules/{Action}](#put-devicesdeviceidcontrolrulesaction)|Update control rules for external device
+[PUT devices/{DeviceId}/readrules/{Action}](#put-devicesdeviceidreadrulesaction)|Update read rules for external device
 
 ### External Services
 
@@ -136,9 +136,9 @@ Resource URI|Resource Name
 [GET services](#get-all-external-services)|Get all external services 
 [GET services/{ServiceId}](#get-external-service)|Get external service
 [DELETE services/{ServiceId}](#delete-servicesserviceid)|Delete external service
-[PUT services/{ServiceId}/blocked/{Blocked}](#put-servicesserviceidblockedblocked)|Update block rule for external service
-[PUT services/{ServiceId}/controlrules/{Action}/{UserId?}](#put-servicesserviceidcontrolrulesactionuserid?)|Update control rule for external service
-[PUT services/{ServiceId}/readrules/{Action}/{UserId?}](#put-servicesserviceidreadrulesactionuserid?)|Update read rule for external service
+[PUT services/{ServiceId}/blocked/{Blocked}](#put-servicesserviceidblockedblocked)|Update block rules for external service
+[PUT services/{ServiceId}/controlrules/{Action}/{UserId?}](#put-servicesserviceidcontrolrulesactionuserid?)|Update control rules for external service
+[PUT services/{ServiceId}/readrules/{Action}/{UserId?}](#put-servicesserviceidreadrulesactionuserid?)|Update read rules for external service
 
 ### Thing Details
 
@@ -147,15 +147,15 @@ These resources lets you get detailed information about a Thing.
 Resource URI|Description
 :---|:---
 [GET thingdetails/{Id}](#get-thing-details)|Get thing details
-[GET thingdetails/{Jid}/{NodeId}/{SourceId}/{CacheType}](#get-thing-details)|Get thing details
+[GET thingdetails/{Jid}/{NodeId}/{SourceId}/{CacheType}](#get-thing-details)|Get thing details 2
 
-### Readout
+### Thing Readout
 
 These resources lets you perform a momentary readout of any of your Things.
 
 Resource URI|Description
 :---|:---
-[GET thingreadout/{Jid}/{NodeId}/{SourceId}/{CacheType}](#request-thing-readout)|Request readout for a Thing
+[GET thingreadout/{Jid}/{NodeId}/{SourceId}/{CacheType}](#request-thing-readout)|Request Thing readout
 
 ### Things
 
@@ -186,11 +186,11 @@ These resource lets you manage the friends for a Thing
 
 Resource URI|Description
 :---|:---
-[GET things/{Jid}/friends](#get-thingsjidfriends)|Get all friend rules for Thing
-[GET things/{Jid}/friends/{ApplicantJid}](#get-thingsjidfriendsapplicantjid)|Get friend rule for Thing
-[POST things/{Jid}/friends](#post-thingsjidfriends)|Add friend rule for Thing
-[DELETE things/{Jid}/friends/{ApplicantJid}](#delete-thingsjidfriendsapplicantjid)|Delete friend rule for Thing
-[PUT things/{Jid}/friends/{ApplicantJid}](#put-thingsjidfriendsapplicantjid)|Add friend for Thing
+[GET things/{Jid}/friends](#get-all-friend-rules-for-thing)|Get all friend rules for Thing
+[GET things/{Jid}/friends/{ApplicantJid}](#get-friend-rule-for-thing)|Get friend rule for Thing
+[POST things/{Jid}/friends](#add-friend-rule-for-thing)|Add friend rule for Thing
+[PUT things/{Jid}/friends/{ApplicantJid}](#add-friend-for-thing)|Add friend for Thing
+[DELETE things/{Jid}/friends/{ApplicantJid}](#delete-friend-rule-for-thing)|Delete friend rule for Thing
 
 > Do we need the last resource "Add friend for Thing"? Isn't it enogh with "Add friend rule for Thing" 
 > 
@@ -301,7 +301,7 @@ No Path or Query Parameters.
 
 ***
 
-### Account Events - Get all account events (ungrouped)
+### Account Events - Get all account events ungrouped
 
 ```
 GET accountevents/old
@@ -474,7 +474,7 @@ TokenId|number|Path|Yes|TokenId for certificate based actions.
 
 ***
 
-### Claim ownership of Thing
+### Ownership - Claim ownership of Thing
 
 ```
 POST claim/{AddUserInfo?}
@@ -491,6 +491,27 @@ Tags|[TagStub](#tagstub)[]|Query|Yes|The meta tags needed to claim the thing.
 
 ***
 
+### Ownership - Disown Thing
+
+```
+POST things/tags/{Jid}/{NodeId}/{SourceId}/{CacheType}/{TagType}/{TagName}/{TagValue}
+```
+
+#### Description
+Disown a thing.
+
+#### Request Parameters
+Name|Type|Style|Required|Description
+:---|:---|:---|:---|:---
+Jid|string|Path|Yes|The thing Jid to disown.
+TagType|string|Path|Yes|
+TagName|string|Path|Yes|
+TagValue|string|Path|Yes|
+NodeId|string|Path|No|Thing Node Id.
+SourceId|string|Path|No|Thing Source Id.
+CacheType|string|Path|No|Thing CacheType
+
+***
 
 ### External Readers - Get all external readers
 
@@ -590,7 +611,7 @@ ThingIds|number[]|Query|No|The reader can read these things.
 
 ***
 
-### External Devices - Get external devices
+### External Devices - Get all external devices
 
 ```
 GET devices
@@ -941,6 +962,22 @@ CacheType|string|Path|No|Thing CacheType.
 
 ***
 
+### Things - Get online status for Thing
+
+```
+GET things/{Jid}/online
+```
+
+#### Description
+Gets if a thing is online or not.
+
+#### Request Parameters
+Name|Type|Style|Required|Description
+:---|:---|:---|:---|:---
+Jid|string|Path|Yes|The thing JID to check online status on.
+
+***
+
 ### Things - Update Thing
 
 ```
@@ -948,7 +985,7 @@ PUT things/{Jid}/{NodeId}/{SourceId}/{CacheType}`
 ```
 
 #### Description
-Get a thing that belongs to the account.
+Update a thing that belongs to the account.
 
 #### Request Parameters
 Name|Type|Style|Required|Description
@@ -1035,22 +1072,6 @@ Jid|string|Query|Yes|The thing Jid to unregister.
 
 ***
 
-### Things - Get online status for Thing
-
-```
-GET things/{Jid}/online
-```
-
-#### Description
-Gets if a thing is online or not.
-
-#### Request Parameters
-Name|Type|Style|Required|Description
-:---|:---|:---|:---|:---
-Jid|string|Path|Yes|The thing JID to check online status on.
-
-***
-
 ### Things - DEBUG Unregister Thing
 
 ```
@@ -1101,25 +1122,6 @@ ReadRules|ReadRules|Query|Yes|
 
 ***
 
-### Things - Disown Thing
-
-```
-POST things/tags/{Jid}/{NodeId}/{SourceId}/{CacheType}/{TagType}/{TagName}/{TagValue}
-```
-
-#### Description
-Disown a thing.
-
-#### Request Parameters
-Name|Type|Style|Required|Description
-:---|:---|:---|:---|:---
-Jid|string|Path|Yes|The thing Jid to disown.
-TagType|string|Path|Yes|
-TagName|string|Path|Yes|
-TagValue|string|Path|Yes|
-NodeId|string|Path|No|Thing Node Id.
-SourceId|string|Path|No|Thing Source Id.
-CacheType|string|Path|No|Thing CacheType
 
 ***
 
