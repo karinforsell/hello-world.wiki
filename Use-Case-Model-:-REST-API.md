@@ -83,25 +83,6 @@ Resource URI|Resource Name
 [PUT accountevents/readerrules/{Jid}/{Action}](#account-events---take-action-on-account-events-for-external-reader)|Take action on  account events for external reader|
 [PUT accountevents/servicerules/{TokenId}/{Action}](#account-events---take-action-on-account-events-for-external-service)|Take action on account events for external service
 
-### Ownership
-Resource URI|Description
-:---|:---
-[POST claim/{AddUserInfo?}](#ownership-claim-ownership-of-thing)|Claim ownership of Thing
-[POST mine](#ownership-mine)|Claim ownership of Thing
-[DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#ownership-disown-thing)|Disown thing
-
-### Registration Devices
-A registration device is like a Thing Owner XMPP representative (identified by its JID) and will allow the owner to access and control access rights for all Things that are claimed by this JID. There is a two-request process for a user to add a device as a registration device: the user must first send a [add registration device request](#add-userinfo) by specifing JID and Name for the registration unit. When the system recives this request, it sends an XMPP message containing a pin code to the registration unit. In the last step, the user sends a [validate registration unit request](#post-registrationdevicesjidpin) with the correct PIN code to the system. 
-
-
-Resource URI|Resource Name
-:---|:---
-[GET userinfos](#registration-devices---get-all-registration-devices)|Get all registration devices
-[POST userinfos](#registration-devices---add-registration-device)|Add registration device
-[POST userinfos/{Jid}/pin](#registration---devices-validate-registration-device)|Validate registration device
-[PUT userinfos/{Jid}](#registration-devices---update-registration-device)|Update registration device
-[DELETE userinfos/{Jid}](#registration-devices---delete-registration-device)|Delete registration device
-
 ### External Readers
 
 This group of endpoints can be used to manage access rules for external clients (identified by a JID) that have been trying to  read or control any of your Things. This resources lets you apply the same rules for a specific device for multiple Things at once, e.g. always deny a specific extrenla reader (identified by JID) to read any of you Things. 
@@ -190,14 +171,23 @@ Resource URI|Description
 :---|:---
 [GET thingreadout/{Jid}/{NodeId}/{SourceId}/{CacheType}](#thing-readout---request-thing-readout)|Request Thing readout
 
-### Thing Test commands
-
+### Ownership
 Resource URI|Description
 :---|:---
-[POST things/{Jid}](#post-thingsjid)|Register a thing (debug).
-[DELETE things/{Jid}/debug](#delete-thingsjiddebug)|Remove a thing.
-[POST things/{Jid}/unregister](#post-thingsjidunregister)|Unregister a thing (debug).
+[POST claim/{AddUserInfo?}](#ownership-claim-ownership-of-thing)|Claim ownership of Thing
+[POST mine](#ownership-mine)|Claim ownership of Thing
+[DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#ownership-disown-thing)|Disown thing
 
+### Registration Devices
+A registration device is like a Thing Owner XMPP representative (identified by its JID) and will allow the owner to access and control access rights for all Things that are claimed by this JID. There is a two-request process for a user to add a device as a registration device: the user must first send a [add registration device request](#add-userinfo) by specifing JID and Name for the registration unit. When the system recives this request, it sends an XMPP message containing a pin code to the registration unit. In the last step, the user sends a [validate registration unit request](#post-registrationdevicesjidpin) with the correct PIN code to the system. 
+
+Resource URI|Resource Name
+:---|:---
+[GET userinfos](#registration-devices---get-all-registration-devices)|Get all registration devices
+[POST userinfos](#registration-devices---add-registration-device)|Add registration device
+[POST userinfos/{Jid}/pin](#registration---devices-validate-registration-device)|Validate registration device
+[PUT userinfos/{Jid}](#registration-devices---update-registration-device)|Update registration device
+[DELETE userinfos/{Jid}](#registration-devices---delete-registration-device)|Delete registration device
 ## Resources
 
 ### Accounts - Get current account
@@ -550,11 +540,11 @@ Claim ownership of a thing.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-SerialNumber|string|Query|No|The thing registred serial number.
-Key|string|Query|No|The thing registred key.
-Manufacturer|string|Query|No|The thing registred manufacturer.
-Model|string|Query|No|The thing registred model.
-Version|number|Query|No|The thing registred version.
+SerialNumber|string|Query|No|The registred serial number of the Thing
+Key|string|Query|No|The registred key of the Thing
+Manufacturer|string|Query|No|The registred manufacturer of the Thing
+Model|string|Query|No|The registred model of the Thing
+Version|number|Query|No|The registred version of the Thing
 
 #### Responses
 
@@ -573,7 +563,7 @@ POST things/tags/{Jid}/{NodeId}/{SourceId}/{CacheType}/{TagType}/{TagName}/{TagV
 ```
 
 #### Description
-Disown a thing.
+Disown a Thing
 
 #### Request Parameters
 Name|Type|Style|Required|Description
@@ -1062,7 +1052,7 @@ GET things/{Jid}/{NodeId}/{SourceId}/{CacheType}
 ```
 
 #### Description
-Get a thing that belongs to the account.
+Get a Thing that belongs to the account.
 
 #### Request Parameters
 Name|Type|Style|Required|Description
@@ -1088,7 +1078,7 @@ GET things/{Jid}/online
 ```
 
 #### Description
-Gets if a thing is online or not.
+Gets if a Thing is online or not.
 
 #### Request Parameters
 Name|Type|Style|Required|Description
@@ -1111,7 +1101,7 @@ PUT things/{Jid}/{NodeId}/{SourceId}/{CacheType}
 ```
 
 #### Description
-Update a thing that belongs to the account.
+Update a Thing that belongs to the account.
 
 #### Request Parameters
 Name|Type|Style|Required|Description
@@ -1164,7 +1154,7 @@ DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}/rules
 ```
 
 #### Description
-Reset all freindships, readout rules and config rules for a thing.
+Reset all freindships, readout rules and config rules for a Thing.
 
 #### Request Parameters
 Name|Type|Style|Required|Description
@@ -1190,7 +1180,7 @@ DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}
 ```
 
 #### Description
-Disown a thing.
+Disown a Thing
 
 #### Request Parameters
 Name|Type|Style|Required|Description
@@ -1204,7 +1194,7 @@ Force|boolean|Query|No|Force disown even if the Thing is offline.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|200| OK|boolean|Success - The boolean in the body tells if the thing was successfully disowned.
+|200| OK|boolean|Success - The boolean in the body tells if the Thing was successfully disowned.
 
 > TODO place booolean in body ?
 ...
@@ -1219,7 +1209,7 @@ DELETE things/{Jid}/debug
 ```
 
 #### Description
-Remove a thing.
+Remove a Thing
 
 #### Request Parameters
 Name|Type|Style|Required|Description
@@ -1233,28 +1223,6 @@ Jid|string|Query|Yes|The JID of the Thing
 
 >TODO Add description to body
 ...
-> Back to [Things](#things)
-
-***
-
-### Things - DEBUG Unregister Thing
-
-```
-POST things/{Jid}/unregister
-```
-
-#### Description
-Unregister a thing (debug).
-
-#### Request Parameters
-Name|Type|Style|Required|Description
-:---|:---|:---|:---|:---
-Jid|string|Path|Yes|The JID of the Thing
-
-#### Responses
-|Code|Status|Body|Description|
-|:---|:---|:---|:---|
-|202| Accepted|No content|Success
 
 > Back to [Things](#things)
 
@@ -1272,7 +1240,7 @@ Set the thing control rules.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-ThingId|number|Path|Yes|The thing id.
+ThingId|number|Path|Yes|The ID of the Thing
 ControlRules|[ControlRules](#control-rules)|Query|Yes|
 
 #### Responses
@@ -1296,7 +1264,7 @@ Set the thing read rules.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-ThingId|number|Path|Yes|The thing id.
+ThingId|number|Path|Yes|The ID of the Thing
 ReadRules|[ReadRules](#readrules)|Query|Yes|
 
 #### Responses
