@@ -1,5 +1,3 @@
-[toc]
-
 # Thing Owner REST API
 
 The Thing Owner REST API defines an API to perform actions on behalf of a Thing owner account. Typical actions concern to take ownership of Things, take actions on how to handle "new" requests from external parties trying to communicate, read or control any of the owned Things, and configure rules on different levels, that determine which external party that can do what with the Things that belongs to the Thing Owner.
@@ -417,7 +415,7 @@ Perform an action for a control request from a client.
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
 EventId|Path|number|Yes|The AccountEvent id.
-Accept|Path|boolean|Yes|If invalid certificates should be accepted or not.**Valid values**: ``"`` 
+Accept|Path|boolean|Yes|If invalid certificates should be accepted or not.
 
 > TODO Action string to Enumeration?
 
