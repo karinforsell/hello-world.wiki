@@ -578,13 +578,13 @@ Disown a thing.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The thing Jid to disown.
+Jid|string|Path|Yes|The JID of the Thing
 TagType|string|Path|Yes|
 TagName|string|Path|Yes|
 TagValue|string|Path|Yes|
-NodeId|string|Path|No|Thing Node Id.
-SourceId|string|Path|No|Thing Source Id.
-CacheType|string|Path|No|Thing CacheType
+NodeId|string|Path|No|The Node ID of the Thing (if the Thing is behind a concentrator)
+SourceId|string|Path|No|The Source ID of the Thing (if the Thing is behind a concentrator)
+CacheType|string|Path|No|The CacheType ID of the Thing (if the Thing is behind a concentrator)
 
 #### Responses
 
@@ -630,7 +630,7 @@ Get all external readers (identified by JID) that have read or control rules def
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The reader Jid.
+Jid|string|Path|Yes|The JID of the external reader.
 
 #### Responses
 |Code|Status|Body|Description|
@@ -676,7 +676,7 @@ Set if a reader should be blocked or not.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Required|The reader jid.
+Jid|string|Required|The JID of the reader.
 Blocked|boolean|Required|If the reader should be blocked or not.
 
 #### Responses
@@ -700,7 +700,7 @@ Set control rules for things in a reader.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The reader JID
+Jid|string|Path|Yes|The JID of the reader
 Action|string|Path|Yes|The control rules action to take. Valid values: ``"readerallowall"``, ``"readerdenyall"``, ``"readerallowthings"``, ``"readerdenythings"``
 ThingIds|number[]|Query|No|The reader can control these things.
 
@@ -723,7 +723,7 @@ Set read rules for things in a reader.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The reader JID.
+Jid|string|Path|Yes|The JID of the reader
 Action|string|Path|Yes|The read rules action to take. Valid values: ``"readerallowall"``, ``"readerdenyall"``, ``"readerallowthings"``, ``"readerdenythings"``
 ThingIds|number[]|Query|No|The reader can read these things.
 
@@ -767,7 +767,7 @@ GET devices/{DeviceId}
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-DeviceId|number|Path|Yes|The device Jid.
+DeviceId|number|Path|Yes|The JID of the device
 
 #### Responses
 |Code|Status|Body|Description|
@@ -790,7 +790,7 @@ Delete a device that belong to the account.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-DeviceId|number|Path|Yes|The device jid.
+DeviceId|number|Path|Yes|The JID of the external device.
 
 #### Responses
 
@@ -1069,10 +1069,10 @@ Get a thing that belongs to the account.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The thing Jid to get.
-NodeId|string|Path|No|Thing Node Id..
-SourceId|string|Path|No|Thing Source Id.
-CacheType|string|Path|No|Thing CacheType.
+Jid|string|Path|Yes|The JID of the Thing
+NodeId|string|Path|No|The Node ID of the Thing (if the Thing is behind a concentrator)
+SourceId|string|Path|No|The Source ID of the Thing (if the Thing is behind a concentrator)
+CacheType|string|Path|No|The CacheType of the Thing (if the Thing is behind a concentrator)
 
 #### Responses
 |Code|Status|Body|Description|
@@ -1095,7 +1095,7 @@ Gets if a thing is online or not.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The thing JID to check online status on.
+Jid|string|Path|Yes|The JID of the Thing
 
 #### Responses
 |Code|Status|Body|Description|
@@ -1118,11 +1118,11 @@ Update a thing that belongs to the account.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The thing Jid to update properties on.
-ThingStub|[ThingStub](#thingstub)|Query|Yes|New proprties for the thing.
-NodeId|string|Path|No|Thing Node Id..
-SourceId|string|Path|No|Thing Source Id.
-CacheType|string|Path|No|Thing CacheType.
+Jid|string|Path|Yes|The JID of the Thing
+ThingStub|[ThingStub](#thingstub)|Query|Yes|The new proprties of the Thing.
+NodeId|string|Path|No|The Node ID of the Thing (if the Thing is behind a concentrator)
+SourceId|string|Path|No|The Source ID of the Thing (if the Thing is behind a concentrator)
+CacheType|string|Path|No|The CacheType of the Thing (if the Thing is behind a concentrator)
 
 #### Responses
 |Code|Status|Body|Description|
@@ -1145,10 +1145,10 @@ Clear the cache in a Thing.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The thing Jid to get friends from.
-NodeId|string|Path|No|Thing Node Id..
-SourceId|string|Path|No|Thing Source Id.
-CacheType|string|Path|No|Thing CacheType.
+Jid|string|Path|Yes|The JID of the Thing
+NodeId|string|Path|No|The Node ID of the Thing (if the Thing is behind a concentrator)
+SourceId|string|Path|No|The Source ID of the Thing (if the Thing is behind a concentrator)
+CacheType|string|Path|No|The CacheType ID of the Thing (if the Thing is behind a concentrator)
 
 #### Responses
 |Code|Status|Body|Description|
@@ -1171,10 +1171,10 @@ Reset all freindships, readout rules and config rules for a thing.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The thing Jid to get friends from.
-NodeId|string|Path|No|Thing Node Id..
-SourceId|string|Path|No|Thing Source Id.
-CacheType|string|Path|No|Thing CacheType.
+Jid|string|Path|Yes|The JID of the Thing
+NodeId|string|Path|No|The Node ID of the Thing (if the Thing is behind a concentrator)
+SourceId|string|Path|No|The Source ID of the Thing (if the Thing is behind a concentrator)
+CacheType|string|Path|No|The CacheType of the Thing (if the Thing is behind a concentrator)
 
 #### Responses
 |Code|Status|Body|Description|
@@ -1197,10 +1197,10 @@ Disown a thing.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The thing Jid to disown.
-NodeId|string|Path|No|Thing Node Id.
-SourceId|string|Path|No|Thing Source Id.
-CacheType|string|Path|No|Thing CacheType.
+Jid|string|Path|Yes|The JID of the Thing
+NodeId|string|Path|No|The Node ID of the Thing (if the Thing is behind a concentrator)
+SourceId|string|Path|No|The Source ID of the Thing (if the Thing is behind a concentrator)
+CacheType|string|Path|No|The CacheType of the Thing (if the Thing is behind a concentrator)
 Force|boolean|Query|No|Force disown even if the Thing is offline.
 
 #### Responses
@@ -1226,7 +1226,7 @@ Remove a thing.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Query|Yes|The thing Jid to unregister.
+Jid|string|Query|Yes|The JID of the Thing
 
 #### Responses
 |Code|Status|Body|Description|
@@ -1251,7 +1251,7 @@ Unregister a thing (debug).
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The thing JID to unregister.
+Jid|string|Path|Yes|The JID of the Thing
 
 #### Responses
 |Code|Status|Body|Description|
@@ -1345,10 +1345,10 @@ Get a thing that belongs to the account.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The thing Jid to get.
-NodeId|string|Path|No|The Node ID of the Thing if the Thing is behind a concentrator.
-SourceId|string|Path|No|The Source Id of the Thing if the Thing is behind a concentrator.
-CacheType|string|Path|No|Thing CacheType.
+Jid|string|Path|Yes|The JID of the Thing
+NodeId|string|Path|No|The Node ID of the Thing (if the Thing is behind a concentrator)
+SourceId|string|Path|No|The Source ID of the Thing (if the Thing is behind a concentrator)
+CacheType|string|Path|No|The CacheType of the Thing (if the Thing is behind a concentrator)
 
 #### Responses
 |Code|Status|Body|Description|
@@ -1371,7 +1371,7 @@ Get all friends that belongs to the thing.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The thing Jid to get friends from.
+Jid|string|Path|Yes|The JID of the Thing
 
 #### Responses
 |Code|Status|Body|Description|
@@ -1394,8 +1394,8 @@ Get a friend that belongs to the thing.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The thing Jid to get a friend from.
-ApplicantJid|string|Path|Yes|The applicant Jid to add.
+Jid|string|Path|Yes|The JID of the Thing
+ApplicantJid|string|Path|Yes|The JID of the applicant to add
 
 #### Responses
 |Code|Status|Body|Description|
@@ -1418,8 +1418,8 @@ Add a friend rule for a Thing.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The thing Jid to add a friend to.
-ApplicantJid|string|Query|Yes|The applicant Jid to add.
+Jid|string|Path|Yes|The JID of the Thing
+ApplicantJid|string|Query|Yes|The JID of the applicant to add.
 
 #### Responses
 |Code|Status|Body|Description|
@@ -1440,8 +1440,8 @@ Add a friend rule for a Thing.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The thing Jid to add a friend to.
-ApplicantJid|string|Query|Yes|The applicant Jid to add.
+Jid|string|Path|Yes|The JID of the Thing
+ApplicantJid|string|Query|Yes|The JID of the applicant to add.
 
 #### Responses
 |Code|Status|Body|Description|
@@ -1464,8 +1464,8 @@ Delete a friend rule from a thing.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The thing Jid to remove.
-ApplicantJid|Path|string|Yes|The applicant Jid to remove.
+Jid|string|Path|Yes|The JID of the Thing
+ApplicantJid|Path|string|Yes|The JID of the applicant to remove.
 
 #### Responses
 |Code|Status|Body|Description|
@@ -1488,8 +1488,8 @@ Set friend status.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The thing Jid to set status on.
-ApplicantJid|string|Path|Yes|The applicant Jid to set status on.
+Jid|string|Path|Yes|The JID of the Thing
+ApplicantJid|string|Path|Yes|The JID of the applicant to set status on.
 Status|boolean|Query|Yes|If friend reguest should be allowed or denied.
 
 #### Responses
@@ -1513,24 +1513,24 @@ Read fields from a Thing.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The thing Jid to read fields from.
-NodeId|string|Path|No|Thing Node Id.
-SourceId|string|Path|No|Thing Source Id.
-CacheType|string|Path|No|Thing CacheType.
-MomentaryValues|boolean|Query|No|Momentary meter values.
-PeakValues|boolean|Query|No|Peak values.
-StatusValues|boolean|Query|No|Status information.
-Computed|boolean|Query|No|Computed values.
-Identity|boolean|Query|No|Identity parameters.
-HistoricalValuesSecond|boolean|Query|No|Historical values per second.
-HistoricalValuesMinute|boolean|Query|No|Historical values per minute.
-HistoricalValuesHour|boolean|Query|No|Historical values per hour.
-HistoricalValuesDay|boolean|Query|No|Historical values per day.
-HistoricalValuesWeek|boolean|Query|No|Historical values per week.
-HistoricalValuesMonth|boolean|Query|No|Historical values per month.
-HistoricalValuesQuarter|boolean|Query|No|Historical values per quarter.
-HistoricalValuesYear|boolean|Query|No|Historical values per year.
-HistoricalValuesOther|boolean|Query|No|Historical values per other time base.
+Jid|string|Path|Yes|The JID of the Thing to read fields from.
+NodeId|string|Path|No|The Node ID of the Thing (if the Thing is behind a concentrator)
+SourceId|string|Path|No|The Source ID of the Thing (if the Thing is behind a concentrator)
+CacheType|string|Path|No|The CacheType of the Thing (if the Thing is behind a concentrator)
+MomentaryValues|boolean|Query|No|If Momentary meter values should be read
+PeakValues|boolean|Query|No|If Peak values should be read
+StatusValues|boolean|Query|No|If Status information should be read
+Computed|boolean|Query|No|If Computed values should be read
+Identity|boolean|Query|No|If Identity parameters should be read
+HistoricalValuesSecond|boolean|Query|No|If Historical values per second should be read
+HistoricalValuesMinute|boolean|Query|No|If Historical values per minute should be read
+HistoricalValuesHour|boolean|Query|No|If Historical values per hour should be read
+HistoricalValuesDay|boolean|Query|No|If Historical values per day should be read
+HistoricalValuesWeek|boolean|Query|No|If Historical values per week should be read
+HistoricalValuesMonth|boolean|Query|No|If Historical values per month should be read
+HistoricalValuesQuarter|boolean|Query|No|If Historical values per quarter should be read
+HistoricalValuesYear|boolean|Query|No|If Historical values per year should be read
+HistoricalValuesOther|boolean|Query|No|If Historical values per other time base should be read
 
 #### Responses
 
@@ -1600,7 +1600,7 @@ Validate a registration device with a PIN code.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The Jid of the registration device.
+Jid|string|Path|Yes|The JID of the registration device.
 Pin|number|Query|Yes|The PIN code to verify the device with.
 
 #### Responses
@@ -1624,8 +1624,8 @@ Update a registration device.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The Jid of the registration device.
-Name|string|Query|No|The new name of the device.
+Jid|string|Path|Yes|The JID of the registration device.
+Name|string|Query|No|The new name of the registration device.
 
 #### Responses
 |Code|Status|Body|Description|
@@ -1651,7 +1651,7 @@ Delete a registration device.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The Jid of the registration device.
+Jid|string|Path|Yes|The JID of the registration device.
 
 #### Responses
 |Code|Status|Body|Description|
