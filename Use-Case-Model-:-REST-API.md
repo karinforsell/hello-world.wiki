@@ -503,89 +503,6 @@ Action|string|Path|Yes|The service rules action to take. Valid values: ``"servic
 
 > Back to [Account Events](#account-events)
 
-***
-
-### Ownership - Claim ownership of Thing
-
-```
-POST claim/{AddUserInfo?}
-```
-
-#### Description
-Claim ownership of a Thing.
-
-#### Request Parameters
-Name|Type|Style|Required|Description
-:---|:---|:---|:---|:---
-AddUserInfo|boolean|Path|No|If a UserInfo object should be added to the account or not.
-Tags|[TagStub](#tagstub)[]|Query|Yes|The meta tags needed to claim the Thing.
-
-#### Responses
-
-|Code|Status|Body|Description|
-|:---|:---|:---|:---|
-|202| Accepted|No content|Success
-
-> Back to [Ownership](#ownership)
-
-***
-
-###  Ownership - Mine
-
-```
-POST mine
-```
-Claim ownership of a Thing.
-
-#### Request Parameters
-Name|Type|Style|Required|Description
-:---|:---|:---|:---|:---
-SerialNumber|string|Query|No|The registred serial number of the Thing
-Key|string|Query|No|The registred key of the Thing
-Manufacturer|string|Query|No|The registred manufacturer of the Thing
-Model|string|Query|No|The registred model of the Thing
-Version|number|Query|No|The registred version of the Thing
-
-#### Responses
-
-|Code|Status|Body|Description|
-|:---|:---|:---|:---|
-|202| Accepted|No content|Success
-
-> Back to [Ownership](#ownership)
-
-***
-
-### Ownership - Disown Thing
-
-```
-POST things/tags/{Jid}/{NodeId}/{SourceId}/{CacheType}/{TagType}/{TagName}/{TagValue}
-```
-
-#### Description
-Disown a Thing
-
-#### Request Parameters
-Name|Type|Style|Required|Description
-:---|:---|:---|:---|:---
-Jid|string|Path|Yes|The JID of the Thing or the JID of the concentrator (if the Thing resides behind a concentrator)
-TagType|string|Path|Yes|
-TagName|string|Path|Yes|
-TagValue|string|Path|Yes|
-NodeId|string|Path|No|The Node ID of the Thing (if the Thing is behind a concentrator)
-SourceId|string|Path|No|The Source ID of the Thing (if the Thing is behind a concentrator)
-CacheType|string|Path|No|The CacheType ID of the Thing (if the Thing is behind a concentrator)
-
-#### Responses
-
-|Code|Status|Body|Description|
-|:---|:---|:---|:---|
-|202| Accepted|No content|Success
-
-> Back to [Ownership](#ownership)
-
-***
-
 ### External Readers - Get all external readers
 
 ```
@@ -1505,6 +1422,89 @@ HistoricalValuesOther|boolean|Query|No|If Historical values per other time base 
 ...
 
 > Back to [Thing Readout](#thing-readout)
+
+***
+
+***
+
+### Ownership - Claim ownership of Thing
+
+```
+POST claim/{AddUserInfo?}
+```
+
+#### Description
+Claim ownership of a Thing.
+
+#### Request Parameters
+Name|Type|Style|Required|Description
+:---|:---|:---|:---|:---
+AddUserInfo|boolean|Path|No|If a UserInfo object should be added to the account or not.
+Tags|[TagStub](#tagstub)[]|Query|Yes|The meta tags needed to claim the Thing.
+
+#### Responses
+
+|Code|Status|Body|Description|
+|:---|:---|:---|:---|
+|202| Accepted|No content|Success
+
+> Back to [Ownership](#ownership)
+
+***
+
+###  Ownership - Mine
+
+```
+POST mine
+```
+Claim ownership of a Thing.
+
+#### Request Parameters
+Name|Type|Style|Required|Description
+:---|:---|:---|:---|:---
+SerialNumber|string|Query|No|The registred serial number of the Thing
+Key|string|Query|No|The registred key of the Thing
+Manufacturer|string|Query|No|The registred manufacturer of the Thing
+Model|string|Query|No|The registred model of the Thing
+Version|number|Query|No|The registred version of the Thing
+
+#### Responses
+
+|Code|Status|Body|Description|
+|:---|:---|:---|:---|
+|202| Accepted|No content|Success
+
+> Back to [Ownership](#ownership)
+
+***
+
+### Ownership - Disown Thing
+
+```
+POST things/tags/{Jid}/{NodeId}/{SourceId}/{CacheType}/{TagType}/{TagName}/{TagValue}
+```
+
+#### Description
+Disown a Thing
+
+#### Request Parameters
+Name|Type|Style|Required|Description
+:---|:---|:---|:---|:---
+Jid|string|Path|Yes|The JID of the Thing or the JID of the concentrator (if the Thing resides behind a concentrator)
+TagType|string|Path|Yes|
+TagName|string|Path|Yes|
+TagValue|string|Path|Yes|
+NodeId|string|Path|No|The Node ID of the Thing (if the Thing is behind a concentrator)
+SourceId|string|Path|No|The Source ID of the Thing (if the Thing is behind a concentrator)
+CacheType|string|Path|No|The CacheType ID of the Thing (if the Thing is behind a concentrator)
+
+#### Responses
+
+|Code|Status|Body|Description|
+|:---|:---|:---|:---|
+|202| Accepted|No content|Success
+
+> Back to [Ownership](#ownership)
 
 ***
 
