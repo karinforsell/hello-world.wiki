@@ -390,7 +390,7 @@ Allow or deny new connections.
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
 EventId|number|Path|Yes|The AccountEvent id.
-Action|string|Path|Yes|Action to perform on the friendship request event. Valid values: ``"allowconnection"``, ``"allowallconnections"``, ``"denyconnection"``, ``"denyallconnections"``
+Action|string|Path|Yes|Action to perform on the friendship request event. Valid values:``"allowconnection"``,``"allowallconnections"``,``"denyconnection"``,``"denyallconnections"``
 
 > TODO Action string to Enumeration?
 
@@ -443,7 +443,7 @@ Perform an action for a device request.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Action|string|Path|Yes|The device rules action to take. Valid values: ``"deviceallowall"``, ``"devicedenyall"``, ``"deviceblock"``.
+Action|string|Path|Yes|The device rules action to take. Valid values: ``"deviceallowall"``,``"devicedenyall"``,``"deviceblock"``
 TokenId|number|Query|Yes|TokenId for certificate based actions.
 
 > TODO Action string to Enumeration?
@@ -470,7 +470,7 @@ Perform an action for a reader request.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Action|string|Path|Yes|The service rules action to take. Valid values: ``"readerallowall"``, ``"readerdenyall"``, ``"readerblock"``
+Action|string|Path|Yes|The service rules action to take. Valid values: ``"readerallowall"``,``"readerdenyall"``,``"readerblock"``
 Jid|string|Path|Yes|Reader Jid.
 
 > TODO Action string to Enumeration?
@@ -497,8 +497,7 @@ Perform an action for a service request.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Action|string|Path|Yes|The service rules action to take. Valid values: ``"serviceallowall"``, ``"servicedenyall"``, 
-``"serviceblock"``, ``"serviceallowusers"``, ``"servicedenyusers"``.
+Action|string|Path|Yes|The service rules action to take. Valid values: ``"serviceallowall"``,``"servicedenyall"``,``"serviceblock"``,``"serviceallowusers"``,``"servicedenyusers"``
 
 TokenId|number|Path|Yes|TokenId for certificate based actions.
 
@@ -700,7 +699,7 @@ Set control rules for things in a reader.
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
 Jid|string|Path|Yes|The reader jid.
-Action|string|Path|Yes|The control rules action to take. Valid values: ``"readerallowall"``, ``"readerdenyall"``, ``"readerallowthings"``, ``"readerdenythings"``.
+Action|string|Path|Yes|The control rules action to take. Valid values: ``"readerallowall"``,``"readerdenyall"``,``"readerallowthings"``,``"readerdenythings"``
 ThingIds|number[]|Query|No|The reader can control these things.
 
 #### Responses
@@ -723,7 +722,7 @@ Set read rules for things in a reader.
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
 Jid|string|Path|Yes|The Service id.
-Action|string|Path|Yes|The read rules action to take. Valid values: ``"readerallowall"``, ``"readerdenyall"``, ``"readerallowthings"``, ``"readerdenythings"``.
+Action|string|Path|Yes|The read rules action to take. Valid values: ``"readerallowall"``,``"readerdenyall"``,``"readerallowthings"``,``"readerdenythings"``
 ThingIds|number[]|Query|No|The reader can read these things.
 
 #### Responses
@@ -841,7 +840,7 @@ Set control rules for things in a device.
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
 DeviceId|number|Path|Yes|The device id.
-Action|string|Path|Yes|The control rules action to take. Valid values: ``"deviceallowall"``, ``"devicedenyall"``, ``"deviceallowthings"``, ``"devicedenythings"``, ``"devicenullall"``, ``"nullthings"``
+Action|string|Path|Yes|The control rules action to take. Valid values: ``"deviceallowall"``,``"devicedenyall"``,``"deviceallowthings"``,``"devicedenythings"``,``"devicenullall"``,``"nullthings"``
 ThingIds|number[]|Query|No|The device can control these things.
 
 #### Responses
@@ -869,7 +868,7 @@ Set read rules for things in a device.
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
 DeviceId|number|Path|Yes|The Service id.
-Action|string|Path|Yes|The read rules action to take. Valid values: ``"deviceallowall"``, ``"devicedenyall"``, ``"deviceallowthings"``, ``"devicedenythings"``, ``"devicenullall"``, ``"nullthings"``
+Action|string|Path|Yes|The read rules action to take. Valid values: ``"deviceallowall"``,``"devicedenyall"``,``"deviceallowthings"``,``"devicedenythings"``,``"devicenullall"``,``"nullthings"``
 ThingIds|number[]|Query|No|The device can read these things.
 
 #### Responses
@@ -996,7 +995,7 @@ Set control rules for things in a service.
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
 ServiceId|number|Path|Yes|The Service id.
-Action|string|Path|Yes|The control rules action to take. Valid values: ``"serviceallowall"``, ``"servicedenyall"``,, ``"serviceallowthings"``, ``"servicedenythings"``, ``"servicenullall"``,``"servicenullthings"``.
+Action|string|Path|Yes|The control rules action to take. Valid values: ``"serviceallowall"``,``"servicedenyall"``,``"serviceallowthings"``,``"servicedenythings"``,``"servicenullall"``,``"servicenullthings"``
 UserId|string|Path|No|Set rule on a specific user.
 ThingIds|number[]|Query|No|The service can control these things.
 
@@ -1022,7 +1021,7 @@ Set read rules for things in a service.
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
 ServiceId|number|Path|Yes|The Service id.
-Action|string|Path|Yes|The read rules action to take. Valid values: ``"serviceallowall"``, ``"servicedenyall"``,, ``"serviceallowthings"``, ``"servicedenythings"``, ``"servicenullall"``,``"servicenullthings"``.
+Action|string|Path|Yes|The read rules action to take. Valid values: ``"serviceallowall"``,``"servicedenyall"``,``"serviceallowthings"``,``"servicedenythings"``,``"servicenullall"``,``"servicenullthings"``
 UserId|string|Path|No|Set rule on  a specific user.
 ThingIds|number[]|Query|No|The reader can read these things.
 
