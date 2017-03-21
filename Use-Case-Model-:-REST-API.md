@@ -443,7 +443,7 @@ Perform an action for a device request.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Action|string|Query|Yes|The device rules action to take.
+Action|string|Query|Yes|The device rules action to take. Valid values: ``"deviceallowall"``, ``"devicedenyall"``, ``"deviceblock"``.
 TokenId|number|Query|Yes|TokenId for certificate based actions.
 
 > TODO Action string to Enumeration?
@@ -470,7 +470,7 @@ Perform an action for a reader request.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Action|string|Path|Yes|The service rules action to take.
+Action|string|Path|Yes|The service rules action to take. Valid values: ``"readerallowall"``, ``"readerdenyall"``, ``"readerblock"``
 Jid|string|Path|Yes|Reader Jid.
 
 > TODO Action string to Enumeration?
@@ -497,7 +497,9 @@ Perform an action for a service request.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Action|string|Path|Yes|The service rules action to take.
+Action|string|Path|Yes|The service rules action to take. Valid values: ``"serviceallowall"``, ``"servicedenyall"``, 
+``"serviceblock"``, ``"serviceallowusers"``, ``"servicedenyusers"``.
+
 TokenId|number|Path|Yes|TokenId for certificate based actions.
 
 > TODO Action string to Enumeration?
@@ -655,7 +657,7 @@ Jid|string|Path|Yes|The JID (XMPP Address) of the external reader.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accept|Success|No content|
+|200| OK|No content|Success
 
 > Back to [External Readers](#external-readers)
 
@@ -679,7 +681,7 @@ Blocked|boolean|Required|If the reader should be blocked or not.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accept|No content|
+|200| OK|No content|Success
 
 > Back to [External Readers](#external-readers)
 
@@ -793,7 +795,7 @@ DeviceId|number|Path|Yes|The device jid.
 
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No content|
+|200| OK |No content| Success
 
 > Back to [External Devices](#external-devices)
 
@@ -818,7 +820,7 @@ Blocked|boolean|Path|Yes|If the device should be blocked or not.
 
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No content|
+|200| OK|No content|Success
 
 > Back to [External Devices](#external-devices)
 
@@ -1150,7 +1152,7 @@ CacheType|string|Path|No|Thing CacheType.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No content|
+|200| OK|No content|Success
 
 > Back to [Things](#things)
 
@@ -1176,7 +1178,7 @@ CacheType|string|Path|No|Thing CacheType.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No content|
+|200| OK|boolean|Success
 
 > Back to [Things](#things)
 
@@ -1203,8 +1205,10 @@ Force|boolean|Query|No|Force disown even if the Thing is offline.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No content|
+|200| OK|boolean|Success - The boolean in the body tells if the thing was successfully disowned.
 
+> TODO place booolean in body ?
+...
 > Back to [Things](#things)
 
 ***
@@ -1226,8 +1230,10 @@ Jid|string|Query|Yes|The thing Jid to unregister.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No content|
+|200| OK|boolean|Success - The boolean in the body ...
 
+>TODO Add description to body
+...
 > Back to [Things](#things)
 
 ***
@@ -1463,7 +1469,7 @@ ApplicantJid|Path|string|Yes|The applicant Jid to remove.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No content|
+|200| OK|No content|Success
 
 > Back to [Thing Friend Rules](#thing-friend-rules)
 
@@ -1645,7 +1651,7 @@ Jid|string|Path|Yes|The Jid of the registration device.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No content|
+|200| OK|No content|Success
 
 > Back to [Registration Devices](#registration-devices)
 
