@@ -1022,7 +1022,7 @@ Set read rules for things in a service.
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
 ServiceId|number|Path|Yes|The Service id.
-Action|string|Path|Yes|The read rules action to take.
+Action|string|Path|Yes|The read rules action to take. Valid values: ``"serviceallowall"``, ``"servicedenyall"``,, ``"serviceallowthings"``, ``"servicedenythings"``, ``"servicenullall"``,``"servicenullthings"``.
 UserId|string|Path|No|Set rule on  a specific user.
 ThingIds|number[]|Query|No|The reader can read these things.
 
