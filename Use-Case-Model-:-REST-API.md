@@ -443,7 +443,7 @@ Perform an action for a device request.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Action|string|Query|Yes|The device rules action to take. Valid values: ``"deviceallowall"``, ``"devicedenyall"``, ``"deviceblock"``.
+Action|string|Path|Yes|The device rules action to take. Valid values: ``"deviceallowall"``, ``"devicedenyall"``, ``"deviceblock"``.
 TokenId|number|Query|Yes|TokenId for certificate based actions.
 
 > TODO Action string to Enumeration?
