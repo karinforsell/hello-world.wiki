@@ -294,7 +294,7 @@ Send a mail containing a link to reset the password for an account.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-AccountId|string|Path|Yes|DB Object ID of the account
+AccountId|string|Path|Yes|The ID of the account
 
 #### Responses
 
@@ -367,7 +367,7 @@ Acknowledge a number of account events without any action.
 
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-``EventIds``|number[]|Query|Yes|The DB Object ID:s for the [AccountEvent](AccountEvent) to acknowledge.
+``EventIds``|number[]|Query|Yes|The ID:s of the [AccountEvents](AccountEvent) to acknowledge.
 
 #### Responses
 
@@ -473,7 +473,7 @@ Perform an action for a reader request.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|Reader JID
+Jid|string|Path|Yes|The JID of the external reader
 Action|string|Path|Yes|The service rules action to take. Valid values: ``"readerallowall"``, ``"readerdenyall"``, ``"readerblock"``
 
 > TODO Action string to Enumeration?
@@ -578,7 +578,7 @@ Disown a thing.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The JID of the Thing
+Jid|string|Path|Yes|The JID of the Thing or the JID of the concentrator (if the Thing resides behind a concentrator)
 TagType|string|Path|Yes|
 TagName|string|Path|Yes|
 TagValue|string|Path|Yes|
@@ -676,7 +676,7 @@ Set if a reader should be blocked or not.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Required|The JID of the reader.
+Jid|string|Required|The JID of the external reader
 Blocked|boolean|Required|If the reader should be blocked or not.
 
 #### Responses
@@ -700,7 +700,7 @@ Set control rules for things in a reader.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The JID of the reader
+Jid|string|Path|Yes|The JID of the external reader
 Action|string|Path|Yes|The control rules action to take. Valid values: ``"readerallowall"``, ``"readerdenyall"``, ``"readerallowthings"``, ``"readerdenythings"``
 ThingIds|number[]|Query|No|The reader can control these things.
 
@@ -723,7 +723,7 @@ Set read rules for things in a reader.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The JID of the reader
+Jid|string|Path|Yes|The JID of the external reader
 Action|string|Path|Yes|The read rules action to take. Valid values: ``"readerallowall"``, ``"readerdenyall"``, ``"readerallowthings"``, ``"readerdenythings"``
 ThingIds|number[]|Query|No|The reader can read these things.
 
@@ -869,7 +869,7 @@ Set read rules for things in a device.
 
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-DeviceId|number|Path|Yes|The Service id.
+DeviceId|number|Path|Yes|The ID of the Device
 Action|string|Path|Yes|The read rules action to take. Valid values: ``"deviceallowall"``, ``"devicedenyall"``, ``"deviceallowthings"``,``"devicedenythings"``, ``"devicenullall"``, ``"nullthings"``
 ThingIds|number[]|Query|No|The device can read these things.
 
@@ -920,9 +920,7 @@ Get an external service that has read or control rules defined for any of your T
 
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-ServiceId|number|Path|Yes|The DB Object Id for the external service.
-
->The DB Object Id for the external service.
+ServiceId|number|Path|Yes|The ID of the external service
 
 #### Responses
 |Code|Status|Body|Description|
@@ -947,9 +945,9 @@ Delete an external service that have read or control rules defined for any of yo
 
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-ServiceId|number|Path|Yes|The DB Object Id for the external service.
+ServiceId|number|Path|Yes|The ID of the external service.
 
-> TODO check Service Id description
+> TODO check Service ID description
 
 #### Responses
 |Code|Status|Body|Description|
@@ -1069,7 +1067,7 @@ Get a thing that belongs to the account.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The JID of the Thing
+Jid|string|Path|Yes|The JID of the Thing or the JID of the concentrator (if the Thing resides behind a concentrator)
 NodeId|string|Path|No|The Node ID of the Thing (if the Thing is behind a concentrator)
 SourceId|string|Path|No|The Source ID of the Thing (if the Thing is behind a concentrator)
 CacheType|string|Path|No|The CacheType of the Thing (if the Thing is behind a concentrator)
@@ -1118,7 +1116,7 @@ Update a thing that belongs to the account.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The JID of the Thing
+Jid|string|Path|Yes|The JID of the Thing or the JID of the concentrator (if the Thing resides behind a concentrator)
 ThingStub|[ThingStub](#thingstub)|Query|Yes|The new proprties of the Thing.
 NodeId|string|Path|No|The Node ID of the Thing (if the Thing is behind a concentrator)
 SourceId|string|Path|No|The Source ID of the Thing (if the Thing is behind a concentrator)
@@ -1145,7 +1143,7 @@ Clear the cache in a Thing.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The JID of the Thing
+Jid|string|Path|Yes|The JID of the Thing or the JID of the concentrator (if the Thing resides behind a concentrator)
 NodeId|string|Path|No|The Node ID of the Thing (if the Thing is behind a concentrator)
 SourceId|string|Path|No|The Source ID of the Thing (if the Thing is behind a concentrator)
 CacheType|string|Path|No|The CacheType ID of the Thing (if the Thing is behind a concentrator)
@@ -1171,7 +1169,7 @@ Reset all freindships, readout rules and config rules for a thing.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The JID of the Thing
+Jid|string|Path|Yes|The JID of the Thing or the JID of the concentrator (if the Thing resides behind a concentrator)
 NodeId|string|Path|No|The Node ID of the Thing (if the Thing is behind a concentrator)
 SourceId|string|Path|No|The Source ID of the Thing (if the Thing is behind a concentrator)
 CacheType|string|Path|No|The CacheType of the Thing (if the Thing is behind a concentrator)
@@ -1197,7 +1195,7 @@ Disown a thing.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The JID of the Thing
+Jid|string|Path|Yes|The JID of the Thing or the JID of the concentrator (if the Thing resides behind a concentrator)
 NodeId|string|Path|No|The Node ID of the Thing (if the Thing is behind a concentrator)
 SourceId|string|Path|No|The Source ID of the Thing (if the Thing is behind a concentrator)
 CacheType|string|Path|No|The CacheType of the Thing (if the Thing is behind a concentrator)
@@ -1345,7 +1343,7 @@ Get a thing that belongs to the account.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The JID of the Thing
+Jid|string|Path|Yes|The JID of the Thing or the JID of the concentrator (if the Thing resides behind a concentrator)
 NodeId|string|Path|No|The Node ID of the Thing (if the Thing is behind a concentrator)
 SourceId|string|Path|No|The Source ID of the Thing (if the Thing is behind a concentrator)
 CacheType|string|Path|No|The CacheType of the Thing (if the Thing is behind a concentrator)
@@ -1513,7 +1511,7 @@ Read fields from a Thing.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The JID of the Thing to read fields from.
+Jid|string|Path|Yes|The JID of the Thing or the JID of the concentrator (if the Thing resides behind a concentrator)
 NodeId|string|Path|No|The Node ID of the Thing (if the Thing is behind a concentrator)
 SourceId|string|Path|No|The Source ID of the Thing (if the Thing is behind a concentrator)
 CacheType|string|Path|No|The CacheType of the Thing (if the Thing is behind a concentrator)
@@ -1694,14 +1692,14 @@ This object represents a single account event that is raised for any of the Thin
 
 |Field | Type | Description |
 |:---|:---|:---|
-|objectId |number|DB Object ID for the account event.|
+|objectId |number|The ID of the account event.|
 |eventType |[AccountEventTypeValue](#accounteventtypevalue)| The account event type.|
 |eventTypeString |[AccountEventType](#accounteventtype)|The account event type string.|
-|thingId |number|DB Object ID for the Thing connected to the event.|
+|thingId |number|The ID of the Thing connected to the event.|
 |thing |[Thing](#thing)|Thing connected to the event.|
-|accountId|number|DB Object ID for the account.|
-|referenceId |number|DB Object ID for a reference object. The reference object is of type [NewNodeToRead](#newNodeToRead)|
-|referenceId2 |number|DB Object ID for a reference object. The reference object is of type [NewNodeToControl](#newNodeToControl)|
+|accountId|number|The ID of the account.|
+|referenceId |number|The ID of a reference object. The reference object is of type [NewNodeToRead](#newNodeToRead)|
+|referenceId2 |number|The ID of a reference object. The reference object is of type [NewNodeToControl](#newNodeToControl)|
 |reference |any|The reference object is of type [NewNodeToRead](#newNodeToRead)|
 |reference2 |any|The reference object is of type [NewNodeToControl](#newNodeToControl)|
 
@@ -1711,7 +1709,7 @@ This object holds information about multiple account events that has occurred fo
 
 Field|Type|Description
 :---|:---|:---
-accountId|number|The DB Object ID of the account 
+accountId|number|The ID of the account 
 count|number| The number of account events
 hasEvents|boolean | If the account has events
 friendRequests|[AccountEvent](#accountevent)[]|Account events raised to notfy new friend requests
@@ -1727,22 +1725,22 @@ This object represents a user account.
 
 Field|Type|Description
 :---|:---|:---
-id|string| The unique DB object ID for the account
-password|string| The password for the account
-oldPassword|string| The old password for the account
-firstName|string| The first name for the account
-middleName|string| The middle name for the account
-lastName|string| The last name for the account
-address|string|The address for the account
-zip|string| The zip for the account
-city|string| The city for the account
-country|string| The country for the account
-company|string| The company for the account
-department|string| The department for the account
-emailAddress|string| The email adddress for the account
-cellularPhone|string| The cellular phone for the account
-description|string| The description for the account
-predefinedOwnerId|string| The predefined owner id for the account
+id|string| The ID of the account
+password|string| The password of the account
+oldPassword|string| The old password of the account
+firstName|string| The first name of the account
+middleName|string| The middle name of the account
+lastName|string| The last name of the account
+address|string|The address of the account
+zip|string| The zip of the account
+city|string| The city of the account
+country|string| The country of the account
+company|string| The company of the account
+department|string| The department of the account
+emailAddress|string| The email adddress of the account
+cellularPhone|string| The cellular phone of the account
+description|string| The description of the account
+predefinedOwnerId|string| The predefined owner ID of the account
 language|string| The language code for the language that the account uses
 newEvents|boolean| If the account has new events
 loggedIn|boolean|If the account is currentky logged in
@@ -1888,12 +1886,12 @@ This object holds readout and control account events for a token.
 
 |Field|Type|Description
 |:---|:---|:--| 
-|objectId|number|The DB Object ID for the Thing
-|jid|string|The JID for the Thing or JID for the Concentrator if the Thing resides behind a Concentrator.
-|displayName|string|The display name for the Thing
-|nodeId|string|The Node Id for the Thing, if the Thing resides behind a Concentrator
-|sourceId|string|The Source Id for the Thing, if the Thing resides behind a Concentrator
-|cacheType|string|The CacheType for the Thing, if the Thing resides behind a Concentrator
+|objectId|number|The ID of the Thing
+|jid|string|The JID of the Thing or the JID of the concentrator (if the Thing resides behind a concentrator)
+|displayName|string|The display name of the Thing
+|nodeId|string|The Node Id for the Thing (if the Thing is behind a concentrator)
+|sourceId|string|The Source Id of the Thing (if the Thing is behind a concentrator)
+|cacheType|string|The CacheType of the Thing (if the Thing is behind a concentrator)
 |ownerJid|string| The JID for the Owner
 |name|string| The name of the Thing
 |nrRegister|number| Number of times the Thing has been registered
@@ -1904,7 +1902,7 @@ This object holds readout and control account events for a token.
 |hasGeoPosition|boolean| If the Thing has a geo position
 |friends|[IsFriend](#isfriend)[]| If the Thing
 |tags|Tag[]| A list of tags for the Thing
-|created|Date | The Date when the Thing DB Object was created
+|created|Date | The Date when the Thing was created
 |latitude|number |The Latitude of the Thing
 |longitude|number |The Longitude of the Thing
 |label|string| The Label of the Thing
