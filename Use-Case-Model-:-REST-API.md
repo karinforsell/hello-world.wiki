@@ -445,8 +445,8 @@ Perform an action for a device request.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Action|string|Path|Yes|The device rules action to take. Valid values: ``"deviceallowall"``, ``"devicedenyall"``, ``"deviceblock"``
 TokenId|number|Query|Yes|TokenId for certificate based actions.
+Action|string|Path|Yes|The device rules action to take. Valid values: ``"deviceallowall"``, ``"devicedenyall"``, ``"deviceblock"``
 
 > TODO Action string to Enumeration?
 
@@ -472,8 +472,8 @@ Perform an action for a reader request.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
+Jid|string|Path|Yes|Reader JID
 Action|string|Path|Yes|The service rules action to take. Valid values: ``"readerallowall"``, ``"readerdenyall"``, ``"readerblock"``
-Jid|string|Path|Yes|Reader Jid.
 
 > TODO Action string to Enumeration?
 
@@ -499,9 +499,8 @@ Perform an action for a service request.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Action|string|Path|Yes|The service rules action to take. Valid values: ``"serviceallowall"``, ``"servicedenyall"``, ``"serviceblock"``, ``"serviceallowusers"``, ``"servicedenyusers"``
-
 TokenId|number|Path|Yes|TokenId for certificate based actions.
+Action|string|Path|Yes|The service rules action to take. Valid values: ``"serviceallowall"``, ``"servicedenyall"``, ``"serviceblock"``, ``"serviceallowusers"``, ``"servicedenyusers"``
 
 > TODO Action string to Enumeration?
 
@@ -700,7 +699,7 @@ Set control rules for things in a reader.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The reader jid.
+Jid|string|Path|Yes|The reader JID
 Action|string|Path|Yes|The control rules action to take. Valid values: ``"readerallowall"``, ``"readerdenyall"``, ``"readerallowthings"``, ``"readerdenythings"``
 ThingIds|number[]|Query|No|The reader can control these things.
 
@@ -723,7 +722,7 @@ Set read rules for things in a reader.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Jid|string|Path|Yes|The Service id.
+Jid|string|Path|Yes|The reader JID.
 Action|string|Path|Yes|The read rules action to take. Valid values: ``"readerallowall"``, ``"readerdenyall"``, ``"readerallowthings"``, ``"readerdenythings"``
 ThingIds|number[]|Query|No|The reader can read these things.
 
