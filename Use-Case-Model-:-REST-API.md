@@ -17,7 +17,7 @@ There are two methods in order to access a token to be used in API calls: [email
 
 ### Request an access token using email and password
 
-When requesting an access token using email and password, the email and password correspond to the credentials for an Account defined on the server. Simply said, in order to make API calls on behalf of a Thing owner Account, an Account must first have been created. How an account can be created using the REST API, in the [Add Account](#accounts-add-account) section. 
+When requesting an access token using email and password, the email and password correspond to the credentials for an Account defined on the server. Simply said, in order to make API calls on behalf of a Thing owner Account, an Account must first have been created. How an account can be created using the REST API, is described in the [Add Account](#accounts-add-account) section. 
  
 To request an access token, the client first requests a JSON Web Token using Basic Authentication from the URL
 
