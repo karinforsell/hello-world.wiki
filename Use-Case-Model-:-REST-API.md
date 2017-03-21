@@ -1108,7 +1108,7 @@ Jid|string|Path|Yes|The thing JID to check online status on.
 ### Things - Update Thing
 
 ```
-PUT things/{Jid}/{NodeId}/{SourceId}/{CacheType}`
+PUT things/{Jid}/{NodeId}/{SourceId}/{CacheType}
 ```
 
 #### Description
@@ -1126,7 +1126,7 @@ CacheType|string|Path|No|Thing CacheType.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No content|
+|200| OK|No content|Success
 
 > Back to [Things](#things)
 
@@ -1494,7 +1494,7 @@ Status|boolean|Query|Yes|If friend reguest should be allowed or denied.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No content|
+|200| OK|No content|Success
 
 > Back to [Thing Friend Rules](#thing-friend-rules)
 
@@ -1629,7 +1629,11 @@ Name|string|Query|No|The new name of the device.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No content|
+|200| OK|No content| Sucess
+
+> TODO Check result code for PUT
+
+...
 
 > Back to [Registration Devices](#registration-devices)
 
