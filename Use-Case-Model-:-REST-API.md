@@ -1656,103 +1656,6 @@ Jid|string|Path|Yes|The Jid of the registration device.
 
 > Back to [Registration Devices](#registration-devices)
 
-***
-
-### `POST token`
-Update a token for an account.
-
-#### Request Parameters
-No Parameters
-
-> TODO ?
-
-***
-
-### DEBUG - Register a Thing
-
-```
-POST things/{Jid}
-```
-
-#### Description
-Register a thing (debug).
-
-#### Request Parameters
-Name|Type|Style|Required|Description
-:---|:---|:---|:---|:---
-Jid|string|Path|Yes|The thing Jid to register.
-SerialNumber|string|Query|Yes|The thing registred serial number.
-Key|string|Query|Yes|The thing registred key.
-Manufacturer|string|Query|No|The thing registred manufacturer.
-Model|string|Query|No|The thing registred model.
-Version|number|Query|No|The thing registred version.
-
-***
-
-### Task Results - Get task result
-
-```
-GET TaskResults/{Key}`
-```
-
-#### Request Parameters
-Name|Type|Style|Required|Description
-:---|:---|:---|:---|:---
-Key|number|Path|Yes|
-
-***
-
-### Tasks - Delete task
-
-```
-DELETE Tasks/{Key}
-```
-
-#### Request Parameters
-Name|Type|Style|Required|Description
-:---|:---|:---|:---|:---
-Key|number|Path|Yes|
-
-***
-
-### Tasks - Get task
-
-```
-GET Tasks/{Key}
-```
-
-#### Request Parameters
-Name|Type|Style|Required|Description
-:---|:---|:---|:---|:---
-Key|number|Path|Yes|
-
-***
-
-### Test
-
-```
-POST test/accountevents
-```
-
-#### Request Parameters
-Name|Type|Style|Required|Description
-:---|:---|:---|:---|:---
-
-> TODO ?
-
-***
-
-### Test
-
-```
-DELETE test/websocketmessage/{Message}
-```
-
-#### Request Parameters
-Name|Type|Style|Required|Description
-:---|:---|:---|:---|:---
-Message|string|Path|Yes|
-
 
 ## Object Definitions
 
@@ -1798,10 +1701,6 @@ This object represents a single account event that is raised for any of the Thin
 |reference |any|The reference object is of type [NewNodeToRead](#newNodeToRead)|
 |reference2 |any|The reference object is of type [NewNodeToControl](#newNodeToControl)|
 
-> Back to [Accounts](#accounts)
-
-***
-
 ### AccountEvents
 
 This object holds information about multiple account events that has occurred for Things owned by the current Account. Events caused by `friendRequests` and `claim` events are grouped together. Events caused by "new" read or control requests are grouped by the requesting party  ``jidRequests``, ``serviceRequests``, ``deviceRequests`` and ``userRequests``.
@@ -1817,10 +1716,6 @@ serviceRequests|[TokenRequests](#tokenrequests)| Account events grouped by exter
 deviceRequests|[TokenRequests](#tokenrequests)| Account events grouped by external devices
 userRequests|[TokenRequests](#tokenrequests)| Account events grouped by external users
 jidRequests|[JidRequests](#jidrequests)| Account events grouped by external readers
-
-> Back to [Account Events](#account-events)
-
-***
 
 ### AccountStub
 
@@ -1848,20 +1743,12 @@ language|string| The language code for the language that the account uses
 newEvents|boolean| If the account has new events
 loggedIn|boolean|If the account is currentky logged in
 
-> Back to [Accounts](#accounts)
-
-***
-
 ### AllowServiceUser 
 
 |Field | Type | Description |
 |:---|:---|:---|
 |userId|string|
 |allow?|boolean|
-
-> Back to [External Services](#external-services)
-
-***
 
 ### ControlRules
 
@@ -1875,10 +1762,6 @@ byController|[ControlRuleStub[]](#controlrulestub)|Control sub rules grouped by 
 byUser|[ControlRuleStub[]](#controlrulestub)|Control sub rules grouped by a specified [External User](#extenal-services)
 byParameter|[ControlRuleStub[]](#controlrulestub)|Control sub rules grouped by a specified control parameter.
 certificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)|Control sub rules grouped by a specified [External Reader](#extenal-readers)
-
-> Back to [Things](#things)
-
-***
 
 ### ControlRuleStub
 
@@ -1899,10 +1782,6 @@ allow|boolean  | If the current rule should be allowed or not
 subRules|[ControlRules](#controlrules)|The sub rules
 ruleType|[ControlRuleType](#controlruletype)| The rule type
 
-> Back to [Things](#things)
-
-***
-
 ### Device 
 
 |Field | Type | Description |
@@ -1914,10 +1793,6 @@ ruleType|[ControlRuleType](#controlruletype)| The rule type
 |controlThings|[ThingAllow](#thingallow)[]|
 |token|[Token](#token)|
 
-> Back to [External Devices](#external-devices)
-
-***
-
 ### IsFriend
 
 |Field | Type | Description |
@@ -1926,10 +1801,6 @@ ruleType|[ControlRuleType](#controlruletype)| The rule type
 |applicantId|number|
 |applicantThingJid|string|
 |friendship|boolean|
-
-> Back to [Thing Friend Rules](#thing-friend-rules)
-
-***
 
 ### JidRequests
 
@@ -1941,10 +1812,6 @@ jid|string | The JID for the [External Reader](#external-readers) that was reque
 readRequests|[AccountEvent](#accountevent)[]| The read requests events that was originated by the [Extrenal Reader](#external-readers) identified by the ``jid`` parameter.
 controlRequests|[AccountEvent](#accountevent)[]| The read requests events that was originated by the [Extrenal Reader](#external-readers) identified by the ``jid`` parameter.
 
-> Back to [Things](#things)
-
-***
-
 ### Reader
 
 |Field | Type | Description |
@@ -1955,10 +1822,6 @@ controlRequests|[AccountEvent](#accountevent)[]| The read requests events that w
 |readThings|[ThingAllow](#thingallow)[]|
 |controlThings|[ThingAllow](#thingallow)[]|
 |jid|string|
-
-> Back to [External Readers](#external-readers)
-
-***
 
 ### ReadRules
 This object represents a set of control rules, which are grouped by [Extrenal Readers](#external-readers), [External Devices](#external-devices), [External Services](#external-services),  External Users, Field Names, Field Types and Certificate Exceptions.
@@ -1972,10 +1835,6 @@ byUser|[ReadRuleStub[]](#readrulestub)|Read sub rules grouped by a specified [Ex
 byType|[ReadRuleStub[]](#readrulestub)|Read sub rules grouped by a specified field name (#extenal-services)
 byField|[ReadRuleStub[]](#readrulestub)|Read sub rules grouped by a specified field type(#extenal-services)
 certificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)|
-
-> Back to [Things](#things)
-
-***
 
 ### ReadRuleStub
 
@@ -1997,8 +1856,6 @@ allow|boolean  | If the current rule should be allowed or not
 subRules|[ReadRules](#readrules) | The sub rules
 ruleType|[ReadRuleType](#readruletype) | The rule type
 
-> Back to [Things](#things)
-
 ### Service
 
 |Field | Type | Description |
@@ -2011,8 +1868,6 @@ ruleType|[ReadRuleType](#readruletype) | The rule type
 |token|[Token](#token)|
 |userTokens|[Token](#token)[]|
 
-> Back to [External Services](#external-services)
-
 ### TagStub
 
 This object represent a single tag and is used when storing a set of tags for a Thing in the registry.  Each tag has a name and a value, and can be either of type string or a numerical tag, see also the [TagStubType](#tagstubtype) enumeration.
@@ -2022,8 +1877,6 @@ This object represent a single tag and is used when storing a set of tags for a 
 |name|string | The name of the tag, e.g. ``"Class"``, ``"SerialNumber"``.|
 |value|string | The value of the tag, e.g. ``"Temperature"``.|
 |tagType|[TagStubType](#tagstubtype)| The type of the tag: ``Numerical`` or ``String``.|
-
-> Back to [Ownership](#ownership)
 
 ### Thing
 
@@ -2056,8 +1909,6 @@ This object holds readout and control account events for a token.
 |hasChildNodes|boolean (= false)| If the Thing has child nodes
 |expanded|boolean| 
 
-> Back to [Things](#things)
-
 ### ThingAllow 
 
 |Field | Type | Description |
@@ -2065,20 +1916,12 @@ This object holds readout and control account events for a token.
 |thing|[Thing](#thing)|
 |allow?|boolean|
 
-> Back to  [External Devices](#external-devices), [External Readers](#external-readers)
-
-***
-
 ### ThingAllowService
 
 |Field | Type | Description |
 |:---|:---|:---|
 |thing|Thing|
 |allows|[AllowServiceUser](#allowserviceuser)[]|
-
-> Back to  [External Services](#external-services)
-
-***
 
 ### ThingDetail 
 
@@ -2090,10 +1933,6 @@ thing|[Thing](#thing)| The Thing object
 canRead|[CanRead](#canread)| The read rules for the Thing
 canControl|[CanControl](#cancontrol)| The control rules for the Thing
 allowNewFriends|boolean | If the Thing supports new friends
-
-> Back to [Thing Details](#thing-details)
-
-***
 
 ### ThingStub
 
@@ -2107,10 +1946,6 @@ CanConfig|boolean | If the Thing supports control
 Public|boolean | If the Thing is publically available 
 AllowNewFriends|boolean | If the Thing supports new friends.
 
-> Back to [Things](#things)
-
-***
-
 ### TokenRequests
 
 This objects holds information about ``newNodeToRead`` and ``newNodeToControl`` account events raised after Thing receives "new" read and control requests from party with a specified token. This object is used in the [AccountEvents](#accountevents) object to group account events by ``serviceRequests``, ``deviceRequests`` and ``userRequests``.
@@ -2119,11 +1954,7 @@ Field|Type|Description|
 :---|:---|:---
 token|[Token](#token)| The token
 controlRequests|[AccountEvent](#accountevent)[]|Control request events from a exteral party identified by the token
-readRequests|[AccountEvent](#accountevent)[]| Read request events from a exteral party identified by the token
-
-> Back to [Things](#things)
-
-***
+readRequests|[AccountEvent](#accountevent)[]| Read request events from a exteral party identified by the token.
 
 ### UserInfoStub
 
@@ -2134,13 +1965,10 @@ Field|Type|Description
 jid|string|The JID of the registration device.
 name|string|The Name of the registration device, given by the user, to be displayed in user interfaces.
 
-> Back to [Registration Devices](#registration-devices)
-
-***
 
 ## Enumerations
 
- >TODO AccountEventTupe enumeration in code
+ >TODO AccountEventType enumeration in code
 
 ### AccountEventType
 
@@ -2155,8 +1983,6 @@ This enumeration is used in the [AccountEvent](#accountevent) data structure to 
 |newNodeToControl|Raised after "new" ``<canRead>`` request
 |certificateInvalidatedControl|Raised if an invalid certificate is used in a ``<canControl>`` request
 
-***
-
 ### AccountEventTypeValue
 
 This enumeration is used in the [AccountEvent](#accountevent) data structure to describe the type of account event.
@@ -2170,8 +1996,6 @@ This enumeration is used in the [AccountEvent](#accountevent) data structure to 
 |4| Raised  after "new" ``<canRead>`` request
 |5| Raised if an invalid certificate is used in a ``<canControl>`` request
 
-***
-
 ### ControlRuleType
 
 This enumeration is used in the [ControlRuleStub](#controlrulestub) data structure to describe the type of information that is represented in the [ControlRuleStub](#controlrulestub) `Value` field.
@@ -2184,8 +2008,6 @@ This enumeration is used in the [ControlRuleStub](#controlrulestub) data structu
 |Controller|This rule applies to a controller with a JID given by the [ControlRuleStub](#controlrulestub) `Value` field.
 |Parameter|This rule applies to a control parameter with Parameter Name given by the [ControlRuleStub](#controlrulestub) `Value` field. 
 
-***
-
 ### TagStubType
 
 This enumeration is used in the [TagStub](#tagstub) data structure to describe the type of tag that is represented in the [TagStub](#tagstub) `Value` field.
@@ -2194,8 +2016,6 @@ This enumeration is used in the [TagStub](#tagstub) data structure to describe t
 |:---|:---|
 | String | The Tag represents a string value |
 | Numerical |The Tag represents a numerical value |
-
-***
 
 ### ReadRuleType
 
