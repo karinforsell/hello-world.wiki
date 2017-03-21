@@ -85,7 +85,7 @@ Resource URI|Resource Name
 
 ### External Readers
 
-This group of endpoints can be used to manage access rules for external clients (identified by a JID) that have been trying to  read or control any of your Things. This resources lets you apply the same rules for a specific device for multiple Things at once, e.g. always deny a specific external reader (identified by JID) to read any of you Things. 
+This group of endpoints can be used to manage access rules for external clients (identified by a JID) that have been trying to  read or control any of your Things. This resources lets you apply the same rules for a specific JID for multiple Things at once, e.g. always deny a specific external reader (identified by JID) to read any of you Things. 
 
 Resource URI|Description
 :---|:---
@@ -99,7 +99,7 @@ Resource URI|Description
 
 ### External Devices
 
-This group of endpoints can be used to manage access rules for external devices (identified by certificate) that have been trying to read or control any of your Things. This resources lets you apply the same specific device rule for multiple Things at once, e.g. always deny a specific device (identified with its certificate) to control any of you Things. 
+This group of endpoints can be used to manage access rules for external devices (identified by certificate) that have been trying to read or control any of your Things. This resources lets you apply the same rules for a specific device for multiple Things at once, e.g. always deny a specific device (identified with its certificate) to read any of you Things. 
 
 Resource URI|Description
 :---|:---
