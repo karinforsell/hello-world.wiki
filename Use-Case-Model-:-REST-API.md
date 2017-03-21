@@ -4,30 +4,41 @@ The Thing Owner REST API defines an API to perform actions on behalf of a Thing 
 
 ## Authentication
 
-In order to make API calls against the Thing Owner REST API one must specify a token in the HTTP ``Authorization`` header using the ``Bearer`` authentication scheme, e.g.
+In order to make API calls against the Thing Owner REST API one must specify a token in the **HTTP Request Header** using the ``Bearer`` authentication scheme
 
-|Request|Header|
-|:---|:---|
-|``GET <serverUrl>/api/v1.0/exchange/accounts`` | ``Authorization: Bearer <token>``|
+```
+Authorization: Bearer <token>
+```
 
-There are two methods in order to access a token to be used in API calls: [email and password](#using-email-and-password) or [TeliaEID](#using-teliaeid).
+There are two methods in order to access a token to be used in API calls: [email and password](#using-email-and-password) or [TeliaEID](#using-teliaeid). 
 
 > **Note:**
-> When [adding new account](#add-account), and when [resetting the password](#send-password-request-mail), one must not specify the HTTP header ``Authorization: Bearer <token>``. 
+> When [adding new account](#add-account), and when [resetting the password](#send-password-request-mail), one must not specify the header above. 
 
 ### Request an access token using email and password
 
-The client first requests a JSON Web Token at using Basic Authentication. When using Basic Authentication, the credentials are submitted as a base64 encoded version of a string created as ``<email>:<password>``.
+When requesting an access token using email and password, the email and password correspond to the credentials for an Account defined on the server. Simply said, in order to make API calls on behalf of a Thing owner Account, an Account must first have been created. How an account can be created using the REST API, in the [Add Account](#accounts-add-account) section. 
+ 
+To request an access token, the client first requests a JSON Web Token using Basic Authentication from the URL
 
-|Request|Authorization Header|
-|:---|:---|
-|``GET <serverUrl>/exchangetoken`` | ``Basic <base64-encoded-email-password-string>``|
+```
+GET <serverUrl>/exchangetoken
+```
 
-The server validates the credentials, and if the credentials are valid the server creates a JSON Web Token and returns the token in the response body.
+with the **HTTP Request Header**
 
-|Response Body|
-|:---|
-|``<token>``|
+```
+Authorization: Basic <base64-encoded-email-password-string>
+```
+
+When using Basic Authentication, the credentials are submitted as a base64 encoded version of a string created as ``<email>:<password>``
+
+The server then validates the credentials, and if the credentials are valid (i.e. corresponds to a defined Account on the server), the server creates a JSON Web Token and returns the in the **HTTP Response Body**
+
+```
+<token>
+```
+
 
 The client then saved the token in local storage, to use is subsequent requests (as long as the token is not expired).
 
