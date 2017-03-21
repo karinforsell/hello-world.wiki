@@ -33,14 +33,7 @@ Authorization: Basic <base64-encoded-email-password-string>
 
 When using Basic Authentication, the credentials are submitted as a base64 encoded version of a string created as ``<email>:<password>``
 
-The server then validates the credentials, and if the credentials are valid (i.e. corresponds to a defined Account on the server), the server creates a JSON Web Token and returns the in the **HTTP Response Body**
-
-```
-<token>
-```
-
-
-The client then saved the token in local storage, to use is subsequent requests (as long as the token is not expired).
+The server then validates the credentials, and if the credentials are valid (i.e. corresponds to a defined Account on the server), the server creates a JSON Web Token and returns the token the in the **HTTP Response Body**. The client then saved the token in local storage, to use is subsequent requests (as long as the token is not expired).
 
 
 ### Request an access token using TeliaEID
