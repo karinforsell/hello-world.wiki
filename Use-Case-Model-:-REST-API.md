@@ -85,7 +85,7 @@ Resource URI|Resource Name
 
 ### External Readers
 
-This group of endpoints can be used to manage access rules for external clients (identified by a JID) that have been trying to  read or control any of your Things. This resources lets you apply the same rules for a specific device for multiple Things at once, e.g. always deny a specific extrenla reader (identified by JID) to read any of you Things. 
+This group of endpoints can be used to manage access rules for external clients (identified by a JID) that have been trying to  read or control any of your Things. This resources lets you apply the same rules for a specific device for multiple Things at once, e.g. always deny a specific external reader (identified by JID) to read any of you Things. 
 
 Resource URI|Description
 :---|:---
@@ -804,7 +804,7 @@ Set if a device should be blocked or not.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-DeviceId|number|Path|Yes|The device id.
+DeviceId|number|Path|Yes|The ID of the external device
 Blocked|boolean|Path|Yes|If the device should be blocked or not.
 
 #### Responses
@@ -831,7 +831,7 @@ Set control rules for things in a device.
 
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-DeviceId|number|Path|Yes|The device id.
+DeviceId|number|Path|Yes|The ID of the external device
 Action|string|Path|Yes|The control rules action to take. Valid values: ``"deviceallowall"``, ``"devicedenyall"``, ``"deviceallowthings"``, ``"devicedenythings"``, ``"devicenullall"``, ``"nullthings"``
 ThingIds|number[]|Query|No|The device can control these things.
 
@@ -960,7 +960,7 @@ Set if a service should be blocked or not.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-ServiceId|number|Path|Yes|The Service id.
+ServiceId|number|Path|Yes|The ID of the external service
 Blocked|boolean|Path|Yes|If the service should be blocked or not.
 
 #### Responses
@@ -984,7 +984,7 @@ Set control rules for things in a service.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-ServiceId|number|Path|Yes|The Service id.
+ServiceId|number|Path|Yes|The ID of the external service
 Action|string|Path|Yes|The control rules action to take. Valid values: ``"serviceallowall"``, ``"servicedenyall"``, ``"serviceallowthings"``, ``"servicedenythings"``, ``"servicenullall"``, ``"servicenullthings"``
 UserId|string|Path|No|Set rule on a specific user.
 ThingIds|number[]|Query|No|The service can control these things.
@@ -1010,7 +1010,7 @@ Set read rules for things in a service.
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-ServiceId|number|Path|Yes|The Service id.
+ServiceId|number|Path|Yes|The ID of the external service
 Action|string|Path|Yes|The read rules action to take. Valid values: ``"serviceallowall"``, ``"servicedenyall"``, ``"serviceallowthings"``, ``"servicedenythings"``, ``"servicenullall"``, ``"servicenullthings"``
 UserId|string|Path|No|Set rule on  a specific user.
 ThingIds|number[]|Query|No|The reader can read these things.
@@ -1811,11 +1811,11 @@ certificateExceptions|[CertificateExceptionStub[]](#certificateexceptionstub)|
 This object represents a control rule tree node in the tree of control rules, and each tree node has specific [rule type](#controlruletype), a value and have a set of [sub rules](#controlrules). Depending of the type of rule (#controlruletype), the ``value`` field can be wither a token, a JID or a control parameter name. If the rule type is:
 
 - ``Reader``, the ``value`` field contains the JID for the [External Reader](#external-reader)
--  ``Device``, the ``value`` field contains the JID for the [External Device](#external-device)
--  ``Service``, the ``value`` field contains the JID for the [External Service](#external-service)
--  ``User``, the ``value`` field contains the JID for the [External User](#external-user)
+- ``Device``, the ``value`` field contains the JID for the [External Device](#external-device)
+- ``Service``, the ``value`` field contains the JID for the [External Service](#external-service)
+- ``User``, the ``value`` field contains the JID for the [External User](#external-user)
 - ``Field``, the ``value`` field contains a field name, e.g. ``"Temperature"``
--  ``Type``, the ``value`` field contains a field type
+- ``Type``, the ``value`` field contains a field type
 
 Field|Type| Description
 :---|:---|:---
