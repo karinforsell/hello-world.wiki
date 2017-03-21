@@ -66,10 +66,10 @@ Account event objects are created in the server when a Thing is claimed, and whe
 There are 6 different account event types that can be raised (see ``eventType`` field in the [AccountEvent](#accountevent) object):
 
 - ``"friendshipRequest"`` - Raised after "new" ``<isFriend>`` request
--  ``"thingClaimed"`` - Raised after a new Thing has been claimed
--  ``"newNodeToRead"`` - Raised  after "new" ``<canRead>`` request
+- ``"thingClaimed"`` - Raised after a new Thing has been claimed
+- ``"newNodeToRead"`` - Raised  after "new" ``<canRead>`` request
 - ``"certificateInvalidRead"`` - Raised if an invalid certificate is used in a ``<canRead>`` request 
--  ``"newNodeToControl"`` - Raised  after "new" ``<canControl>`` request
+- ``"newNodeToControl"`` - Raised  after "new" ``<canControl>`` request
 - ``"certificateInvalidatedControl"`` - Raised if an invalid certificate is used in a ``<canControl>`` request 
 
 Resource URI|Resource Name
@@ -300,7 +300,8 @@ AccountId|string|Path|Yes|DB Object ID of the account
 
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No content|
+|202| Accepted|No content| Success
+
 
 > Back to [Accounts](#accounts)
 
@@ -347,7 +348,7 @@ No parameters.
 
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|200| OK|[AccountEvent](#accountevent)[]|
+|200| OK|[AccountEvent](#accountevent)[]|Success
 
 > Back to [Account Events](#account-events)
 
@@ -372,7 +373,7 @@ Name|Type|Style|Required|Description
 
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No Content|
+|202| Accepted|No Content|Success
 
 > Back to [Account Events](#account-events)
 
@@ -400,7 +401,7 @@ Action|string|Path|Yes|Action to perform on the friendship request event. Valid 
 
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No-Content|
+|202| Accepted|No-Content|Success
 
 > Back to [Account Events](#account-events)
 
@@ -427,7 +428,7 @@ Accept|Path|boolean|Yes|If invalid certificates should be accepted or not.
 
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No-Content|
+|202| Accepted|No-Content|Success
 
 > Back to [Account Events](#account-events)
 
@@ -454,7 +455,7 @@ Action|string|Path|Yes|The device rules action to take. Valid values: ``"devicea
 
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No Content|
+|202| Accepted|No Content|Success
 
 > Back to [Account Events](#account-events)
 
@@ -481,7 +482,7 @@ Action|string|Path|Yes|The service rules action to take. Valid values: ``"reader
 
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No Content|
+|202| Accepted|No Content|Success
 
 > Back to [Account Events](#account-events)
 
@@ -508,7 +509,7 @@ Action|string|Path|Yes|The service rules action to take. Valid values: ``"servic
 
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No Content|
+|202| Accepted|No Content|Success
 
 > Back to [Account Events](#account-events)
 
@@ -533,7 +534,7 @@ Tags|[TagStub](#tagstub)[]|Query|Yes|The meta tags needed to claim the thing.
 
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No content|
+|202| Accepted|No content|Success
 
 > Back to [Ownership](#ownership)
 
@@ -559,7 +560,7 @@ Version|number|Query|No|The thing registred version.
 
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No content|
+|202| Accepted|No content|Success
 
 > Back to [Ownership](#ownership)
 
@@ -589,7 +590,7 @@ CacheType|string|Path|No|Thing CacheType
 
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No content|
+|202| Accepted|No content|Success
 
 > Back to [Ownership](#ownership)
 
@@ -612,7 +613,7 @@ No parameters.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|200| OK|[Reader](#reader)[]|
+|200| OK|[Reader](#reader)[]|Success
 
 > Back to [External Readers](#external-readers)
 
@@ -634,7 +635,7 @@ Jid|string|Path|Yes|The reader Jid.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|200| OK|[Reader](#reader)|
+|200| OK|[Reader](#reader)|Success
 
 > Back to [External Readers](#external-readers)
 
@@ -706,7 +707,7 @@ ThingIds|number[]|Query|No|The reader can control these things.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accept|Success|No content|
+|202| Accept|No content|Success
 
 > Back to [External Readers](#external-readers)
 
@@ -729,7 +730,7 @@ ThingIds|number[]|Query|No|The reader can read these things.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accept|No content|
+|202| Accept|No content|Success
 
 > Back to [External Readers](#external-readers)
 
@@ -751,7 +752,7 @@ No parameters.
 
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|200| OK|[Device](#device)[]|
+|200| OK|[Device](#device)[]|Success
 
 > Back to [External Devices](#external-devices)
 
@@ -771,7 +772,7 @@ DeviceId|number|Path|Yes|The device Jid.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|200| OK|[Device](#device)|
+|200| OK|[Device](#device)|Success
 
 > Back to [External Devices](#external-devices)
 
@@ -848,7 +849,7 @@ ThingIds|number[]|Query|No|The device can control these things.
 
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No content|
+|202| Accepted|No content|Success
 
 > Back to [External Devices](#external-devices)
 
@@ -876,7 +877,7 @@ ThingIds|number[]|Query|No|The device can read these things.
 
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No content|
+|202| Accepted|No content|Success
 
 > Back to [External Devices](#external-devices)
 
@@ -899,7 +900,7 @@ No parameters.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|200| OK|[Service](#service)[]|
+|200| OK|[Service](#service)[]|Success
 
 > Back to [External Services](#external-services)
 
@@ -926,7 +927,7 @@ ServiceId|number|Path|Yes|The DB Object Id for the external service.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|200| OK|[Service](#service)|
+|200| OK|[Service](#service)|Success
 
 > Back to [External Services](#external-services)
 
@@ -953,7 +954,7 @@ ServiceId|number|Path|Yes|The DB Object Id for the external service.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No content|
+|202| Accepted|No content|Success
 
 > Back to [External Services](#external-services)
 
@@ -977,7 +978,7 @@ Blocked|boolean|Path|Yes|If the service should be blocked or not.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No content|
+|202| Accepted|No content|Success
 
 > Back to [External Services](#external-services)
 
@@ -1003,7 +1004,7 @@ ThingIds|number[]|Query|No|The service can control these things.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No content|
+|202| Accepted|No content|Success
 
 > Back to [External Services](#external-services)
 
@@ -1029,7 +1030,7 @@ ThingIds|number[]|Query|No|The reader can read these things.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No content|
+|202| Accepted|No content|Success
 
 > Back to [External Services](#external-services)
 
@@ -1050,7 +1051,7 @@ No Request Parameters.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|200| OK|[Thing](#thing)[]|
+|200| OK|[Thing](#thing)[]|Success
 
 > Back to [Things](#things)
 
@@ -1076,7 +1077,7 @@ CacheType|string|Path|No|Thing CacheType.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|200| OK|[Thing](#thing)|
+|200| OK|[Thing](#thing)|Success
 
 > Back to [Things](#things)
 
@@ -1099,7 +1100,7 @@ Jid|string|Path|Yes|The thing JID to check online status on.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|200| OK|boolean|
+|200| OK|boolean|Success
 
 > Back to [Things](#things)
 
@@ -1255,7 +1256,7 @@ Jid|string|Path|Yes|The thing JID to unregister.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No content|
+|202| Accepted|No content|Success
 
 > Back to [Things](#things)
 
@@ -1279,7 +1280,7 @@ ControlRules|[ControlRules](#control-rules)|Query|Yes|
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No content|
+|202| Accepted|No content|Success
 
 > Back to [Things](#things)
 
@@ -1303,7 +1304,7 @@ ReadRules|[ReadRules](#readrules)|Query|Yes|
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No content|
+|202| Accepted|No content|Success
 
 > Back to [Things](#things)
 
@@ -1326,7 +1327,7 @@ Id|number|Path|Yes|Thing object Id.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|200| OK|[ThingDetails](#thingdetails)|
+|200| OK|[ThingDetails](#thingdetails)|Success
 
 > Back to [Thing Details](#thing-details)
  
@@ -1352,7 +1353,7 @@ CacheType|string|Path|No|Thing CacheType.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|200| OK|[ThingDetails](#thingdetails)|
+|200| OK|[ThingDetails](#thingdetails)|Success
 
 > Back to [Thing Details](#thing-details)
 
@@ -1375,7 +1376,7 @@ Jid|string|Path|Yes|The thing Jid to get friends from.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|200| OK|[IsFriend](#isfriend)[]|
+|200| OK|[IsFriend](#isfriend)[]|Success
 
 > Back to [Thing Friend Rules](#thing-friend-rules)
 
@@ -1399,7 +1400,7 @@ ApplicantJid|string|Path|Yes|The applicant Jid to add.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|200| OK|[IsFriend](#isfriend)|
+|200| OK|[IsFriend](#isfriend)|Success
 
 > Back to [Thing Friend Rules](#thing-friend-rules)
 
@@ -1423,7 +1424,7 @@ ApplicantJid|string|Query|Yes|The applicant Jid to add.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No content|
+|202| Accepted|No content|Success
 
 > Back to [Thing Friend Rules](#thing-friend-rules)
 
@@ -1445,7 +1446,7 @@ ApplicantJid|string|Query|Yes|The applicant Jid to add.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No content|
+|202| Accepted|No content|Success
 
 > Back to [Thing Friend Rules](#thing-friend-rules)
 
@@ -1557,7 +1558,7 @@ No parameters.
 
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|200| OK| [UserInfoStub](#userinfostub)[] |
+|200| OK| [UserInfoStub](#userinfostub)[] |Success
 
 > Back to [Registration Devices](#registration-devices)
 
@@ -1581,7 +1582,7 @@ UserInfoStub|[UserInfoStub](#userinfostub)|Query|Yes|Registration device to add.
 
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No content|
+|202| Accepted|No content|Success
 
 > Back to [Registration Devices](#registration-devices)
 
@@ -1605,7 +1606,7 @@ Pin|number|Query|Yes|The PIN code to verify the device with.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|202| Accepted|No content|
+|202| Accepted|No content|Success
 
 > Back to [Registration Devices](#registration-devices)
 
@@ -1629,7 +1630,7 @@ Name|string|Query|No|The new name of the device.
 #### Responses
 |Code|Status|Body|Description|
 |:---|:---|:---|:---|
-|200| OK|No content| Sucess
+|200| OK|No content| Success
 
 > TODO Check result code for PUT
 
