@@ -324,7 +324,7 @@ No parameters.
 
 |Code|Status|Body|Description
 |:---|:---|:---|:---|
-|200|OK|[AccountEvents](#accountevents)|
+|200|OK|[AccountEvents](#accountevents)|Success
 
 > Back to [Account Events](#account-events)
 
