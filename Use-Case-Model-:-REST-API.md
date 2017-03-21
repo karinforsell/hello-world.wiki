@@ -145,8 +145,8 @@ These resources lets you get detailed information about a Thing.
 
 Resource URI|Description
 :---|:---
-[GET thingdetails/{Id}](#thing-details---get-thing-details)|Get thing details
-[GET thingdetails/{Jid}/{NodeId}/{SourceId}/{CacheType}](#thing-details---get-thing-details-2)|Get thing details 2
+[GET thingdetails/{Id}](#thing-details---get-thing-details)|Get Thing details
+[GET thingdetails/{Jid}/{NodeId}/{SourceId}/{CacheType}](#thing-details---get-thing-details-2)|Get Thing details 2
 
 
 ### Thing Friend Rules
@@ -512,13 +512,13 @@ POST claim/{AddUserInfo?}
 ```
 
 #### Description
-Claim ownership of a thing.
+Claim ownership of a Thing.
 
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
 AddUserInfo|boolean|Path|No|If a UserInfo object should be added to the account or not.
-Tags|[TagStub](#tagstub)[]|Query|Yes|The meta tags needed to claim the thing.
+Tags|[TagStub](#tagstub)[]|Query|Yes|The meta tags needed to claim the Thing.
 
 #### Responses
 
@@ -535,7 +535,7 @@ Tags|[TagStub](#tagstub)[]|Query|Yes|The meta tags needed to claim the thing.
 ```
 POST mine
 ```
-Claim ownership of a thing.
+Claim ownership of a Thing.
 
 #### Request Parameters
 Name|Type|Style|Required|Description
@@ -1235,7 +1235,7 @@ PUT things/{ThingId}/controlrules
 ```
 
 #### Description
-Set the thing control rules.
+Update control rules for the Thing
 
 #### Request Parameters
 Name|Type|Style|Required|Description
@@ -1259,7 +1259,7 @@ PUT things/{ThingId}/readrules
 ```
 
 #### Description
-Set the thing read rules.
+Update read rules for the Thing
 
 #### Request Parameters
 Name|Type|Style|Required|Description
@@ -1283,12 +1283,12 @@ GET thingdetails/{Id}
 ```
 
 #### Description
-Get a thing that belongs to the account.
+Get details about a Thing that belongs to the account.
 
 #### Request Parameters
 Name|Type|Style|Required|Description
 :---|:---|:---|:---|:---
-Id|number|Path|Yes|Thing object Id.
+Id|number|Path|Yes|The Thing ID
 
 #### Responses
 |Code|Status|Body|Description|
@@ -1306,7 +1306,7 @@ GET thingdetails/{Jid}/{NodeId}/{SourceId}/{CacheType}
 ```
 
 #### Description
-Get a thing that belongs to the account.
+Get details about a Thing that belongs to the account.
 
 #### Request Parameters
 Name|Type|Style|Required|Description
@@ -1332,7 +1332,7 @@ GET things/{Jid}/friends
 ```
 
 #### Description
-Get all friends that belongs to the thing.
+Get all friend rules for the Thing
 
 #### Request Parameters
 Name|Type|Style|Required|Description
@@ -1355,7 +1355,7 @@ GET things/{Jid}/friends/{ApplicantJid}
 ```
 
 #### Description
-Get a friend that belongs to the thing.
+Get a specific friend rule for the Thing
 
 #### Request Parameters
 Name|Type|Style|Required|Description
@@ -1372,14 +1372,14 @@ ApplicantJid|string|Path|Yes|The JID of the applicant to add
 
 ***
 
-### Thing Friend Rules - Add friend rule for Thing 
+### Thing Friend Rules - Add friend for Thing 
 
 ```
 POST things/{Jid}/friends
 ```
 
 #### Description
-Add a friend rule for a Thing.
+Add a friend for a Thing.
 
 #### Request Parameters
 Name|Type|Style|Required|Description
@@ -1394,7 +1394,7 @@ ApplicantJid|string|Query|Yes|The JID of the applicant to add.
 
 > Back to [Thing Friend Rules](#thing-friend-rules)
 
-### Thing Friend Rules - Add friend for Thing 
+### Thing Friend Rules - Add friend rule for Thing 
 
 ```
 PUT things/{Jid}/friends/{ApplicantJid}
@@ -1425,7 +1425,7 @@ DELETE things/{Jid}/friends/{ApplicantJid}
 ```
 
 #### Description
-Delete a friend rule from a thing.
+Delete a friend rule from a Thing.
 
 #### Request Parameters
 Name|Type|Style|Required|Description
