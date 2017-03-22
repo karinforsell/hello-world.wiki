@@ -5,19 +5,20 @@ The Thing Owner REST API defines an API to perform operations on behalf of a Thi
 - configure rules on multiple levels, that determine which external party that can do what with the Things that belongs to the Thing Owner.
 
 The Thing Owner REST API resources are divided into the the following groups:
-|Resource| Description |
-|---|---|
-|[Accounts](#accounts)|The [Accounts](#accounts) resources can be used to view and update the current Thing owner account, and to create a new Thing owner account for a new user.
-|[Account Events](#account-events)|The [Account Events](#account-events) resources can be used to manage account events for the current account. Account event objects are created in the server when a Thing is claimed, and when the server receives a “new” ``<isfriend>``, ``<canRead>`` or ``<canControl>`` request from the Thing, intitiated by a requesting external party, see [external reader](#external-readers), [external device](#external-device) and/or [external service](#external-service) below.
-|[External Readers](#external-readers)|The [External Readers](#external-readers) resources can be used to manage access rules for external readers (identified by JID) that have been trying to read or control any of your Things. This resources lets you apply the same rules for a specific readers for multiple Things at once, e.g. always deny a specific JID to read any of you Things. 
-|[External Devices](#external-devices)|The [External Devices](#external-devices) resources can be used to manage access rules for external devices (identified by certificate) that have been trying to read or control any of your Things. This resources lets you apply the same rules for a specific devices for multiple Things at once, e.g. always deny a specific device to read any of you Things. 
-|[External Services](#external-services)|The [External Services](#external-services) resources can be used to manage access rules for external services (identified by certificate) that have been trying to read or control any of your Things. This resources lets you apply the same rules for a specific service for multiple Things at once, e.g. always deny a specific service to read any of you Things. 
-|[Things](#things)| The [Things](#things) resources can be used to manage Things owned by the current account. Things can be any device, sensor, actuator etc. that can have an Internet connection. 
+
+| Resource | Description |
+|:---|:---|
+|[Accounts](#accounts) |The [Accounts](#accounts) resources can be used to view and update the current Thing owner account, and to create a new Thing owner account for a new user.|
+|[Account Events](#account-events) | The [Account Events](#account-events) resources can be used to manage account events for the current account. Account event objects are created in the server when a Thing is claimed, and when the server receives a “new” ``<isfriend>``, ``<canRead>`` or ``<canControl>`` request from the Thing, intitiated by a requesting external party, see [external reader](#external-readers), [external device](#external-device) and/or [external service](#external-service) below.|
+|[External Readers](#external-readers) | The [External Readers](#external-readers) resources can be used to manage access rules for external readers (identified by JID) that have been trying to read or control any of your Things. This resources lets you apply the same rules for a specific readers for multiple Things at once, e.g. always deny a specific JID to read any of you Things.| 
+|[External Devices](#external-devices)|The [External Devices](#external-devices) resources can be used to manage access rules for external devices (identified by certificate) that have been trying to read or control any of your Things. This resources lets you apply the same rules for a specific devices for multiple Things at once, e.g. always deny a specific device to read any of you Things.| 
+|[External Services](#external-services)|The [External Services](#external-services) resources can be used to manage access rules for external services (identified by certificate) that have been trying to read or control any of your Things. This resources lets you apply the same rules for a specific service for multiple Things at once, e.g. always deny a specific service to read any of you Things.|
+|[Things](#things)| The [Things](#things) resources can be used to manage Things owned by the current account. Things can be any device, sensor, actuator etc. that can have an Internet connection. |
 |[Things Details](#thing-details)|The [Things Details](#thing-details) resources can be used to get detailed information about a Thing owned by the current account, such as control and read rules for the thing.
-|[Things Friend Rules](#thing-friend-rules)|The [Things Friend Rules](#thing-friend-rules) resources can be used to manage Things owned by the current account. 
-|[Things Readout](#thing-readout)|The [Things Readout](#thing-readout) resources can be used to request a readout from a Thing owned by the current account.
-|[Things Ownership](#thing-ownership)|The [Things Ownership](#thing-ownership) resources can be used to handle ownership of Things for the current account.
-|[Registration Devices](#registration-devices)|The [Registration Devices](#registration-devices) resources can be used to handle registration devices for the current account. A registration device is like a Thing Owner XMPP representative (identified by its JID) and will allow the owner to access and control access rights for all Things that are claimed by this JID. 
+|[Things Friend Rules](#thing-friend-rules)|The [Things Friend Rules](#thing-friend-rules) resources can be used to manage Things owned by the current account. |
+|[Things Readout](#thing-readout)|The [Things Readout](#thing-readout) resources can be used to request a readout from a Thing owned by the current account.|
+|[Things Ownership](#thing-ownership)|The [Things Ownership](#thing-ownership) resources can be used to handle ownership of Things for the current account.|
+|[Registration Devices](#registration-devices)|The [Registration Devices](#registration-devices) resources can be used to handle registration devices for the current account. A registration device is like a Thing Owner XMPP representative (identified by its JID) and will allow the owner to access and control access rights for all Things that are claimed by this JID. |
 
 
 
