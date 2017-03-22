@@ -15,10 +15,10 @@ The Thing Owner REST API resources are divided into the the following groups:
 |[External Services](#external-services)|The [External Services](#external-services) resources can be used to manage access rules for external services (identified by certificate) that have been trying to read or control any of your Things. This resources lets you apply the same rules for a specific service for multiple Things at once, e.g. always deny a specific service to read any of you Things.|
 |[Things](#things)| The [Things](#things) resources can be used to manage Things owned by the current account. Things can be any device, sensor, actuator etc. that can have an Internet connection. |
 |[Things Details](#thing-details)|The [Things Details](#thing-details) resources can be used to get detailed information about a Thing owned by the current account, such as control and read rules for the thing.
-|[Things Friend Rules](#thing-friend-rules)|The [Things Friend Rules](#thing-friend-rules) resources can be used to manage Things owned by the current account. |
+|[Things Friend Rules](#thing-friend-rules)|The [Things Friend Rules](#thing-friend-rules) resources can be used to manage friend rules for Things owned by the current account. |
 |[Things Readout](#thing-readout)|The [Things Readout](#thing-readout) resources can be used to request a readout from a Thing owned by the current account.|
 |[Things Ownership](#thing-ownership)|The [Things Ownership](#thing-ownership) resources can be used to handle ownership of Things for the current account.|
-|[Registration Devices](#registration-devices)|The [Registration Devices](#registration-devices) resources can be used to handle registration devices for the current account. A registration device is like a Thing Owner XMPP representative (identified by its JID) and will allow the owner to access and control access rights for all Things that are claimed by this JID. |
+|[Registration Devices](#registration-devices)|The [Registration Devices](#registration-devices) resources can be used to handle registration devices for the current account. A registration device is like a Thing owner XMPP representative (identified by its JID) and will allow the owner to access and control access rights for all Things that are claimed by this JID. |
 
 
 
@@ -171,7 +171,7 @@ Resource URI|Description
 
 ### Thing Friend Rules
 
-The [Things Friend Rules](#thing-friend-rules) resources can be used to manage Things owned by the current account. 
+The [Things Friend Rules](#thing-friend-rules) resources can be used to manage friend rules for Things owned by the current account.
 
 Resource URI|Description
 :---|:---
@@ -203,7 +203,7 @@ Resource URI|Description
 
 ### Registration Devices
 
-The [Registration Devices](#registration-devices) resources can be used to handle registration devices for the current account. A registration device is like a Thing Owner XMPP representative (identified by its JID) and will allow the owner to access and control access rights for all Things that are claimed by this JID. There is a two-request process for a user to add a device as a registration device: the user must first send a [add registration device request](#add-userinfo) by specifing JID and Name for the registration unit. When the system recives this request, it sends an XMPP message containing a pin code to the registration unit. In the last step, the user sends a [validate registration unit request](#post-registrationdevicesjidpin) with the correct PIN code to the system. 
+The [Registration Devices](#registration-devices) resources can be used to handle registration devices for the current account. A registration device is like a Thing owner XMPP representative (identified by its JID) and will allow the owner to access and control access rights for all Things that are claimed by this JID. There is a two-request process for a user to add a device as a registration device: the user must first send a [add registration device request](#add-userinfo) by specifing JID and Name for the registration unit. When the system recives this request, it sends an XMPP message containing a pin code to the registration unit. In the last step, the user sends a [validate registration unit request](#post-registrationdevicesjidpin) with the correct PIN code to the system. 
 
 Resource URI|Resource Name
 :---|:---
