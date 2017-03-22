@@ -1,6 +1,25 @@
-# Thing Owner REST API
+The Thing Owner REST API defines an API to perform operations on behalf of a Thing owner account. Typical operations are 
 
-The Thing Owner REST API defines an API to perform actions on behalf of a Thing owner account. Typical actions concern to take ownership of Things, take actions on how to handle "new" requests from external parties trying to communicate, read or control any of the owned Things, and configure rules on different levels, that determine which external party that can do what with the Things that belongs to the Thing Owner.
+- to claim [ownership](#thing-ownership) of [Things](#things) 
+- to take actions on how to handle "new" requests from external parties trying to communicate, read or control any of the owned Things, and 
+- configure rules on multiple levels, that determine which external party that can do what with the Things that belongs to the Thing Owner.
+
+The Thing Owner REST API resources are divided into the the following groups:
+|Resource| Description |
+|---|---|
+|[Accounts](#accounts)|The [Accounts](#accounts) resources can be used to view and update the current Thing owner account, and to create a new Thing owner account for a new user.
+|[Account Events](#account-events)|The [Account Events](#account-events) resources can be used to manage account events for the current account. Account event objects are created in the server when a Thing is claimed, and when the server receives a “new” ``<isfriend>``, ``<canRead>`` or ``<canControl>`` request from the Thing, intitiated by a requesting external party, see [external reader](#external-readers), [external device](#external-device) and/or [external service](#external-service) below.
+|[External Readers](#external-readers)|The [External Readers](#external-readers) resources can be used to manage access rules for external readers (identified by JID) that have been trying to read or control any of your Things. This resources lets you apply the same rules for a specific readers for multiple Things at once, e.g. always deny a specific JID to read any of you Things. 
+|[External Devices](#external-devices)|The [External Devices](#external-devices) resources can be used to manage access rules for external devices (identified by certificate) that have been trying to read or control any of your Things. This resources lets you apply the same rules for a specific devices for multiple Things at once, e.g. always deny a specific device to read any of you Things. 
+|[External Services](#external-services)|The [External Services](#external-services) resources can be used to manage access rules for external services (identified by certificate) that have been trying to read or control any of your Things. This resources lets you apply the same rules for a specific service for multiple Things at once, e.g. always deny a specific service to read any of you Things. 
+|[Things](#things)| The [Things](#things) resources can be used to manage Things owned by the current account. Things can be any device, sensor, actuator etc. that can have an Internet connection. 
+|[Things Details](#thing-details)|The [Things Details](#thing-details) resources can be used to get detailed information about a Thing owned by the current account, such as control and read rules for the thing.
+|[Things Friend Rules](#thing-friend-rules)|The [Things Friend Rules](#thing-friend-rules) resources can be used to manage Things owned by the current account. 
+|[Things Readout](#thing-readout)|The [Things Readout](#thing-readout) resources can be used to request a readout from a Thing owned by the current account.
+|[Things Ownership](#thing-ownership)|The [Things Ownership](#thing-ownership) resources can be used to handle ownership of Things for the current account.
+|[Registration Devices](#registration-devices)|The [Registration Devices](#registration-devices) resources can be used to handle registration devices for the current account. A registration device is like a Thing Owner XMPP representative (identified by its JID) and will allow the owner to access and control access rights for all Things that are claimed by this JID. 
+
+
 
 ## Authentication
 
@@ -10,33 +29,36 @@ In order to make API calls against the Thing Owner REST API one must specify a t
 Authorization: Bearer <token>
 ```
 
-There are two methods in order to access a token to be used in API calls: [email and password](#using-email-and-password) or [TeliaEID](#using-teliaeid). 
+There are two alternatives to get an access token to be used in API calls: 
+
+- [request access token using email and password](#request-access-token-using-email-and-password) and
+- [request access token using TeliaEID](#request-access-token-using-teliaeid)
 
 > **Note:**
 > When [adding new account](#add-account), and when [resetting the password](#send-password-request-mail), one must not specify the header above. 
 
-### Request an access token using email and password
+### Request access token using email and password
 
-When requesting an access token using email and password, the email and password correspond to the credentials for an Account defined on the server. Simply said, in order to make API calls on behalf of a Thing owner Account, an Account must first have been created. How an account can be created using the REST API, is described in the [Add Account](#accounts-add-account) section. 
+When requesting an access token using email and password, the email and password correspond to the credentials for an Account defined on the server. Simply said, in order to make API calls on behalf of a Thing owner Account, an Account must first have been created. How an account can be created using the REST API, is described in the [Add Account](#accounts---add-account) section. 
  
-To request an access token, the client first requests a JSON Web Token using Basic Authentication from the URL
+To request an access token using email and passowrd, the client sends 
 
 ```
 GET <serverUrl>/exchangetoken
 ```
 
-with the **HTTP Request Header**
+with the HTTP request header
 
 ```
-Authorization: Basic <base64-encoded-email-password-string>
+Authorization: Basic <base64encoded-email-password-string>
 ```
 
-When using Basic Authentication, the credentials are submitted as a base64 encoded version of a string created as ``<email>:<password>``
+to the server. The Authorization headers tells that Basic Authentication will be used in the request. When using Basic Authentication, the credentials are submitted as a base64 encoded version of a string created in the format ``<email>:<password>``.
 
-The server then validates the credentials, and if the credentials are valid (i.e. corresponds to a defined Account on the server), the server creates a JSON Web Token and returns the token the in the **HTTP Response Body**. The client then saved the token in local storage, to use is subsequent requests (as long as the token is not expired).
+The server then validates the credentials, and if the credentials are valid (i.e. corresponds to a defined Account on the server), the server creates a **JSON Web Token** and returns the token the in the HTTP response body. The client then saves the token in local storage, to use is subsequent requests (as long as the token is not expired).
 
 
-### Request an access token using TeliaEID
+### Request access token using TeliaEID
 
 // TODO
 
@@ -46,7 +68,7 @@ The server then validates the credentials, and if the credentials are valid (i.e
 
 ### Accounts
 
-The Accounts resource provides an API to manage Thing owner Accounts. The Accounts resource lets you view and update the current account, and  to add a new account.
+The [Accounts](#accounts) resources can be used to view and update the current Thing owner account, and to create a new Thing owner account for a new user.
 
 Resource URI|Resource Name
 :---|:---
@@ -58,10 +80,7 @@ Resource URI|Resource Name
 
 ### Account Events
 
-Account event objects are created in the server when a Thing is claimed, and when the server receives a "new" ``<isfriend>``, ``<canRead>`` or ``<canControl>`` request from the Thing, intitiated by a requesting external party that can be identified by its :
-
-- **JID** (in this case the requster is called a [External Reader](#external-readers), and (optionally) a 
-- **Token** (if the requsting party is a [Extrenal Devices](#external-devices), [Extrenal Services](#external-services) or [Extrenal Users](#external-services))
+The [Account Events](#account-events) resources can be used to manage account events for the current account. Account event objects are created in the server when a Thing is claimed, and when the server receives a “new” ``<isfriend>``, ``<canRead>`` or ``<canControl>`` request from the Thing, intitiated by a requesting external party, see [external reader](#external-readers), [external device](#external-device) and/or [external service](#external-service) below.
 
 There are 6 different account event types that can be raised (see ``eventType`` field in the [AccountEvent](#accountevent) object):
 
@@ -85,7 +104,7 @@ Resource URI|Resource Name
 
 ### External Readers
 
-This group of endpoints can be used to manage access rules for external clients (identified by a JID) that have been trying to  read or control any of your Things. This resources lets you apply the same rules for a specific JID for multiple Things at once, e.g. always deny a specific external reader (identified by JID) to read any of you Things. 
+The [External Readers](#external-readers) resources can be used to manage access rules for external readers (identified by JID) that have been trying to read or control any of your Things. This resources lets you apply the same rules for a specific readers for multiple Things at once, e.g. always deny a specific JID to read any of you Things. 
 
 Resource URI|Description
 :---|:---
@@ -99,7 +118,7 @@ Resource URI|Description
 
 ### External Devices
 
-This group of endpoints can be used to manage access rules for external devices (identified by certificate) that have been trying to read or control any of your Things. This resources lets you apply the same rules for a specific device for multiple Things at once, e.g. always deny a specific device (identified with its certificate) to read any of you Things. 
+The [External Devices](#external-devices) resources can be used to manage access rules for external devices (identified by certificate) that have been trying to read or control any of your Things. This resources lets you apply the same rules for a specific devices for multiple Things at once, e.g. always deny a specific device to read any of you Things. 
 
 Resource URI|Description
 :---|:---
@@ -112,7 +131,7 @@ Resource URI|Description
 
 ### External Services
 
-This group of endpoints can be used to manage access rules for external services (identified by certificate) that have been trying to read or control any of your Things. This resources lets you apply the same rules for a specific service for multiple Things at once, e.g. always deny a specific service (identified with its certificate) to read any of you Things. 
+The [External Services](#external-services) resources can be used to manage access rules for external services (identified by certificate) that have been trying to read or control any of your Things. This resources lets you apply the same rules for a specific service for multiple Things at once, e.g. always deny a specific service to read any of you Things. 
 
 Resource URI|Resource Name
 :---|:---
@@ -125,7 +144,7 @@ Resource URI|Resource Name
 
 ### Things
 
-These resource lets you manage all Things
+The [Things](#things) resources can be used to manage Things owned by the current account. Things can be any device, sensor, actuator etc. that can have an Internet connection. 
 
 Resource URI|Description
 :---|:---
@@ -141,7 +160,7 @@ Resource URI|Description
 
 ### Thing Details
 
-These resources lets you get detailed information about a Thing.
+The [Things Details](#thing-details) resources can be used to get detailed information about a Thing owned by the current account, such as control and read rules for the thing.
 
 Resource URI|Description
 :---|:---
@@ -151,7 +170,7 @@ Resource URI|Description
 
 ### Thing Friend Rules
 
-These resource lets you manage the friends for a Thing
+The [Things Friend Rules](#thing-friend-rules) resources can be used to manage Things owned by the current account. 
 
 Resource URI|Description
 :---|:---
@@ -165,13 +184,16 @@ Resource URI|Description
 
 ### Thing Readout
 
-These resources lets you perform a momentary readout of any of your Things.
+The [Things Readout](#thing-readout) resources can be used to request a readout from a Thing owned by the current account.
 
 Resource URI|Description
 :---|:---
 [GET thingreadout/{Jid}/{NodeId}/{SourceId}/{CacheType}](#thing-readout---request-thing-readout)|Request Thing readout
 
-### Ownership
+### Thing Ownership
+
+The [Things Ownership](#thing-ownership) resources can be used to handle ownership of Things for the current account.
+
 Resource URI|Description
 :---|:---
 [POST claim/{AddUserInfo?}](#ownership-claim-ownership-of-thing)|Claim ownership of Thing
@@ -179,7 +201,8 @@ Resource URI|Description
 [DELETE things/{Jid}/{NodeId}/{SourceId}/{CacheType}](#ownership-disown-thing)|Disown thing
 
 ### Registration Devices
-A registration device is like a Thing Owner XMPP representative (identified by its JID) and will allow the owner to access and control access rights for all Things that are claimed by this JID. There is a two-request process for a user to add a device as a registration device: the user must first send a [add registration device request](#add-userinfo) by specifing JID and Name for the registration unit. When the system recives this request, it sends an XMPP message containing a pin code to the registration unit. In the last step, the user sends a [validate registration unit request](#post-registrationdevicesjidpin) with the correct PIN code to the system. 
+
+The [Registration Devices](#registration-devices) resources can be used to handle registration devices for the current account. A registration device is like a Thing Owner XMPP representative (identified by its JID) and will allow the owner to access and control access rights for all Things that are claimed by this JID. There is a two-request process for a user to add a device as a registration device: the user must first send a [add registration device request](#add-userinfo) by specifing JID and Name for the registration unit. When the system recives this request, it sends an XMPP message containing a pin code to the registration unit. In the last step, the user sends a [validate registration unit request](#post-registrationdevicesjidpin) with the correct PIN code to the system. 
 
 Resource URI|Resource Name
 :---|:---
@@ -1427,7 +1450,7 @@ HistoricalValuesOther|boolean|Query|No|If Historical values per other time base 
 
 ***
 
-### Ownership - Claim ownership of Thing
+### Thing Ownership - Claim ownership of Thing
 
 ```
 POST claim/{AddUserInfo?}
@@ -1452,7 +1475,7 @@ Tags|[TagStub](#tagstub)[]|Query|Yes|The meta tags needed to claim the Thing.
 
 ***
 
-###  Ownership - Mine
+###  Thing Ownership - Mine
 
 ```
 POST mine
@@ -1478,7 +1501,7 @@ Version|number|Query|No|The registred version of the Thing
 
 ***
 
-### Ownership - Disown Thing
+### Thing Ownership - Disown Thing
 
 ```
 POST things/tags/{Jid}/{NodeId}/{SourceId}/{CacheType}/{TagType}/{TagName}/{TagValue}
@@ -1893,9 +1916,9 @@ This object holds readout and control account events for a token.
 |thing|Thing|
 |allows|[AllowServiceUser](#allowserviceuser)[]|
 
-### ThingDetail 
+### ThingDetail
 
-This object holds readout and control account events for a token.
+This object holds readout and control rules for a Thing and property that tells if the Thing supports new friends.
 
 Field|Type|Description
 :---|:---|:--
@@ -1905,8 +1928,6 @@ canControl|[CanControl](#cancontrol)| The control rules for the Thing
 allowNewFriends|boolean | If the Thing supports new friends
 
 ### ThingStub
-
-This object holds readout and control account events for a token.
 
 Field|Type | Description
 :---|:---|:---
@@ -2008,8 +2029,3 @@ This enumeration is used in the [ReadRuleStub](#readrulestub) data structure to 
 [XEP-0324 Internet of Things - Provisioning]: <https://xmpp.org/extensions/xep-0324.html>
 
 [XEP-0326 Internet of Things - Concentrators]: <https://xmpp.org/extensions/xep-0326.html>
-
-
-
-
-
