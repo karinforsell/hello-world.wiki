@@ -4,6 +4,7 @@
 
 **Architecture**
 - [[Architecture Overview]]
+- [[Architecture : XMPP Azure IoT Gateway]]
 
 **Requirements**
 - [[Requirements Specification]]
