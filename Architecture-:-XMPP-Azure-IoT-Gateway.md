@@ -10,8 +10,8 @@ A typical scenario is that a **Module** receives a **Message**, performs some ac
 
 When building modules using Azure IoT Gateway SDK to run under .NET, note that
 
-- All modules for an Azure IoT Gateway that should run under .NET should implement the interface **IGatewayModule** (which defines **Create**, **Destroy** and **Receive**). The modules may also implement the **IGatewayModuleStart** interface (which defines **Start**).
-- The implementation will also use the .NET classes **Message** and **Broker**.
+- All modules for an Azure IoT Gateway that should run under .NET should implement the interface **IGatewayModule** (which defines **Create**, **Destroy** and **Receive**). The modules may also implement the **IGatewayModuleStart** interface (which defines **Start**). Both these interfaces are defined in the assembly Microsoft.Azure.IoT.Gateway.
+- The implementation will also use the .NET classes **Message** (which represents a **Message**) and **Broker** (which represents a **Broker**) defined in the assembly Microsoft.Azure.IoT.Gateway.
 - The SDK also provides the **Gateway_CreateFromJson** function which allows developers to bootstrap a gateway from a JSON file, in which all **Modules** are specified with paths, arguments etc. In the JSON file one can also specify "links " which is used by the **Broker** to know how it should direct the **Messages** in the chain of **Modules**.
 - A **Module** uses the **Broker_Publish** function to publish a Message to the Broker. The **Broker** delivers **Messages** to a **Module** by invoking a callback function.
 
