@@ -17,10 +17,11 @@ The SDK provides the **Gateway_CreateFromJson** function which allows developers
 
 A **Module** uses the **Broker_Publish** function to publish a **Message** to the **Broker**. The **Broker** delivers **Messages** to a **Module** by invoking a callback function. 
 
-## XMPP IoT Gateway
+## XMPP Azure IoT Gateway
 
+### .NET
 
-The gateway contains the following modules:
+The .NET version of the XMPP Azure IoT Gateway contains the following modules:
 
 |Module Name|Description|
 |:---|:---|
@@ -30,6 +31,12 @@ The gateway contains the following modules:
 |Clayster.Azure.IoT.GatewayModules.Logger|A logger module that logs all gateway messages to a local file.
 |IoTHubModule|An IoT Hub module that uploads data to an Azure IoT hub and receives device commands from an Azure IoT hub.
 |Clayster.Azure.IoT.GatewayModules.SimulatedXmppDecice|A module that simulates an XMPP device. This module can be used for  test purposes.
+
+When building modules for the XMPP Azure IoT Gateway to run under .NET, note that
+
+- All modules for an Azure IoT Gateway that should run under .NET should implement the interface **IGatewayModule** defined in Azure IoT Gateway SDK. The modules may also implement the **IGatewayModuleStart** interface. 
+- The SDK also provides the **Gateway_CreateFromJson** function which allows developers to bootstrap a gateway from a JSON file, in which all **Modules** are specified with paths, arguments etc. In the JSON file one can also specify "links " which is used by the **Broker** to know how it should direct the **Messages** in the chain of **Modules**.
+- A **Module** uses the **Broker_Publish** function to publish a Message to the Broker. The **Broker** delivers **Messages** to a **Module** by invoking a callback function.
 
 
 
