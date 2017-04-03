@@ -26,9 +26,9 @@ The gateway contains the following modules:
 |:---|:---|
 |Clayster.Azure.IoT.GatewayModules.Xmpp| A module that interfaces with a XMPP devices to receive readout data from the (sensor) device, and to control the (actuator) device.|
 |Clayster.Azure.IoT.GatewayModules.MessagesFromCloud|  A module that translates the JSON messages coming from the cloud into instructions for the Clayster.Azure.XmppGatewayModule module.
+|Clayster.Azure.IoT.GatewayModules.IdentityMapping| An identity mapping module that translates between XMPP communication device identities and Azure IoT Hub device identities. If the device is a XMPP device (and not a device bind a concentrator) the XMPP communication device identities corresponds to the JID of the device. If the device is behind a concentrator, the XMPP communication device identities are the JID of the concentrator, NodeId of the device and optionally SourceId and CacheType of the device.
 |Clayster.Azure.IoT.GatewayModules.Logger|A logger module that logs all gateway messages to a local file.
-|Clayster.Azure.IoT.GatewayModules.IdentityMapping| An identity mapping module that translates between XMPP device identification addresses and Azure IoT Hub device identities.
-|Clayster.Azure.IoT.GatewayModules.IoTHub|An IoT Hub module that uploads data to an Azure IoT hub and receives device commands from an Azure IoT hub.
+|IoTHubModule|An IoT Hub module that uploads data to an Azure IoT hub and receives device commands from an Azure IoT hub.
 |Clayster.Azure.IoT.GatewayModules.SimulatedXmppDecice|A module that simulates an XMPP device. This module can be used for  test purposes.
 
 
