@@ -2,20 +2,19 @@ XMPP IoT devices communicates over XMPP and this communication cannot be directl
 
 ## Introduction
 
-A **Field Gateway** based on Azure IoT Gateway SDK consists of a **Main Program**, which creates the internal **Broker** infrastructure, and a set of **Modules**. 
-
-![](https://docs.microsoft.com/sv-se/azure/includes/media/iot-hub-gateway-sdk-getstarted-selector/modules_2.png)
-
-Each **Module** uses the **Broker** to communicate with other **Modules**. The **Modules** publish **Messages** to the **Broker** and then let the **Broker** route the **Messages** to the **Modules** connected to it. A **Message** consists of a set of key/value properties and content passed as a block of memory.
+A **Field Gateway** based on Azure IoT Gateway SDK consists of a **Main Program**, which creates the internal **Broker** infrastructure, and a set of **Modules**. Each **Module** uses the **Broker** to communicate with other **Modules**. The **Modules** publish **Messages** to the **Broker** and then let the **Broker** route the **Messages** to the **Modules** connected to it. A **Message** consists of a set of key/value properties and content passed as a block of memory.
 
 A typical scenario is that a **Module** receives a **Message**, performs some action on it, optionally transforms it into a new **Message**, and then publishes it for other **Modules** to process. Some **Modules** might only produce new **Messages** and never process incoming **Messages**. A chain of **Modules** creates a data processing pipeline with each **Module** performing a transformation on the data at one point in that pipeline.
 
-![](https://docs.microsoft.com/sv-se/azure/includes/media/iot-hub-gateway-sdk-getstarted-selector/messages_1.png)
+### .NET
 
-The SDK provides the **Gateway_CreateFromJson** function which allows developers to bootstrap a gateway from a JSON file, in which all modules are specified with paths and arguments. In the files one can also specify "links
-" which is used by the **Broker** to know how it should direct the **Messages** in the chain of **Modules**.
+When building modules using Azure IoT Gateway SDK to run under .NET, note that
 
-A **Module** uses the **Broker_Publish** function to publish a **Message** to the **Broker**. The **Broker** delivers **Messages** to a **Module** by invoking a callback function. 
+- All modules for an Azure IoT Gateway that should run under .NET should implement the interface **IGatewayModule** (which defines **Create**, **Destroy** and **Receive**). The modules may also implement the **IGatewayModuleStart** interface (which defines **Start**).
+- The implementation will also use the .NET classes **Message** and **Broker**.
+- The SDK also provides the **Gateway_CreateFromJson** function which allows developers to bootstrap a gateway from a JSON file, in which all **Modules** are specified with paths, arguments etc. In the JSON file one can also specify "links " which is used by the **Broker** to know how it should direct the **Messages** in the chain of **Modules**.
+- A **Module** uses the **Broker_Publish** function to publish a Message to the Broker. The **Broker** delivers **Messages** to a **Module** by invoking a callback function.
+
 
 ## XMPP Azure IoT Gateway
 
@@ -31,13 +30,6 @@ The .NET version of the XMPP Azure IoT Gateway contains the following modules:
 |Clayster.Azure.IoT.GatewayModules.Logger|A logger module that logs all gateway messages to a local file.
 |IoTHubModule|An IoT Hub module that uploads data to an Azure IoT hub and receives device commands from an Azure IoT hub.
 |Clayster.Azure.IoT.GatewayModules.SimulatedXmppDecice|A module that simulates an XMPP device. This module can be used for  test purposes.
-
-When building modules for the XMPP Azure IoT Gateway to run under .NET, note that
-
-- All modules for an Azure IoT Gateway that should run under .NET should implement the interface **IGatewayModule** (which defines **Create**, **Destroy** and **Receive**). The modules may also implement the **IGatewayModuleStart** interface (which defines **Start**). These interfaces are defined in the Azure Iot Gateway SDK.
-- The implementation will also use the .NET classes **Message** and **Broker** 
-- The SDK also provides the **Gateway_CreateFromJson** function which allows developers to bootstrap a gateway from a JSON file, in which all **Modules** are specified with paths, arguments etc. In the JSON file one can also specify "links " which is used by the **Broker** to know how it should direct the **Messages** in the chain of **Modules**.
-- A **Module** uses the **Broker_Publish** function to publish a Message to the Broker. The **Broker** delivers **Messages** to a **Module** by invoking a callback function.
 
 
 
